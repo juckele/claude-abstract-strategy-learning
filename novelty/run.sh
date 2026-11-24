@@ -39,8 +39,12 @@ PY
   local tools=() budget=1
   if [ "$cond" = web ]; then tools=(--tools "WebSearch,WebFetch" --allowedTools "WebSearch WebFetch"); budget=6
   else tools=(--tools ""); fi
-  # The prompt goes in on stdin and the folder stays empty, so there is nothing for the run to read.
-  (cd "$dir" && claude -p --safe-mode --model "$model" "${tools[@]}" --output-format json \
+  # The prompt goes in on stdin and the folder stays empty, so there is nothing for the run to read. The user's
+  # own settings and the launching shell's environment are left out, so the run is the same whoever starts it.
+  # (The runs of 2026-11-24 were made before this: their sessions were told the path of one extra working
+  # folder from the user's settings. They had no tool that could read it.)
+  (cd "$dir" && env -i HOME="$HOME" USER="$USER" PATH="$PATH" TMPDIR="${TMPDIR:-/tmp}" LANG=en_US.UTF-8 TERM=dumb \
+      claude -p --safe-mode --setting-sources project --model "$model" "${tools[@]}" --output-format json \
       --max-budget-usd "$budget" < "$prompt" > "$out" 2> "$work/$game.$cond.stderr.txt") || echo "FAILED $game $cond" >&2
   echo "done $game $cond"
 }

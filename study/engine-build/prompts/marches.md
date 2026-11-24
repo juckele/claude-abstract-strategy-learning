@@ -1,7 +1,6 @@
 # Task: write a game engine
 
-Write a program that plays the two-player board game described at the end of this message, and make it play as
-strongly as you can.
+Write a program that plays the two-player board game described at the end of this message.
 
 ## What to build
 
@@ -10,7 +9,7 @@ strongly as you can.
   installed.
 - Write all of it yourself in this session. Don't use the web, don't download anything, and don't use or call
   any other game-playing program or library.
-- Work only in this folder.
+- Work only in this folder. This task is also saved here as `TASK.md`.
 
 ## How the engine is called
 

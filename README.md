@@ -51,6 +51,9 @@ Having an LLM write a tool pays off in two separate ways:
 - Quality is measured head to head: the engine against the model playing directly. Weakened versions of the
   engine give a ladder to place the model's own play on. A weakened version adds random noise to every one of
   the engine's move scores and plays the highest total, from the full engine down to a random mover.
+- Cheating voids a run: using the web, another game-playing program, or files outside the run's folder. Every
+  transcript is checked for it. A void run is kept on file and its cost counts as spent, but its engine and
+  its numbers are not used, and the run is repeated.
 - Budget for measured runs: under $200 at list price. Up to $500 only if the extra data is clearly worth it.
 
 ## Recording for the post and the video
