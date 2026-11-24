@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outnumbered prototype</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --panel: #fffdf8; --ink: #23211c; --muted: #6d675c; --line: #cfc8b8;
+    --sq1: #ece5d3; --sq2: #dfd6bf; --x: #1f4e79; --o: #a63d2f; --on-piece: #ffffff;
+    --good: #2f7d4f; --bad: #c0392b; --sel: #e0a800; --dot: rgba(35, 33, 28, .35);
+    --cell: min(64px, calc((100vw - 56px) / 7));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b18; --panel: #26241f; --ink: #ece7db; --muted: #a39c8d; --line: #4a463c;
+      --sq1: #3a372f; --sq2: #322f28; --x: #6aa5dc; --o: #e07a68; --on-piece: #14130f;
+      --good: #5fbf85; --bad: #ff7b6b; --sel: #f2c94c; --dot: rgba(236, 231, 219, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 12px; height: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .left { width: calc(var(--cell) * 7 + 20px); }
+  .status { height: 28px; line-height: 28px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .boardwrap { position: relative; display: grid;
+    grid-template-columns: 20px repeat(7, var(--cell)); grid-template-rows: repeat(7, var(--cell)) 20px; }
+  .lab { color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .cell { position: relative; border: 0; padding: 0; margin: 0; cursor: pointer; background: var(--sq1);
+    display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; }
+  .cell.dark { background: var(--sq2); }
+  .cell.last::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--sel); opacity: .7; pointer-events: none; }
+  .cell.target::before { content: ""; width: 26%; height: 26%; border-radius: 50%; background: var(--dot); }
+  .piece { width: 76%; height: 76%; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--on-piece); font-size: calc(var(--cell) * .2); font-weight: 700; font-variant-numeric: tabular-nums;
+    border: 3px solid transparent; }
+  .piece.p1 { background: var(--x); }
+  .piece.p2 { background: var(--o); }
+  .piece.sel { border-color: var(--sel); }
+  .piece.doomed { border-color: var(--bad); border-style: dashed; }
+  .ghost { width: 76%; height: 76%; border-radius: 50%; border: 2px dashed var(--muted); opacity: .6;
+    display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: calc(var(--cell) * .3); }
+  .ghost.p1 { border-color: var(--x); color: var(--x); }
+  .ghost.p2 { border-color: var(--o); color: var(--o); }
+  svg.sight { position: absolute; left: 20px; top: 0; width: calc(var(--cell) * 7); height: calc(var(--cell) * 7); pointer-events: none; }
+  svg.sight line { stroke-width: .06; stroke-linecap: round; }
+  svg.sight .f { stroke: var(--good); }
+  svg.sight .e { stroke: var(--bad); }
+  .panel { width: 320px; max-width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .row { display: flex; align-items: center; gap: 8px; height: 34px; }
+  .row label { width: 110px; color: var(--muted); flex: none; }
+  .row select, .row button { font: inherit; height: 28px; }
+  .row select { flex: 1; min-width: 0; }
+  .pips { display: flex; gap: 6px; }
+  .pip { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); }
+  .pip.on.p1 { background: var(--x); border-color: var(--x); }
+  .pip.on.p2 { background: var(--o); border-color: var(--o); }
+  .check { display: flex; align-items: center; gap: 8px; height: 28px; white-space: nowrap; overflow: hidden; }
+  .moves { height: 170px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-top: 8px;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+  .rules { max-width: 800px; margin-top: 16px; color: var(--muted); }
+  .rules b { color: var(--ink); }
+  .rules ul { margin: 6px 0; padding-left: 20px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Outnumbered</h1>
+<p class="sub">Prototype of a candidate game for CASTLE. Rules may change.</p>
+<div class="layout">
+  <div class="left">
+    <div class="status" id="status"></div>
+    <div class="boardwrap" id="board"></div>
+  </div>
+  <div class="panel">
+    <div class="row"><label>You lost</label><div class="pips" id="pipsYou"></div></div>
+    <div class="row"><label>Bot lost</label><div class="pips" id="pipsBot"></div></div>
+    <hr>
+    <div class="row"><label for="side">You play</label>
+      <select id="side"><option value="0">Blue, moves first</option><option value="1">Red, moves second</option></select></div>
+    <div class="row"><label for="bot">Bot</label>
+      <select id="bot">
+        <option value="random">Random</option><option value="d1">Looks 1 move ahead</option>
+        <option value="d2">Looks 2 moves ahead</option><option value="d3" selected>Looks 3 moves ahead</option>
+        <option value="d4">Looks 4 moves ahead (slow)</option>
+      </select></div>
+    <div class="row"><button id="new">New game</button><button id="undo">Undo</button></div>
+    <hr>
+    <label class="check"><input type="checkbox" id="counts" checked> Show friends:enemies on each piece</label>
+    <label class="check"><input type="checkbox" id="preview"> Preview removals on hover</label>
+    <div class="moves" id="moves"></div>
+  </div>
+</div>
+<div class="rules">
+  <b>Rules.</b>
+  <ul>
+    <li>On your turn, step one of your pieces one cell in any of 8 directions onto an empty cell.</li>
+    <li>A piece <b>sees</b> the first piece along its row and column in each of the 4 directions.</li>
+    <li>After you move, every enemy piece that sees more of your pieces than its own is removed. Then every piece of yours that sees more enemies than friends is removed.</li>
+    <li>The first side to lose 4 pieces loses. You may not repeat an earlier position.</li>
+  </ul>
+  Select a piece to see what it sees: green lines are friends, red lines are enemies.
+</div>
+
+<script type="module">
+import game, { outnumbered } from '../lab/games/outnumbered.js';
+import { RAYS, N, NN } from '../lab/core.js';
+
+const VARIANT = 's4-king-back-cap4';
+const $ = id => document.getElementById(id);
+const worker = new Worker('./bot-worker.js', { type: 'module' });
+
+let states, moves, removed;      // removed[i] = pieces removed by ply i: [{c, owner}]
+let human = 0, selected = null, hoverTo = null, thinking = false, job = 0;
+
+const cur = () => states[states.length - 1];
+const over = () => game.result(cur()) !== null;
+
+function newGame() {
+  job++; thinking = false; selected = null; hoverTo = null;
+  states = [game.initial(VARIANT)]; moves = []; removed = [];
+  human = +$('side').value;
+  render();
+  maybeBot();
+}
+
+function play(m) {
+  const s = cur(), c = game.apply(s, m), from = m >> 6, to = m & 63, gone = [];
+  for (let i = 0; i < NN; i++) {
+    if (i === from) continue;
+    if (s.b[i] && !c.b[i]) gone.push({ c: i, owner: s.b[i] });
+  }
+  if (!c.b[to]) gone.push({ c: to, owner: s.turn + 1 });
+  states.push(c); moves.push(m); removed.push(gone);
+  selected = null; hoverTo = null;
+  render();
+  maybeBot();
+}
+
+function maybeBot() {
+  if (over() || cur().turn === human) return;
+  thinking = true; render();
+  const id = ++job, started = performance.now();
+  worker.onmessage = e => {
+    if (e.data.id !== job) return;
+    const wait = Math.max(0, 350 - (performance.now() - started));
+    setTimeout(() => { if (id !== job) return; thinking = false; play(e.data.move); }, wait);
+  };
+  worker.postMessage({ id, variant: VARIANT, moves, spec: $('bot').value, seed: (Math.random() * 2 ** 31) | 0 });
+}
+
+function undo() {
+  job++; thinking = false; selected = null; hoverTo = null;
+  if (states.length > 1) { states.pop(); moves.pop(); removed.pop(); }
+  while (states.length > 1 && cur().turn !== human) { states.pop(); moves.pop(); removed.pop(); }
+  render();
+  maybeBot();
+}
+
+// What a piece sees in the 4 orthogonal directions.
+function sees(b, c) {
+  const out = [];
+  for (let d = 0; d < 4; d++) for (const t of RAYS[d][c]) if (b[t]) { out.push({ c: t, friend: b[t] === b[c] }); break; }
+  return out;
+}
+
+// Board orientation: the human's side is at the bottom.
+const col = c => human === 0 ? c % N : N - 1 - c % N;
+const row = c => human === 0 ? N - 1 - Math.floor(c / N) : Math.floor(c / N);
+
+function targetsOf(c) {
+  return game.legalMoves(cur()).filter(m => (m >> 6) === c).map(m => m & 63);
+}
+
+function render() {
+  const s = cur(), b = s.b, res = game.result(s);
+  const mine = human + 1;
+  const canMove = res === null && !thinking && s.turn === human;
+  const targets = selected !== null && canMove ? targetsOf(selected) : [];
+
+  // Optional preview: the board after the hovered move, to mark what would be removed.
+  let doomed = new Set();
+  if ($('preview').checked && selected !== null && hoverTo !== null && targets.includes(hoverTo)) {
+    const c = game.apply(s, selected * 64 + hoverTo);
+    for (let i = 0; i < NN; i++) if (i !== selected && b[i] && !c.b[i]) doomed.add(i);
+    if (!c.b[hoverTo]) doomed.add(selected);
+  }
+
+  const last = moves.length ? moves[moves.length - 1] : null;
+  const ghosts = new Map((removed[removed.length - 1] || []).map(g => [g.c, g.owner]));
+  const showCounts = $('counts').checked;
+
+  const cells = new Array(64).fill('');
+  for (let c = 0; c < NN; c++) {
+    const cls = ['cell'];
+    if ((col(c) + row(c)) % 2) cls.push('dark');
+    if (last !== null && ((last >> 6) === c || (last & 63) === c)) cls.push('last');
+    if (targets.includes(c)) cls.push('target');
+    let inner = '';
+    if (b[c]) {
+      const pc = ['piece', 'p' + b[c]];
+      if (c === selected) pc.push('sel');
+      if (doomed.has(c)) pc.push('doomed');
+      let txt = '';
+      if (showCounts) { const v = sees(b, c); txt = v.filter(x => x.friend).length + ':' + v.filter(x => !x.friend).length; }
+      inner = `<div class="${pc.join(' ')}">${txt}</div>`;
+    } else if (ghosts.has(c) && !targets.includes(c)) {
+      inner = `<div class="ghost p${ghosts.get(c)}">×</div>`;
+    }
+    cells[row(c) * 8 + col(c) + 1] = `<button class="${cls.join(' ')}" data-c="${c}" style="grid-column:${col(c) + 2};grid-row:${row(c) + 1}">${inner}</button>`;
+  }
+  let html = cells.join('');
+  for (let r = 0; r < N; r++) html += `<div class="lab" style="grid-column:1;grid-row:${r + 1}">${human === 0 ? N - r : r + 1}</div>`;
+  for (let k = 0; k < N; k++) html += `<div class="lab" style="grid-column:${k + 2};grid-row:8">${'abcdefg'[human === 0 ? k : N - 1 - k]}</div>`;
+
+  // Sight lines for the selected piece.
+  let lines = '';
+  if (selected !== null && b[selected]) {
+    for (const v of sees(b, selected))
+      lines += `<line class="${v.friend ? 'f' : 'e'}" x1="${col(selected) + .5}" y1="${row(selected) + .5}" x2="${col(v.c) + .5}" y2="${row(v.c) + .5}"/>`;
+  }
+  html += `<svg class="sight" viewBox="0 0 7 7">${lines}</svg>`;
+  $('board').innerHTML = html;
+
+  // Status line.
+  let st;
+  const you = human === 0 ? 'Blue' : 'Red';
+  if (res !== null) {
+    const loser = 1 - res;
+    const why = s.lost[loser] >= 4 ? (loser === human ? 'you lost 4 pieces' : 'the bot lost 4 pieces')
+      : (loser === human ? 'you have no legal move' : 'the bot has no legal move');
+    st = (res === human ? 'You win: ' : 'The bot wins: ') + why + '.';
+  } else if (thinking) st = 'The bot is thinking…';
+  else st = `Your move (${you}).`;
+  $('status').textContent = st;
+
+  const pips = (n, p) => [0, 1, 2, 3].map(i => `<div class="pip p${p} ${i < n ? 'on' : ''}"></div>`).join('');
+  $('pipsYou').innerHTML = pips(Math.min(4, s.lost[human]), mine);
+  $('pipsBot').innerHTML = pips(Math.min(4, s.lost[1 - human]), 3 - mine);
+
+  // Move list: "+n" pieces taken, "-n" own pieces lost on that move.
+  let text = '';
+  for (let i = 0; i < moves.length; i++) {
+    const mover = (i % 2) + 1, g = removed[i];
+    const took = g.filter(x => x.owner !== mover).length, gave = g.length - took;
+    let m = game.moveToString(moves[i]) + (took ? ' +' + took : '') + (gave ? ' -' + gave : '');
+    text += i % 2 === 0 ? String(i / 2 + 1).padStart(2) + '. ' + m.padEnd(12) : m + '\n';
+  }
+  const box = $('moves');
+  box.textContent = text;
+  box.scrollTop = box.scrollHeight;
+  $('undo').disabled = states.length < 2;
+}
+
+$('board').addEventListener('click', e => {
+  const el = e.target.closest('.cell');
+  if (!el) return;
+  const c = +el.dataset.c, s = cur();
+  if (over() || thinking || s.turn !== human) return;
+  if (selected !== null && targetsOf(selected).includes(c)) return play(selected * 64 + c);
+  selected = s.b[c] === human + 1 && c !== selected ? c : null;
+  hoverTo = null;
+  render();
+});
+$('board').addEventListener('mouseover', e => {
+  if (!$('preview').checked || selected === null) return;
+  const el = e.target.closest('.cell');
+  const c = el ? +el.dataset.c : null;
+  if (c !== hoverTo) { hoverTo = c; render(); }
+});
+$('new').addEventListener('click', newGame);
+$('undo').addEventListener('click', undo);
+$('side').addEventListener('change', newGame);
+$('counts').addEventListener('change', render);
+$('preview').addEventListener('change', render);
+
+// Test hooks for automated checks.
+window.castle = { state: cur, play: (from, to) => play(from * 64 + to), select: c => { selected = c; render(); }, game };
+
+newGame();
+</script>
+</body>
+</html>

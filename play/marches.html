@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marches prototype</title>
+<style>
+  :root {
+    --bg: #f4f1ea; --panel: #fffdf8; --ink: #23211c; --muted: #6d675c; --line: #cfc8b8;
+    --sq1: #ece5d3; --sq2: #dfd6bf; --x: #1f4e79; --o: #a63d2f; --on-piece: #ffffff;
+    --bad: #c0392b; --sel: #e0a800; --dot: rgba(35, 33, 28, .35);
+    --cell: min(54px, calc((100vw - 32px - 22px - 34px) / 9));
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1b18; --panel: #26241f; --ink: #ece7db; --muted: #a39c8d; --line: #4a463c;
+      --sq1: #3a372f; --sq2: #322f28; --x: #6aa5dc; --o: #e07a68; --on-piece: #14130f;
+      --bad: #ff7b6b; --sel: #f2c94c; --dot: rgba(236, 231, 219, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  .sub { color: var(--muted); margin: 0 0 12px; height: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+  .left { width: calc(var(--cell) * 9 + 56px); }
+  .status { height: 28px; line-height: 28px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .boardwrap { display: grid;
+    grid-template-columns: 22px repeat(9, var(--cell)) 34px; grid-template-rows: repeat(9, var(--cell)) 20px; }
+  .lab { color: var(--muted); font-size: 12px; display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+  .cell { position: relative; border: 0; padding: 0; margin: 0; cursor: pointer; background: var(--sq1);
+    display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; }
+  .cell.dark { background: var(--sq2); }
+  .cell.last::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--sel); opacity: .7; pointer-events: none; }
+  .cell.target::before { content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%; background: var(--dot); }
+  .cell.capture::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 3px solid var(--bad); }
+  .troop, .wall { display: flex; align-items: center; justify-content: center; color: var(--on-piece);
+    font-weight: 700; font-variant-numeric: tabular-nums; border: 3px solid transparent; }
+  .troop { width: 74%; height: 74%; border-radius: 50%; font-size: calc(var(--cell) * .36); }
+  .wall { width: 90%; height: 90%; border-radius: 3px; font-size: calc(var(--cell) * .24); opacity: .92;
+    background-image: repeating-linear-gradient(0deg, transparent 0 9px, rgba(0, 0, 0, .22) 9px 10px), repeating-linear-gradient(90deg, transparent 0 14px, rgba(0, 0, 0, .22) 14px 15px); }
+  .p0 { background-color: var(--x); }
+  .p1 { background-color: var(--o); }
+  .troop.sel { border-color: var(--sel); }
+  .troop.threat { border-color: var(--bad); border-style: dashed; }
+  .ghost { width: 74%; height: 74%; border-radius: 50%; border: 2px dashed var(--muted); opacity: .7;
+    display: flex; align-items: center; justify-content: center; font-size: calc(var(--cell) * .3); }
+  .ghost.g0 { border-color: var(--x); color: var(--x); }
+  .ghost.g1 { border-color: var(--o); color: var(--o); }
+  .panel { width: 320px; max-width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  table.score { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  table.score th { text-align: right; font-weight: 400; color: var(--muted); font-size: 12px; height: 22px; }
+  table.score th:first-child, table.score td:first-child { text-align: left; width: 84px; }
+  table.score td { text-align: right; height: 28px; font-weight: 600; }
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .row { display: flex; align-items: center; gap: 8px; height: 34px; }
+  .row label { width: 84px; color: var(--muted); flex: none; }
+  .row select, .row button { font: inherit; height: 28px; }
+  .row select { flex: 1; min-width: 0; }
+  .row button { white-space: nowrap; flex: none; }
+  #build { width: 110px; overflow: hidden; }
+  .check { display: flex; align-items: center; gap: 8px; height: 28px; white-space: nowrap; overflow: hidden; }
+  .moves { height: 170px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-top: 8px;
+    font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
+  .rules { max-width: 860px; margin-top: 16px; color: var(--muted); }
+  .rules b { color: var(--ink); }
+  .rules ul { margin: 6px 0; padding-left: 20px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+</style>
+</head>
+<body>
+<h1>Marches</h1>
+<p class="sub">Prototype of a candidate game for CASTLE. Rules may change.</p>
+<div class="layout">
+  <div class="left">
+    <div class="status" id="status"></div>
+    <div class="boardwrap" id="board"></div>
+  </div>
+  <div class="panel">
+    <table class="score">
+      <tr><th></th><th>Score</th><th>Troops</th><th>Walls</th><th>Captured</th></tr>
+      <tr><td id="nameYou"></td><td id="sYou"></td><td id="tYou"></td><td id="wYou"></td><td id="cYou"></td></tr>
+      <tr><td id="nameBot"></td><td id="sBot"></td><td id="tBot"></td><td id="wBot"></td><td id="cBot"></td></tr>
+    </table>
+    <hr>
+    <div class="row"><button id="build" disabled>Build wall</button><button id="undo">Undo</button><button id="new">New game</button></div>
+    <div class="row"><label for="side">You play</label>
+      <select id="side"><option value="0">Blue, moves first</option><option value="1">Red, moves second</option></select></div>
+    <div class="row"><label for="bot">Bot</label>
+      <select id="bot">
+        <option value="random">Random</option><option value="d1">Looks 1 move ahead</option>
+        <option value="d2">Looks 2 moves ahead</option><option value="d3" selected>Looks 3 moves ahead</option>
+        <option value="d4">Looks 4 moves ahead (slow)</option>
+      </select></div>
+    <hr>
+    <label class="check"><input type="checkbox" id="threats" checked> Mark my troops that can be captured</label>
+    <div class="moves" id="moves"></div>
+  </div>
+</div>
+<div class="rules">
+  <b>Rules.</b>
+  <ul>
+    <li>Each troop shows its marches left. On your turn, <b>march</b> one troop exactly that many cells in a straight line, in any of 8 directions. Every cell it passes must be empty.</li>
+    <li>Landing on an enemy troop captures it. After a march the number drops by 1. At 0 the troop becomes a <b>wall</b> where it stands.</li>
+    <li>Instead of marching, you may <b>build</b>: turn a troop into a wall where it stands (select it, then press Build wall).</li>
+    <li>Walls are permanent and block everything. A wall scores its row, counted from its owner's side: 1 at home, 9 on the enemy's back row. The numbers down the right edge show what a wall on that row scores for you.</li>
+    <li>The game ends when no troops remain. The higher total wins. A tie goes to the second player.</li>
+  </ul>
+</div>
+
+<script type="module">
+import game, { BUILD, WALL, rankOf } from '../lab/games/marches.js';
+
+const VARIANT = '9-advance-2rows', n = 9, NN = 81;
+const PASS = game.PASS;
+const $ = id => document.getElementById(id);
+const worker = new Worker('./bot-worker.js', { type: 'module' });
+
+let states, moves, notes;        // notes[i] = { text, captured: {c, owner} | null } for ply i
+let human = 0, selected = null, thinking = false, job = 0;
+
+const cur = () => states[states.length - 1];
+const over = () => game.winner(cur()) !== null;
+const owner = t => t >> 3, kOf = t => t & 7;
+
+function newGame() {
+  job++; thinking = false; selected = null;
+  states = [game.initial(VARIANT)]; moves = []; notes = [];
+  human = +$('side').value;
+  render();
+  advance();
+}
+
+function play(m) {
+  const s = cur();
+  let captured = null;
+  if (m !== PASS && (m & 127) !== BUILD && s.b[m & 127]) captured = { c: m & 127, owner: owner(s.b[m & 127]) };
+  notes.push({ text: game.moveToString(m, s), captured });
+  states.push(game.apply(s, m)); moves.push(m);
+  selected = null;
+  render();
+  advance();
+}
+
+// Whoever is to move: auto-pass if they have no troops, ask the bot if it is the bot's turn.
+function advance() {
+  if (over()) return;
+  const s = cur(), legal = game.legalMoves(s);
+  if (legal.length === 1 && legal[0] === PASS) {
+    const id = ++job;
+    setTimeout(() => { if (id === job) play(PASS); }, 150);
+    return;
+  }
+  if (s.turn === human) return;
+  thinking = true; render();
+  const id = ++job, started = performance.now();
+  worker.onmessage = e => {
+    if (e.data.id !== job) return;
+    const wait = Math.max(0, 350 - (performance.now() - started));
+    setTimeout(() => { if (id !== job) return; thinking = false; play(e.data.move); }, wait);
+  };
+  worker.postMessage({ id, game: 'marches', variant: VARIANT, moves, spec: $('bot').value, seed: (Math.random() * 2 ** 31) | 0 });
+}
+
+function undo() {
+  job++; thinking = false; selected = null;
+  const pop = () => { states.pop(); moves.pop(); notes.pop(); };
+  if (states.length > 1) pop();
+  // Back up to a position where the human has a real choice.
+  while (states.length > 1 && (cur().turn !== human || game.legalMoves(cur())[0] === PASS)) pop();
+  render();
+  advance();
+}
+
+// Board orientation: the human's side is at the bottom.
+const col = c => human === 0 ? c % n : n - 1 - c % n;
+const row = c => human === 0 ? n - 1 - Math.floor(c / n) : Math.floor(c / n);
+
+const targetsOf = c => game.legalMoves(cur()).filter(m => m !== PASS && (m >> 7) === c && (m & 127) !== BUILD).map(m => m & 127);
+
+function render() {
+  const s = cur(), b = s.b, w = game.winner(s);
+  const canMove = w === null && !thinking && s.turn === human && s.troops[human] > 0;
+  if (!canMove) selected = null;
+  const targets = selected !== null ? targetsOf(selected) : [];
+
+  // My troops an enemy march could land on next turn.
+  const threat = new Set();
+  if ($('threats').checked && w === null) {
+    for (const m of game.moves({ ...s, turn: 1 - human })) {
+      if (m === PASS || m < 0 || (m & 127) === BUILD) continue;
+      const to = m & 127;
+      if (b[to] && owner(b[to]) === human) threat.add(to);
+    }
+  }
+
+  const last = moves.length ? moves[moves.length - 1] : null;
+  const lastNote = notes[notes.length - 1];
+  let html = '';
+  for (let c = 0; c < NN; c++) {
+    const cls = ['cell'];
+    if ((col(c) + row(c)) % 2) cls.push('dark');
+    if (last !== null && last !== PASS && ((last >> 7) === c || (last & 127) === c)) cls.push('last');
+    const t = b[c];
+    if (targets.includes(c)) cls.push(t ? 'capture' : 'target');
+    let inner = '';
+    if (t && kOf(t) === WALL) inner = `<div class="wall p${owner(t)}">${rankOf(c, owner(t), n)}</div>`;
+    else if (t) {
+      const pc = ['troop', 'p' + owner(t)];
+      if (c === selected) pc.push('sel'); else if (threat.has(c)) pc.push('threat');
+      inner = `<div class="${pc.join(' ')}">${kOf(t)}</div>`;
+    }
+    html += `<button class="${cls.join(' ')}" data-c="${c}" style="grid-column:${col(c) + 2};grid-row:${row(c) + 1}">${inner}</button>`;
+  }
+  for (let r = 0; r < n; r++) {
+    const rank = human === 0 ? n - r : r + 1;
+    html += `<div class="lab" style="grid-column:1;grid-row:${r + 1}">${rank}</div>`;
+    html += `<div class="lab" style="grid-column:11;grid-row:${r + 1}">+${n - r}</div>`;
+  }
+  for (let k = 0; k < n; k++) html += `<div class="lab" style="grid-column:${k + 2};grid-row:10">${'abcdefghi'[human === 0 ? k : n - 1 - k]}</div>`;
+  $('board').innerHTML = html;
+
+  // Status line.
+  const you = human === 0 ? 'Blue' : 'Red', bot = 1 - human;
+  let st;
+  if (w !== null) {
+    const a = s.score[human], z = s.score[bot];
+    st = a === z ? `Tied ${a}–${z}. The tie goes to the second player: ${w === human ? 'you win' : 'the bot wins'}.`
+      : w === human ? `You win ${a}–${z}.` : `The bot wins ${z}–${a}.`;
+  } else if (thinking) st = 'The bot is thinking…';
+  else if (s.turn === human && s.troops[human] === 0) st = 'You have no troops left. The bot plays on.';
+  else if (s.turn !== human) st = 'The bot has no troops left. Keep going.';
+  else st = selected === null ? `Your move (${you}). Select a troop.` : 'Choose where it marches, or build a wall.';
+  $('status').textContent = st;
+
+  // Scores.
+  const walls = [0, 0];
+  for (let c = 0; c < NN; c++) if (b[c] && kOf(b[c]) === WALL) walls[owner(b[c])]++;
+  $('nameYou').innerHTML = `<span class="swatch p${human}"></span>You`;
+  $('nameBot').innerHTML = `<span class="swatch p${bot}"></span>Bot`;
+  $('sYou').textContent = s.score[human]; $('sBot').textContent = s.score[bot];
+  $('tYou').textContent = s.troops[human]; $('tBot').textContent = s.troops[bot];
+  $('wYou').textContent = walls[human]; $('wBot').textContent = walls[bot];
+  $('cYou').textContent = s.lost[bot]; $('cBot').textContent = s.lost[human];
+
+  $('build').disabled = selected === null;
+  $('undo').disabled = states.length < 2;
+
+  // Move list: x = capture, # = became a wall.
+  let text = '';
+  for (let i = 0; i < notes.length; i++)
+    text += i % 2 === 0 ? String(i / 2 + 1).padStart(2) + '. ' + notes[i].text.padEnd(8) : notes[i].text + '\n';
+  const box = $('moves');
+  box.textContent = text;
+  box.scrollTop = box.scrollHeight;
+}
+
+$('board').addEventListener('click', e => {
+  const el = e.target.closest('.cell');
+  if (!el) return;
+  const c = +el.dataset.c, s = cur();
+  if (over() || thinking || s.turn !== human) return;
+  if (selected !== null && targetsOf(selected).includes(c)) return play(selected * 128 + c);
+  const t = s.b[c];
+  selected = t && owner(t) === human && kOf(t) !== WALL && c !== selected ? c : null;
+  render();
+});
+$('build').addEventListener('click', () => { if (selected !== null) play(selected * 128 + BUILD); });
+$('new').addEventListener('click', newGame);
+$('undo').addEventListener('click', undo);
+$('side').addEventListener('change', newGame);
+$('threats').addEventListener('change', render);
+
+// Test hooks for automated checks.
+window.castle = { state: cur, game, play, select: c => { selected = c; render(); }, human: () => human, thinking: () => thinking };
+
+newGame();
+</script>
+</body>
+</html>
