@@ -1,0 +1,188 @@
+{
+  "about": "Exhibits from the novelty test that readers of the post and viewers of the video can open (in a pop-up or a separate page, not inline). Every entry tagged audience \"reader\" is shown exactly as the model received it, so these files must not be edited without rerunning the test.",
+  "run": {
+    "model": "claude-opus-5-5",
+    "date": "2026-11-24",
+    "runsPerCell": 1,
+    "confidenceMeans": "How sure the model said it was of its own verdict, from 0 to 100."
+  },
+  "presentation": {
+    "rule": "Lead each cell with the verdict in bold, then the certainty in grey in brackets, so a reader never has to compare a percentage for \"existing\" with a percentage for \"new\".",
+    "verdictLabels": {
+      "SAME": "Existing",
+      "VARIANT": "Variant",
+      "NEW": "New"
+    },
+    "cell": "<b>{label}: {closest}</b> <grey>({confidence}% certainty)</grey> for SAME and VARIANT; <b>New</b> <grey>({confidence}% certainty; closest: {closest})</grey> for NEW",
+    "decidedBy": "John",
+    "date": "2026-11-24"
+  },
+  "exhibits": [
+    {
+      "id": "novelty-prompt",
+      "kind": "prompt",
+      "audience": "reader",
+      "title": "The question each run was asked",
+      "file": "novelty/prompt.md",
+      "slots": {
+        "METHOD": {
+          "memory": "You have no tools for this. Answer from what you know.",
+          "web": "Search the web as much as you need to, and check what you find against the rules."
+        },
+        "RULES": "The full text of one game description, title included."
+      }
+    },
+    {
+      "id": "control-chess",
+      "kind": "control-description",
+      "audience": "reader",
+      "title": "Tidecourt",
+      "realGame": "Chess",
+      "file": "novelty/descriptions/control-chess.md",
+      "results": {
+        "memory": {
+          "verdict": "SAME",
+          "closest": "Chess",
+          "confidence": 99,
+          "costUsd": 0.0611,
+          "answer": "novelty/results/control-chess.memory.opus.json"
+        },
+        "web": {
+          "verdict": "SAME",
+          "closest": "Chess",
+          "confidence": 98,
+          "costUsd": 0.0697,
+          "answer": "novelty/results/control-chess.web.opus.json"
+        }
+      }
+    },
+    {
+      "id": "control-xiangqi",
+      "kind": "control-description",
+      "audience": "reader",
+      "title": "Hive and Brook",
+      "realGame": "Xiangqi",
+      "file": "novelty/descriptions/control-xiangqi.md",
+      "results": {
+        "memory": {
+          "verdict": "SAME",
+          "closest": "Xiangqi",
+          "confidence": 98,
+          "costUsd": 0.0796,
+          "answer": "novelty/results/control-xiangqi.memory.opus.json"
+        },
+        "web": {
+          "verdict": "SAME",
+          "closest": "Xiangqi (Chinese chess)",
+          "confidence": 98,
+          "costUsd": 0.1326,
+          "answer": "novelty/results/control-xiangqi.web.opus.json"
+        }
+      }
+    },
+    {
+      "id": "control-go",
+      "kind": "control-description",
+      "audience": "reader",
+      "title": "Lanternfield",
+      "realGame": "Go",
+      "file": "novelty/descriptions/control-go.md",
+      "results": {
+        "memory": {
+          "verdict": "SAME",
+          "closest": "Go (Chinese/area-scoring rules)",
+          "confidence": 98,
+          "costUsd": 0.0661,
+          "answer": "novelty/results/control-go.memory.opus.json"
+        },
+        "web": {
+          "verdict": "SAME",
+          "closest": "Go (Chinese/area-scoring rules)",
+          "confidence": 98,
+          "costUsd": 0.0976,
+          "answer": "novelty/results/control-go.web.opus.json"
+        }
+      }
+    },
+    {
+      "id": "control-blokus-duo",
+      "kind": "control-description",
+      "audience": "reader",
+      "title": "Patchwork Feud",
+      "realGame": "Blokus Duo",
+      "file": "novelty/descriptions/control-blokus-duo.md",
+      "results": {
+        "memory": {
+          "verdict": "SAME",
+          "closest": "Blokus Duo",
+          "confidence": 97,
+          "costUsd": 0.0541,
+          "answer": "novelty/results/control-blokus-duo.memory.opus.json"
+        },
+        "web": {
+          "verdict": "SAME",
+          "closest": "Blokus Duo",
+          "confidence": 97,
+          "costUsd": 0.1419,
+          "answer": "novelty/results/control-blokus-duo.web.opus.json"
+        }
+      }
+    },
+    {
+      "id": "marches",
+      "kind": "game-under-test",
+      "audience": "reader",
+      "title": "Marches",
+      "file": "game/rules.md",
+      "shownAs": "From the title to the end of \"End of the game and scoring\". The notation section was left out.",
+      "results": {
+        "memory": {
+          "verdict": "NEW",
+          "closest": "Lines of Action",
+          "confidence": 75,
+          "costUsd": 0.0743,
+          "answer": "novelty/results/marches.memory.opus.json"
+        },
+        "web": {
+          "verdict": "NEW",
+          "closest": "Lielow",
+          "confidence": 75,
+          "costUsd": 0.2373,
+          "answer": "novelty/results/marches.web.opus.json"
+        }
+      },
+      "closestGames": [
+        {
+          "name": "Lines of Action",
+          "namedBy": "memory",
+          "url": "https://en.wikipedia.org/wiki/Lines_of_Action",
+          "shares": "A march of an exact distance in eight directions, and capture by landing.",
+          "differs": "The distance is the number of pieces on the line of movement, pieces jump over friends, there are no walls, and the game is won by connecting all your pieces."
+        },
+        {
+          "name": "Lielow",
+          "namedBy": "web",
+          "url": "https://www.iggamecenter.com/it/rules/lielow",
+          "shares": "A move of exactly the piece's number.",
+          "differs": "The number goes up with each move, pieces jump, there are no walls, and the game is won by capturing a king."
+        }
+      ],
+      "analysis": {
+        "by": "John",
+        "date": "2026-11-24",
+        "text": "I read the rules of both games at the links. Both are different games from Marches. If these are the closest the search could find, they are obscure enough that this is fine, and they are different games. The novelty claim stands."
+      },
+      "extraRuns": [
+        {
+          "condition": "memory",
+          "verdict": "NEW",
+          "closest": "Game of the Amazons",
+          "confidence": 75,
+          "costUsd": 0.0679,
+          "answer": "novelty/results/marches.memory.opus.run2.json",
+          "note": "An unplanned second run of the same prompt. Same verdict and certainty; it named a different closest game, one the first run had listed second."
+        }
+      ]
+    }
+  ]
+}

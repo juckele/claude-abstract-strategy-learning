@@ -1,0 +1,52 @@
+{
+ "reconstructed": "The CLI result file for this run was overwritten by an accidental second run on 2026-11-24 (kept as marches.memory.opus.run2.json). This file was rebuilt from the session transcript: the answer text and token usage are the originals, and the cost is recomputed from that usage at list prices. It equals the cost the CLI reported at the time, $0.0743138.",
+ "session_id": "8d0c032e-f44a-4121-af5d-5c2f08fbde3c",
+ "is_error": false,
+ "num_turns": 1,
+ "result": "# Prior-art assessment: Marches\n\n## 1. Classification\n\nI know of no published game with these rules. Several parts of Marches appear in existing games:\n\n- Two full home rows of pieces facing each other.\n- Straight-line moves in eight directions over an exact distance.\n- Capture by landing on an enemy piece.\n- Pieces that become permanent blockers.\n\nThe combination is not one I recognise, and the core of it seems to be new. That core is three rules together:\n\n- Each troop's move length is fixed by its own countdown: 4, then 3, then 2, then 1.\n- When the countdown runs out, or the player chooses to build, the troop turns into an immovable wall.\n- The score is the sum of how far forward each wall stands.\n\nThis means each troop's entire career is at most four marches long, and nothing else in the position changes how far it moves. It also means the game has no single win condition, such as connecting groups, reaching the back row or stalemating the opponent. The result is an accumulated positional score, decided only when every troop has become a wall or been captured.\n\n## 2. Closest existing games\n\n**Lines of Action** (Claude Soucie; popularised by Sid Sackson) is the closest in how pieces move.\n- Same: moves go in a straight line in eight directions over an *exact* distance, and capture is by landing on an enemy piece.\n- Different: in Lines of Action the distance equals the number of pieces, of both colours, on the line of movement, so it changes with the position. In Marches it is a personal countdown on each troop.\n- Different: Lines of Action lets a piece jump over friendly pieces. Marches lets nothing jump.\n- Different: Lines of Action is played on 8×8 with 12 pieces each, starting on the edges.\n- Different: Lines of Action has no walls, and you win by connecting all your pieces into one group, not by scoring.\n\n**Game of the Amazons** is the closest in how the board fills with permanent blockers.\n- Same: Amazons has permanent, uncapturable blocking squares (arrows), and the board gradually fills up.\n- Different: Amazons uses 10×10 and four queens each. Queens move any distance and then shoot an arrow. The pieces themselves never turn into blockers.\n- Different: Amazons has no captures, and the last player able to move wins. That makes it a territory and mobility game, whereas Marches rewards advancement.\n\n**Breakthrough** (Dan Troyka) is the closest in setup and in its forward-race character.\n- Same: two full home rows each, and getting deep into enemy territory is what matters.\n- Different: Breakthrough pieces step forward one square and capture diagonally.\n- Different: Breakthrough has no walls. The game is won outright by reaching the far row, not by a point total.\n\n**Other partial echoes:**\n- Pieces with fixed movement values appear in Gyges and Kamisado, but the values work differently and neither has a countdown.\n- Pieces that freeze into blockers appear in games such as Isolation, where squares are removed, and in the walls of Quoridor.\n\nNone of these carries over in a meaningful way.\n\n## 3. Reusable strategy and software\n\n**Strategy writing:** I know of none that applies directly. Lines of Action and Amazons strategy is built around connection and territory respectively, so it does not transfer. A few principles from other games carry over loosely:\n- Tempo and timing, deciding when to commit, as in Amazons.\n- Blocking enemy lines with your own permanent pieces.\n- The trade-off between advancing and capturing. A captured troop scores nothing for its owner, which is equivalent to denying the opponent up to 9 points.\n\n**Programs:** no dedicated engine exists that I know of. The rules are easy to encode in general game systems, so a strong player could be built quickly with little work:\n- **Ludii** (Ludeme language) and **OpenSpiel** (add a game class). AlphaZero, MCTS and alpha-beta then work as provided.\n- A **Zillions of Games** script, or a GGP/GDL description, would also work.\n- The state is small: 81 cells, with each troop's counter between 0 and 4. The game is guaranteed to end within 288 turns, and the branching factor is modest, roughly 36 troops × up to 8 directions plus a build move.\n  - Because of this, plain MCTS or alpha-beta with a material-plus-advancement evaluation should play well with almost no tuning.\n  - Late-game positions are likely to be solvable exactly.\n\nEngines written for Lines of Action, such as MIA, and for Amazons, such as Invader, cannot be reused without rewriting their move generation and evaluation, so in practice they cannot be reused.\n\nVERDICT: NEW\nCLOSEST: Lines of Action\nCONFIDENCE: 75",
+ "total_cost_usd": 0.0743138,
+ "usage": {
+  "input_tokens": 2,
+  "cache_creation_input_tokens": 3177,
+  "cache_read_input_tokens": 649,
+  "output_tokens": 2438,
+  "output_tokens_details": {
+   "thinking_tokens": 868
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 3177,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2438,
+    "cache_read_input_tokens": 649,
+    "cache_creation_input_tokens": 3177,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 3177
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 2,
+   "outputTokens": 2438,
+   "cacheReadInputTokens": 649,
+   "cacheCreationInputTokens": 3177,
+   "webSearchRequests": 0,
+   "costUSD": 0.0743138
+  }
+ }
+}
