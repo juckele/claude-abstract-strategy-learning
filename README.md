@@ -8,7 +8,12 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-23): planning. The game isn't designed yet.
+Status (2026-11-24): the game is chosen and the tooling is being built. No measured run has started.
+
+- **Done:** the game is Marches (`game/rules.md`), it passed the novelty check (`novelty/README.md`), and the
+  referee handles Marches, chess and Tidecourt, with a pass gate for engines.
+- **In review:** the task text for the engine-building runs (`study/engine-build/`).
+- **Not built:** the harness that launches a measured run and records its cost and transcript.
 
 ## The claim under test
 
@@ -43,8 +48,9 @@ Having an LLM write a tool pays off in two separate ways:
 - Unmeasured work (game design, the referee, analysis, charts) is kept apart and labelled as such.
 - Measured agents get the rules as text and a referee they can call. They don't see the referee's source,
   the design lab, or each other's work.
-- Quality is measured head to head: the engine against the model playing directly. The engine mixed with
-  random moves at known ratios gives a ladder to place the model's own play on.
+- Quality is measured head to head: the engine against the model playing directly. Weakened versions of the
+  engine give a ladder to place the model's own play on. A weakened version adds random noise to every one of
+  the engine's move scores and plays the highest total, from the full engine down to a random mover.
 - Budget for measured runs: under $200 at list price. Up to $500 only if the extra data is clearly worth it.
 
 ## Recording for the post and the video
