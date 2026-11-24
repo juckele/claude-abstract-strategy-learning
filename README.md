@@ -51,9 +51,25 @@ Having an LLM write a tool pays off in two separate ways:
 
 - The referee logs every game move by move, so any game can be replayed and filmed later.
 - Every chart is produced by a script from logged data.
+- Weakened players are named by engine share in the post, the video and the playable page: "50% engine", not
+  "9 points of noise" (John, 2026-11-24). The noise level behind each share (9 × (100 − E) / E points for
+  Marches) stays in the logs and the methods notes.
 
 ## Layout
 
+- `game/rules.md`: the rules of Marches, the game the study uses. This text is what agents under test are given.
+- `game/`: also the notation for chess and for Tidecourt (chess under an invented theme), used by the
+  engine-building runs.
+- `referee/`: unmeasured. The rules of each game in code (`rules.js` for Marches, `games/chess.js`, and
+  `games/tidecourt.js`, which translates to chess and back), players including engines weakened by noise
+  (`players.js`), a match runner that logs every move (`match.js`), the pass gate for an engine (`check.js`),
+  a local service agents under test call instead of reading the source (`server.js`, with the thin client
+  `castle`), and tests (`node referee/test.js`).
+- `study/engine-build/`: the task given to an agent that builds an engine. `task.md` is shared by all three
+  games; `build-prompts.sh` adds each game's text and writes `prompts/`.
+- `novelty/`: the test of whether Marches already exists: the prompt, four well-known games described under
+  invented themes as controls, the script, and each run's answer and cost.
 - `lab/`: unmeasured design tools: candidate rule sets, self-play bots, playtest metrics.
+- `play/`: browser prototypes for playing the candidates against the lab's bots.
 
 More folders will be added as the study takes shape.
