@@ -24,7 +24,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync, cpSync } from 'node:fs';
 import { join } from 'node:path';
 import { readTranscript } from './audit.mjs';
-import { root, git, isDirty, runsFolder, sessionEnv, SESSION_FLAGS, findTranscript, transcriptCost, effortsIn, redactTree } from './common.mjs';
+import { root, git, isDirty, runsFolder, filedFolder, sessionEnv, SESSION_FLAGS, findTranscript, transcriptCost, effortsIn, redactTree } from './common.mjs';
 import { firstMessage, turnMessage, illegalMessage, readMove, VIEWS } from './direct-play/prompt.mjs';
 import { playGame } from '../referee/match.js';
 import { makePlayer } from '../referee/players.js';
@@ -47,7 +47,7 @@ const dirty = isDirty();
 if (dirty && !arg['allow-dirty'] && !trial) { console.error('the repo has uncommitted changes; commit first, or pass --allow-dirty for a trial'); process.exit(2); }
 
 // The session's folder is empty and stays empty: the model has no tools, so it can read and write nothing.
-const work = join(runsFolder(), id, 'work'), out = join(root, 'runs', id);
+const work = join(runsFolder(), id, 'work'), out = join(filedFolder(), id);
 for (const d of [work, out]) if (existsSync(d)) { console.error(`${d} already exists; a run id is used once`); process.exit(2); }
 mkdirSync(work, { recursive: true });
 

@@ -20,7 +20,7 @@ import { join, resolve } from 'node:path';
 import { enginePlayer } from '../referee/players.js';
 import { gameNamed } from '../referee/games/index.js';
 import { mulberry32 } from '../referee/rules.js';
-import { root } from './common.mjs';
+import { root, filedFolder } from './common.mjs';
 
 const arg = { runs: [] };
 for (let i = 2; i < process.argv.length; i++) {
@@ -77,7 +77,7 @@ if (arg.random) {
   writeFileSync(join(folder, 'random-grades.json'), JSON.stringify({ grader: { engine: arg.engine, timeMs }, from: picks.length, summary: summarise(moves), moves }, null, 1) + '\n');
   console.log(`random moves in ${arg.random}:`, JSON.stringify(summarise(moves)));
 } else {
-  const dirs = arg.runs.length ? arg.runs.map(d => resolve(d)) : readdirSync(join(root, 'runs')).map(d => join(root, 'runs', d));
+  const dirs = arg.runs.length ? arg.runs.map(d => resolve(d)) : readdirSync(filedFolder()).map(d => join(filedFolder(), d));
   for (const dir of dirs) {
     if (!existsSync(join(dir, 'game.json')) || !existsSync(join(dir, 'run.json'))) continue;
     const file = arg.opponent ? 'grades-opponent.json' : 'grades.json';

@@ -12,6 +12,10 @@ export const git = (...a) => execFileSync('git', ['-C', root, ...a], { encoding:
 // (matches/) are results, not inputs, so they don't count as changes.
 export const isDirty = () => git('status', '--porcelain', '--', '.', ':!runs', ':!matches') !== '';
 
+// Where finished runs are filed. $CASTLE_FILED lets a batch run from a second, clean checkout of this repo
+// (so the first can be edited meanwhile) and still file into the first's runs/ folder.
+export const filedFolder = () => process.env.CASTLE_FILED || join(root, 'runs');
+
 // Where sessions work: outside this repo and on a path that names nobody, since transcripts repeat that path
 // and are published.
 export const runsFolder = () => process.env.CASTLE_RUNS || '/tmp/castle-runs';

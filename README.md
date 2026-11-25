@@ -53,6 +53,19 @@ Having an LLM write a tool pays off in two separate ways:
 5. **Publish.** A blog post, a video with the same script, and a page where you can play the game against
    the engine.
 
+## The batch of builds (started 2026-11-25)
+
+- **Size.** Five Opus builds per game (the pilot build is the first), and three each for Sonnet and Haiku:
+  33 builds besides the pilot's three. One build per game couldn't separate a difference between games or
+  models from the difference between two runs.
+- **Same task.** Every build gets the task text the pilot got, unchanged, with the $10 cap.
+- **Order.** Opus first, then Sonnet, then Haiku. Each game has its own chain (`study/build-chain.sh`), so
+  two builds of one game never run at once, and three builds run at a time. That is a difference from the
+  pilot, which ran alone: a build's own test matches now share the computer with two other builds.
+- **Spending guard.** A chain starts no new build once measured spending reaches $170 (`study/spent.mjs`).
+- **Afterwards.** Each build's gate is run again on a quiet computer if it failed under load. Then the
+  engines of each game play each other and are placed on the ladder.
+
 ## Measurement rules
 
 - Every measured run is a Claude Opus, Sonnet or Haiku agent, so its transcript prices exactly at API list

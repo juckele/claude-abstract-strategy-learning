@@ -20,7 +20,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, writeFileSync, readFileSync, chmodSync, existsSync, cpSync, openSync } from 'node:fs';
 import { join } from 'node:path';
 import { audit, readTranscript } from './audit.mjs';
-import { root, git, isDirty, runsFolder, sessionEnv, SESSION_FLAGS, findTranscript, transcriptCost, effortsIn, redactTree } from './common.mjs';
+import { root, git, isDirty, runsFolder, filedFolder, sessionEnv, SESSION_FLAGS, findTranscript, transcriptCost, effortsIn, redactTree } from './common.mjs';
 
 const arg = {};
 for (let i = 2; i < process.argv.length; i++) { const k = process.argv[i].replace(/^--/, ''); if (k === 'allow-dirty') arg[k] = true; else arg[k] = process.argv[++i]; }
@@ -34,7 +34,7 @@ if (dirty && !arg['allow-dirty']) { console.error('the repo has uncommitted chan
 
 const runs = runsFolder();
 // The folder above `work` holds nothing else, so a look at ".." finds no other run.
-const work = join(runs, id, 'work'), meta = join(runs, id + '-meta'), out = join(root, 'runs', id);
+const work = join(runs, id, 'work'), meta = join(runs, id + '-meta'), out = join(filedFolder(), id);
 for (const d of [work, meta, out]) if (existsSync(d)) { console.error(`${d} already exists; a run id is used once`); process.exit(2); }
 mkdirSync(work, { recursive: true }); mkdirSync(meta, { recursive: true });
 

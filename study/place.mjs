@@ -19,7 +19,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { gameNamed } from '../referee/games/index.js';
 import { mulberry32 } from '../referee/rules.js';
-import { root } from './common.mjs';
+import { root, filedFolder } from './common.mjs';
 
 const arg = {};
 for (let i = 2; i < process.argv.length; i += 2) arg[process.argv[i].slice(2)] = process.argv[i + 1];
@@ -29,8 +29,8 @@ const { scale, margin } = game.mix;
 
 // Every graded game of this game, with what its run says about it.
 const games = [];
-for (const id of readdirSync(join(root, 'runs'))) {
-  const dir = join(root, 'runs', id);
+for (const id of readdirSync(filedFolder())) {
+  const dir = join(filedFolder(), id);
   if (!existsSync(join(dir, file))) continue;
   const run = JSON.parse(readFileSync(join(dir, 'run.json'), 'utf8'));
   if (run.game !== game.name || run.trial || run.dirty || run.void) continue;
