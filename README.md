@@ -8,14 +8,24 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-24): the tooling is built and the pilot has run. The full batch has not started.
+Status (2026-11-25): one build per game and a first round of direct play are done. The full batch of builds
+has not started.
 
 - **Done:** the game is Marches (`game/rules.md`), it passed the novelty check (`novelty/README.md`), and the
-  referee handles Marches, chess and Tidecourt, with a pass gate for engines. The harness
-  (`study/run-build.mjs`) launches a measured engine-building run and files its cost, transcript and audit.
-- **Pilot:** one Opus build per game, each with a $10 cap. All three passed the gate. They cost $3.49 (chess),
-  $1.44 (Tidecourt) and $2.56 (Marches), $7.49 in all. Records are in `runs/pilot-opus-*-1/`.
-- **Not done:** the full batch of builds, the ladders, the checks on analysis scores, and the direct-play runs.
+  referee handles Marches, chess and Tidecourt, with a pass gate for engines. Two harnesses file measured
+  runs: `study/run-build.mjs` (a model builds an engine) and `study/run-play.mjs` (a model plays a game).
+- **Pilot builds:** one Opus build per game, each with a $10 cap. All three passed the gate. They cost $3.49
+  (chess), $1.44 (Tidecourt) and $2.56 (Marches). Records are in `runs/pilot-opus-*-1/`.
+- **Direct play, first round:** 80 games of Marches against the Opus engine and weakened versions of it: Opus
+  24, Sonnet 28, Haiku 28, half with the position shown each turn and half with only the last move. They
+  cost $49.56. No model won a game against the 25% rung or anything stronger. Records are in
+  `runs/play-*` and `runs/pilot-play-*`; the placement tables are in `analysis/`.
+- **Open question:** graded move by move by the engine, the models play like 3% to 7% engine, but by game
+  results they sit higher (Opus breaks even near the 15% to 20% rungs). Grading the rungs' own moves the same
+  way puts each rung on its own share, so the gap is not in the arithmetic. It is not explained yet.
+- **Not done:** the full batch of builds, direct play with the legal moves listed, the checks on analysis
+  scores, charts, and the post.
+- **Spent on measured runs:** $57.05 of the $200 budget.
 
 ## The claim under test
 
@@ -101,8 +111,12 @@ Having an LLM write a tool pays off in two separate ways:
   transcript.
 - `study/common.mjs`: what both harnesses share: how a session is launched, list prices, the cost check
   against the transcript, and the clean-up of names in filed runs.
+- `study/grade.mjs` and `study/place.mjs`: unmeasured. The first has an engine analyse every position a model
+  faced in direct play and records what each move gave up. The second turns that into a place on the ladder:
+  the mix that would have lost as many points in the same positions. `analysis/` holds its tables.
 - `study/play.mjs`: unmeasured. Plays matches between built engines, or one engine against weakened versions
-  of itself, and files every game under `matches/`. `referee/tidecourt-as-chess.js` lets a Tidecourt engine
+  of itself, and writes every game under `matches/`. Only each match's `summary.json` is in git; the game logs
+  stay on the computer that played them. `referee/tidecourt-as-chess.js` lets a Tidecourt engine
   play a chess engine.
 - `build/` (not in git): engines compiled from `runs/<id>/engine-source/` for those matches.
 - `novelty/`: the test of whether Marches already exists: the prompt, four well-known games described under
