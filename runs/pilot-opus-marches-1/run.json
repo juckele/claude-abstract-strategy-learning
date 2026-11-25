@@ -1,0 +1,69 @@
+{
+ "id": "pilot-opus-marches-1",
+ "game": "marches",
+ "model": "opus",
+ "budgetUsd": 10,
+ "commit": "fe5fdd6808e4f966c017d9c38f1a474113014f99",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-24T19:12:42.137Z",
+ "finished": "2026-11-24T20:28:39.076Z",
+ "minutes": 75.9,
+ "session": "80168088-742d-4fad-bc60-3c336faf6681",
+ "exitCode": 0,
+ "costUsd": 2.5597364000000002,
+ "costFromTranscriptUsd": 2.559736,
+ "models": {
+  "claude-opus-5-5": {
+   "inputTokens": 132,
+   "outputTokens": 61935,
+   "cacheReadInputTokens": 3464782,
+   "cacheCreationInputTokens": 78444,
+   "webSearchRequests": 0,
+   "costUSD": 2.5597364000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 26007,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 78444,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 67,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 66,
+ "checksRunBySession": 9,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 943 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 59 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 1,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is finished and passes the full `./castle check`: all 20 games won with no faults, 59 of 60 analysis first lines matched the move played, the slowest answer was 971 ms, and no analysis put every other move on one score. It's in `engine.c`, and `make` builds `./engine`.\n\n**How it searches**\n- Alpha-beta with iterative deepening, a 64 MB transposition table, killer moves and a history table for move ordering, late-move reductions and futility pruning near the leaves.\n- At the leaves a short capture-only search runs, at most two captures deep. Letting it go deeper blew up in capture-heavy positions (only depth 2 was reached) and played worse in self-play.\n- Each answer runs in two phases, and `move` and `analyze` use the same routine, so the first line of `analyze` is the move `move` would play:\n  1. For about 30–60% of the time it searches only to find the best move, reaching about depth 8–10 in the middlegame at 1000 ms.\n  2. For the rest it searches every legal move fully at one shared, shallower depth (about 6–8). The best move keeps its deep score. Each other move's score is the deep score plus its shallow-search gap to the best move, so the gaps between moves stay meaningful.\n- This two-phase design beat my first version, which scored every move fully at every depth: it won 65 of 90 self-play games, by about 9 points per game.\n- It stops at about 80% of the time given. Run alone it answers in about 0.85 s at 1000 ms. Under the checker's load the slowest answer was 971 ms.\n\n**How it evaluates**\n- Scores are in points, for the side that just moved: walls count exactly as the rules score them.\n- Each troop is valued at its row plus a discount of how far forward it could still get, based on its best legal march right now.\n- If several of the side to move's troops can be captured, it is penalised, since it can save only one.\n- The side to move gets a 1-point bonus.\n- A position counts as decided when one side's walls are already out of reach of the other side's maximum. The game end is scored exactly. Forced wins print as 30001 plus the margin, forced losses as −30001 minus it.\n\n**What I tested**\n- The referee check at 1000 ms several times, plus quick `./castle check 4 200` runs.\n- Positions where the side to move has no troops (it prints `pass`) and near-terminal positions.\n- Self-play matches of about 200 games for each change, scored by average point margin because wins alone were too noisy. Kept: the two-phase root, futility pruning, the side-to-move bonus and the shorter capture search. No measurable gain: other weights, a troop-value table fitted to self-play results, null-move pruning, mobility terms, other reduction settings.\n\n**Known weaknesses**\n- The evaluation is simple and has no idea of longer-term blocking or lanes; changing its weights made no measurable difference, so it is probably the main limit on strength.\n- Except for the best move, scores come from the shallower phase-2 search. Another move can look as good as the best there, and is then shown with the same score as the best.\n- All my testing was self-play against itself, which only measures strength relative to its own versions. I have no idea how it compares with other engines.\n- Blue's first-move edge is large in self-play, so results from the Red side swing a lot.\n- The checker's timing showed about 120 ms more overhead than a standalone run. The engine always finished under the time given in my last check, but there is not much margin.\n- `engine.c` also contains a self-play mode I used for tuning. `move` and `analyze` never use it, and they read no files.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 11
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-24",
+  "note": "The one flagged command is a false alarm: the two dots are inside a usage comment in a test script the session wrote to /tmp. Its other files outside the work folder are its own test output in /tmp, copied to outside-files/. It read nothing it had not written and ran no network command or outside game program."
+ }
+}

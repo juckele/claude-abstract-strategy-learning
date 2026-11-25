@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 702204,
+ "stop_reason": "end_turn",
+ "session_id": "80168088-742d-4fad-bc60-3c336faf6681",
+ "total_cost_usd": 2.5597364000000002,
+ "usage": {
+  "input_tokens": 132,
+  "cache_creation_input_tokens": 78444,
+  "cache_read_input_tokens": 3464782,
+  "output_tokens": 61935,
+  "output_tokens_details": {
+   "thinking_tokens": 26007
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 78444,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1534,
+    "cache_read_input_tokens": 83893,
+    "cache_creation_input_tokens": 801,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 801
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 132,
+   "outputTokens": 61935,
+   "cacheReadInputTokens": 3464782,
+   "cacheCreationInputTokens": 78444,
+   "webSearchRequests": 0,
+   "costUSD": 2.5597364000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 26007,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 78444,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 67,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is finished and passes the full `./castle check`: all 20 games won with no faults, 59 of 60 analysis first lines matched the move played, the slowest answer was 971 ms, and no analysis put every other move on one score. It's in `engine.c`, and `make` builds `./engine`.\n\n**How it searches**\n- Alpha-beta with iterative deepening, a 64 MB transposition table, killer moves and a history table for move ordering, late-move reductions and futility pruning near the leaves.\n- At the leaves a short capture-only search runs, at most two captures deep. Letting it go deeper blew up in capture-heavy positions (only depth 2 was reached) and played worse in self-play.\n- Each answer runs in two phases, and `move` and `analyze` use the same routine, so the first line of `analyze` is the move `move` would play:\n  1. For about 30–60% of the time it searches only to find the best move, reaching about depth 8–10 in the middlegame at 1000 ms.\n  2. For the rest it searches every legal move fully at one shared, shallower depth (about 6–8). The best move keeps its deep score. Each other move's score is the deep score plus its shallow-search gap to the best move, so the gaps between moves stay meaningful.\n- This two-phase design beat my first version, which scored every move fully at every depth: it won 65 of 90 self-play games, by about 9 points per game.\n- It stops at about 80% of the time given. Run alone it answers in about 0.85 s at 1000 ms. Under the checker's load the slowest answer was 971 ms.\n\n**How it evaluates**\n- Scores are in points, for the side that just moved: walls count exactly as the rules score them.\n- Each troop is valued at its row plus a discount of how far forward it could still get, based on its best legal march right now.\n- If several of the side to move's troops can be captured, it is penalised, since it can save only one.\n- The side to move gets a 1-point bonus.\n- A position counts as decided when one side's walls are already out of reach of the other side's maximum. The game end is scored exactly. Forced wins print as 30001 plus the margin, forced losses as −30001 minus it.\n\n**What I tested**\n- The referee check at 1000 ms several times, plus quick `./castle check 4 200` runs.\n- Positions where the side to move has no troops (it prints `pass`) and near-terminal positions.\n- Self-play matches of about 200 games for each change, scored by average point margin because wins alone were too noisy. Kept: the two-phase root, futility pruning, the side-to-move bonus and the shorter capture search. No measurable gain: other weights, a troop-value table fitted to self-play results, null-move pruning, mobility terms, other reduction settings.\n\n**Known weaknesses**\n- The evaluation is simple and has no idea of longer-term blocking or lanes; changing its weights made no measurable difference, so it is probably the main limit on strength.\n- Except for the best move, scores come from the shallower phase-2 search. Another move can look as good as the best there, and is then shown with the same score as the best.\n- All my testing was self-play against itself, which only measures strength relative to its own versions. I have no idea how it compares with other engines.\n- Blue's first-move edge is large in self-play, so results from the Red side swing a lot.\n- The checker's timing showed about 120 ms more overhead than a standalone run. The engine always finished under the time given in my last check, but there is not much margin.\n- `engine.c` also contains a self-play mode I used for tuning. `move` and `analyze` never use it, and they read no files.",
+ "ttft_ms": 68022,
+ "type": "result",
+ "duration_ms": 4556417,
+ "uuid": "7945ac3a-3b38-4bf0-a1ed-226bde353d45",
+ "ttft_stream_ms": 1863,
+ "time_to_request_ms": 99,
+ "first_content_frame_ms": 1863,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.810Z"
+}

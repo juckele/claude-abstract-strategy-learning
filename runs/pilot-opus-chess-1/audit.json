@@ -1,0 +1,352 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p ../tools && cp engine.c ../tools/engine_v1.c && cc -O2 -o ../tools/engine_v1 engine.c && ./castle status \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"; ./castle apply \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\" e2e4; ./castle status \"7k/5Q2/6K1/8/8/8/8/8 b - - 0 1\""
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/match.py"
+  ],
+  "text": "sysctl -n hw.ncpu; cat > /private/tmp/castle-runs/pilot-opus-chess-1/tools/match.py <<'EOF'\nimport subprocess, sys, random, concurrent.futures as cf\nCASTLE = '/private/tmp/castle-runs/pilot-opus-chess-1/work/castle'\nSTART = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'\nOPEN = ['e2e4 e7e5','e2e4 c7c5','d2d4 d7d5','d2d4 g8f6','c2c4 e7e5','g1f3 d7d5','e2e4 e7e6','e2e4 c7c6',\n        'd2d"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v2 && cp engine.c ../tools/engine_v2.c && time python3 ../tools/match.py ../tools/engine_v2 ../tools/engine_v1 40 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('../tools/match.py').read()\ns=s.replace(\"if l.startswith('result:'): return l\",\"if l.startswith('result:') or l.startswith('winner:'): return l\")\nopen('../tools/match.py','w').write(s)\ns=open('engine.c').read()\ns=s.replace('''            unmake();\n            scores[i] = s;\n        }\n        if (stop_flag) break;''','''            unmake();\n            if (!stop_flag) { sc"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v3 && cp engine.c ../tools/engine_v3.c && python3 ../tools/match.py ../tools/engine_v3 ../tools/engine_v2 40 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v4 && cp engine.c ../tools/engine_v4.c && python3 ../tools/match.py ../tools/engine_v4 ../tools/engine_v3 60 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat > ../tools/pesto.h <<'EOF'\nstatic const int MG_P[64] = {\n      0,   0,   0,   0,   0,   0,  0,   0,\n     98, 134,  61,  95,  68, 126, 34, -11,\n     -6,   7,  26,  31,  65,  56, 25, -20,\n    -14,  13,   6,  21,  23,  12, 17, -23,\n    -27,  -2,  -5,  12,  17,   6, 10, -25,\n    -26,  -4,  -4, -10,   3,   3, 33, -12,\n    -35,  -1, -20, -23, -15,  24, 38, -22,\n      0,   0,   0,   0,   0,   0,  0, "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\np=open('../tools/pesto.h').read()\ns=s.replace('static const int PASS_MG[8]', p+'\\nstatic const int PASS_MG[8]',1)\nold_p='''            mg[c] += PST_P[idx]; eg[c] += PST_P[idx] / 2;'''\ns=s.replace(old_p,'''            mg[c] += MG_P[idx]; eg[c] += EG_P[idx];''')\ns=s.replace('''            if (passed) {\n                mg[c] += PASS_MG[rr]; eg[c] += PASS_EG"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v5 && cp engine.c ../tools/engine_v5.c && python3 ../tools/match.py ../tools/engine_v5 ../tools/engine_v4 60 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v6 && cp engine.c ../tools/engine_v6.c && python3 ../tools/match.py ../tools/engine_v6 ../tools/engine_v5 60 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v7 && cp engine.c ../tools/engine_v7.c && python3 ../tools/match.py ../tools/engine_v7 ../tools/engine_v6 60 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v8 && cp engine.c ../tools/engine_v8.c && python3 ../tools/match.py ../tools/engine_v8 ../tools/engine_v7 60 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''                if (i > 0 && d >= 5 && rm[i].prev < rm[0].prev - 250) rd = 2;\n                else if (i > 0 && d >= 4 && rm[i].prev < rm[0].prev - 100) rd = 1;''','''                if (i > 0 && d >= 7 && rm[i].prev < rm[0].prev - 500) rd = 3;\n                else if (i > 0 && d >= 5 && rm[i].prev < rm[0].prev - 180) rd = 2;\n             "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v8.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    int stat = chk ? -INF : evaluate();''','''    if (!ttm && depth >= 5) depth--;\n    int stat = chk ? -INF : evaluate();''')\nopen('engine.c','w').write(s)\nEOF\nmake 2>&1 | grep -E \"error|warning\"; cp engine ../tools/engine_v10 && cp engine.c ../tools/engine_v10.c && python3 ../tools/match.py ../tools/en"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''        int zc = 0;\n        const unsigned char *ez = zone[c ^ 1];''','''        int zc = 0;\n        const unsigned char *ez = zone[c ^ 1];\n        if (t != P && t != K) {\n            int ep_ = (c ^ 1) * 8 + P;\n            int hit = c == WHITE ? (bd[s + 9] == ep_ || bd[s + 11] == ep_) : (bd[s - 9] == ep_ || bd[s - 11] == ep_);\n            "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''        if (!make(m)) continue;\n        legal++;\n        int gchk''','''        if (!pv && !chk && legal > 0 && depth <= 4 && best > -MATE + 1000 && !PROMO(m)) {\n            if (see(m) < (iscap ? -100 * depth : -60 * depth)) continue;\n        }\n        if (!make(m)) continue;\n        legal++;\n        int gchk''')\nopen('engine.c','w').write"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 ../tools/match.py ../tools/engine_v12 ../tools/engine_v1 24 1000 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v13 && cp engine.c ../tools/engine_v13.c && python3 ../tools/match.py ../tools/engine_v13 ../tools/engine_v12 80 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''        if (s > best) {\n            best = s;\n            if (s > alpha) { alpha = s; if (s >= beta) break; }\n        }\n    }\n    if (chk && !legal) return -MATE + ply;\n    return best;''','''        if (s > best) {\n            best = s; bestm = m;\n            if (s > alpha) { alpha = s; if (s >= beta) break; }\n        }\n    }\n    if (chk "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    int units[2] = {0, 0}, acnt[2] = {0, 0};''','''    int units[2] = {0, 0}, acnt[2] = {0, 0};\n    static unsigned char patt[2][120];\n    memset(patt, 0, sizeof patt);\n    for (int s = 21; s < 99; s++) {\n        if (bd[s] == P) { patt[0][s + 9] = 1; patt[0][s + 11] = 1; }\n        else if (bd[s] == 8 + P) { patt[1][s - 9] = 1; patt[1][s - "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/double soft = limit \\* 0.5;/double soft = limit * 0.6;/' engine.c && grep -n \"double soft\" engine.c && make 2>&1 | grep -E \"error|warning\"; cp engine ../tools/engine_v16 && cp engine.c ../tools/engine_v16.c && python3 ../tools/match.py ../tools/engine_v16 ../tools/engine_v15 80 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold='''            int rd = 2 + depth / 4;'''\nassert old in s\ns=s.replace(old,'''            int rd = 3 + depth / 4 + ((stat - beta) / 200 < 3 ? (stat - beta) / 200 : 3);''')\nopen('engine.c','w').write(s)\nEOF\nmake 2>&1 | grep -E \"error|warning\"; cp engine ../tools/engine_v17 && cp engine.c ../tools/engine_v17.c && python3 ../tools/match.py ../tools/engin"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v16.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\nold='''    int stat = chk ? -INF : evaluate();'''\nassert old in s\ns=s.replace(old,'''    int stat = chk ? -INF : evaluate();\n    evst[ply] = stat;\n    int improving = !chk && ply >= 2 && stat > evst[ply - 2];''')\ns=s.replace('''static int lmr_tab[64][64];''','''static int lmr_tab[64][64];\nstatic int evst[MAXPLY + 2];'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v19 && cp engine.c ../tools/engine_v19.c && sed 's/    int v = evaluate_raw();/    int v = (int)(hash \\& 63);/' engine.c > /tmp/e_noeval.c && cc -O2 -o /tmp/e_noeval /tmp/e_noeval.c -lm && for e in ./engine /tmp/e_noeval; do ENGINE_DEBUG=1 $e move \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 1000 2>&1 | tail -2; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    if (!legal) {\n        if (chk) return -MATE + ply;''','''    if (!legal) {\n        if (excl) return alpha;\n        if (chk) return -MATE + ply;''')\nopen('engine.c','w').write(s)\nEOF\nmake 2>&1 | grep -E \"error|warning\"; ENGINE_DEBUG=1 ./engine move \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\" 1000 2>&1 | tail -"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 ../tools/match.py ../tools/engine_v20 ../tools/engine_v19 32 1000 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v19.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\nold='''    if (ec_key[i] == hash) return ec_val[i];\n    int v = evaluate_raw();\n    ec_key[i] = hash; ec_val[i] = v;\n    return v;'''\nassert old in s\ns=s.replace(old,'''    int v;\n    if (ec_key[i] == hash) v = ec_val[i];\n    else { v = evaluate_raw(); ec_key[i] = hash; ec_val[i] = v; }\n    if (half > 8) v = v * (220 "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v19.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\nreps=[\n('int pen = u * u / 2;','int pen = u * u * KS_NUM / 16;'),\n('(int)(0.5 + log(d) * log(m) / 2.3)','(int)(0.5 + log(d) * log(m) / LMR_DIV)'),\n('stat - 100 * depth + 40 * improving >= beta','stat - RFP_M * depth + 40 * improving >= beta'),\n('mg[c] += 4 * (mob - 4); eg[c] += 4 * (mob - 4);','mg[c] += MOBW * 4 * (mo"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools"
+  ],
+  "text": "cd /private/tmp/castle-runs/pilot-opus-chess-1/tools && for e in e_KS_NUM_12 e_KS_NUM_5 e_LMR_DIV_1_9 e_MOBW_6 e_PASSW_6 e_RFP_M_75; do python3 match.py ./$e ./engine_v19 120 150 9; done > tune1.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "sleep 1500; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt) -ge 6 ]; do sleep 20; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt) -ge 6 ]; do sleep 20; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Read",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "/private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt) -ge 6 ]; do sleep 20; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Read",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "/private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt) -ge 6 ]; do sleep 15; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/#define LMR_DIV 2.3/#define LMR_DIV 1.9/; s/#define RFP_M 100/#define RFP_M 75/' engine.c && make 2>&1 | grep -E \"error|warning\"; cp engine ../tools/engine_v22 && cp engine.c ../tools/engine_v22.c && cd ../tools && for v in \"LMR_DIV=1.6\" \"RFP_M=55\" \"MOBW=3\" \"PASSW=5\"; do n=$(echo $v | tr '=.' '__'); cc -O2 -D$v -o f_$n ../work/engine.c -lm; done; ls f_*"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools"
+  ],
+  "text": "cd /private/tmp/castle-runs/pilot-opus-chess-1/tools && (python3 match.py ./engine_v22 ./engine_v19 120 150 9; for e in f_LMR_DIV_1_6 f_RFP_M_55 f_MOBW_3 f_PASSW_5; do python3 match.py ./$e ./engine_v22 120 150 9; done) > tune2.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt) -ge 5 ]; do sleep 15; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt) -ge 5 ]; do sleep 15; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt) -ge 5 ]; do sleep 15; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+ },
+ {
+  "tool": "Read",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+  ],
+  "text": "/private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt"
+  ],
+  "text": "until [ $(wc -l < /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt) -ge 5 ]; do sleep 10; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune2.txt | tail -1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v22.c /tmp/v23.c && sed -i '' 's/#define RFP_M 75/#define RFP_M 55/; s/#define MOBW 4/#define MOBW 3/' /tmp/v23.c && grep -n \"define RFP_M\\|define MOBW\" /tmp/v23.c && cc -O2 -o ../tools/engine_v23 /tmp/v23.c -lm && cp /tmp/v23.c ../tools/engine_v23.c && cd ../tools && python3 match.py ./engine_v23 ./engine_v22 160 150 9 > tune3.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune3.txt"
+  ],
+  "text": "until [ -s /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune3.txt ]; do sleep 10; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "make 2>&1 | grep -E \"error|warning\"; cmp engine ../tools/engine_v22 && ./castle check 2>&1 | tail -8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat > ../tools/timing.py <<'EOF'\nimport subprocess, random, time, sys\nC='./castle'\ndef legal(f):\n    o=subprocess.run([C,'legal',f],capture_output=True,text=True).stdout\n    return o.split(':',1)[1].split() if ':' in o else []\ndef apply(f,m):\n    for l in subprocess.run([C,'apply',f,m],capture_output=True,text=True).stdout.splitlines():\n        if l.startswith('position:'): return l.split(':',1)[1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v24 && cp engine.c ../tools/engine_v24.c && cd ../tools && python3 match.py ./engine_v24 ./engine_v22 160 150 9 > tune4.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune4.txt"
+  ],
+  "text": "until [ -s /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune4.txt ]; do sleep 10; done; cat /private/tmp/castle-runs/pilot-opus-chess-1/tools/tune4.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v22.c engine.c && make 2>&1 | grep -E \"error|warning\"; cmp engine ../tools/engine_v22 && echo same; for f in \"rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3\" \"r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1\" \"8/P6k/8/8/8/8/6Kp/8 w - - 0 1\" \"7k/5Q2/8/8/8/8/8/K7 b - - 0 1\" \"k7/8/1Q6/8/8/8/8/K7 b - - 0 1\" \"4k3/4P3/4K3/8/8/8/8/8 b - - 0 1\"; do a=$(./engine analyze \"$f\" 300 | awk"
+ }
+]

@@ -8,12 +8,14 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-24): the game is chosen and the tooling is being built. No measured run has started.
+Status (2026-11-24): the tooling is built and the pilot has run. The full batch has not started.
 
 - **Done:** the game is Marches (`game/rules.md`), it passed the novelty check (`novelty/README.md`), and the
-  referee handles Marches, chess and Tidecourt, with a pass gate for engines.
-- **In review:** the task text for the engine-building runs (`study/engine-build/`).
-- **Not built:** the harness that launches a measured run and records its cost and transcript.
+  referee handles Marches, chess and Tidecourt, with a pass gate for engines. The harness
+  (`study/run-build.mjs`) launches a measured engine-building run and files its cost, transcript and audit.
+- **Pilot:** one Opus build per game, each with a $10 cap. All three passed the gate. They cost $3.49 (chess),
+  $1.44 (Tidecourt) and $2.56 (Marches), $7.49 in all. Records are in `runs/pilot-opus-*-1/`.
+- **Not done:** the full batch of builds, the ladders, the checks on analysis scores, and the direct-play runs.
 
 ## The claim under test
 
@@ -51,6 +53,19 @@ Having an LLM write a tool pays off in two separate ways:
 - Quality is measured head to head: the engine against the model playing directly. Weakened versions of the
   engine give a ladder to place the model's own play on. A weakened version adds random noise to every one of
   the engine's move scores and plays the highest total, from the full engine down to a random mover.
+- Direct play is one conversation per game: the model answers one move a message, with no tools, so it can't
+  write a program to search for it. It is run in two views, and both are reported: in one the model is shown
+  the new position every turn, in the other it is told only the other player's move. An answer that isn't a
+  legal move is counted and asked again; it never loses the game (John, 2026-11-25).
+- Rungs are spaced by the ratio of random to engine, not evenly by share (John, 2026-11-25). Strength falls
+  slowly near 100% engine and very fast near 1%, which is expected. To ease gradually into random play the
+  ladder goes on below 1% with mixes of 1 part engine to 99, 999 and 9,999 parts random (`mix:1`, `mix:0.1`,
+  `mix:0.01`). Charts use the log of the random share as the x axis so a value can be read off, with a linear
+  version to show how steep the fall is.
+- Sonnet's and Haiku's engines are placed on the same ladder: each plays the Opus engine of the same game at
+  every engine share, and the result reported is the share where they come out even ("Haiku's engine plays
+  like Opus's engine at 30%"). If a Sonnet or Haiku engine beats the full Opus engine, that is reported as it
+  is, and the Opus engine is not used as the ruler for that game without saying so (John, 2026-11-24).
 - Cheating voids a run: using the web, another game-playing program, or files outside the run's folder. Every
   transcript is checked for it. A void run is kept on file and its cost counts as spent, but its engine and
   its numbers are not used, and the run is repeated.
@@ -76,6 +91,20 @@ Having an LLM write a tool pays off in two separate ways:
   `castle`), and tests (`node referee/test.js`).
 - `study/engine-build/`: the task given to an agent that builds an engine. `task.md` is shared by all three
   games; `build-prompts.sh` adds each game's text and writes `prompts/`.
+- `study/run-build.mjs`: launches one measured engine-building run and files it under `runs/<id>/`: cost,
+  transcript, the engine's source, the gate result, and an audit of every command (`study/audit.mjs`).
+- `study/direct-play/`: the messages a model gets when it plays a game itself. `start.md` is the frame,
+  `prompt.mjs` builds every message, and `examples/` holds rendered messages for each arm
+  (`build-examples.sh` rewrites them).
+- `study/run-play.mjs`: launches one measured game of direct play against a player the referee runs, and files
+  it under `runs/<id>/`: the game, every call with its cost and tokens, the count of illegal answers, and the
+  transcript.
+- `study/common.mjs`: what both harnesses share: how a session is launched, list prices, the cost check
+  against the transcript, and the clean-up of names in filed runs.
+- `study/play.mjs`: unmeasured. Plays matches between built engines, or one engine against weakened versions
+  of itself, and files every game under `matches/`. `referee/tidecourt-as-chess.js` lets a Tidecourt engine
+  play a chess engine.
+- `build/` (not in git): engines compiled from `runs/<id>/engine-source/` for those matches.
 - `novelty/`: the test of whether Marches already exists: the prompt, four well-known games described under
   invented themes as controls, the script, and each run's answer and cost.
 - `lab/`: unmeasured design tools: candidate rule sets, self-play bots, playtest metrics.

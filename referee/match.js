@@ -20,7 +20,9 @@ import marches from './games/marches.js';
 // An engine that prints an illegal move, prints nothing, crashes or runs out of time forfeits the game.
 // openingPlies: that many plies at the start are random legal moves, so two players that never vary don't
 // replay one game. The seed fixes them. players: ready-made player functions, in place of blue and red specs.
-export async function playGame({ game = marches, blue, red, seed = 1, timeMs = 1000, id = `game-${seed}`, cwd, openingPlies = 0, players }) {
+// onMove is called with each move's log entry as it is played. A player that throws an error with `stop` set
+// ends the game unfinished, with no winner, instead of forfeiting it.
+export async function playGame({ game = marches, blue, red, seed = 1, timeMs = 1000, id = `game-${seed}`, cwd, openingPlies = 0, players, onMove }) {
   const rng = mulberry32(seed), [first, second] = game.sides;
   players ||= { [first]: await makePlayer(blue, { game, rng, timeMs, cwd }), [second]: await makePlayer(red, { game, rng, timeMs, cwd }) };
   let state = game.parse(game.start), result;
@@ -33,7 +35,11 @@ export async function playGame({ game = marches, blue, red, seed = 1, timeMs = 1
     else if (log.moves.length < openingPlies) choice = { move: legal[Math.floor(rng() * legal.length)], ms: 0, by: 'opening' };
     else {
       try { choice = await players[side](state, legal); }
-      catch (e) { log.fault = { side, ply: log.moves.length + 1, reason: e.message }; break; }
+      catch (e) {
+        if (e.stop) log.stopped = { side, ply: log.moves.length + 1, reason: e.message };
+        else log.fault = { side, ply: log.moves.length + 1, reason: e.message };
+        break;
+      }
       if (!legal.includes(choice.move)) {
         log.fault = { side, ply: log.moves.length + 1, reason: `illegal move: ${String(choice.move).slice(0, 40)}`, ms: choice.ms };
         break;
@@ -42,9 +48,10 @@ export async function playGame({ game = marches, blue, red, seed = 1, timeMs = 1
     const step = game.apply(state, choice.move);
     state = step.state;
     log.moves.push({ ply: log.moves.length + 1, side, move: choice.move, by: choice.by, ms: choice.ms, rank: choice.rank, loss: choice.loss,
-      ...step.notes, position: game.format(state) });
+      illegal: choice.illegal, ...step.notes, position: game.format(state) });
+    onMove?.(log.moves.at(-1));
   }
-  log.result = log.fault
+  log.result = log.stopped ? { winner: null, reason: 'unfinished', ...game.summary(state) } : log.fault
     ? { winner: game.sides.find(s => s !== log.fault.side), reason: 'forfeit', ...game.summary(state) }
     : { ...result, ...game.summary(state) };
   log.finished = new Date().toISOString();

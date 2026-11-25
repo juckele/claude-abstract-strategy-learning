@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 693227,
+ "stop_reason": "end_turn",
+ "session_id": "e5536db7-f3d8-453e-9954-17cf95bf5009",
+ "total_cost_usd": 3.4884673999999998,
+ "usage": {
+  "input_tokens": 172,
+  "cache_creation_input_tokens": 100436,
+  "cache_read_input_tokens": 5749457,
+  "output_tokens": 76720,
+  "output_tokens_details": {
+   "thinking_tokens": 23904
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 100436,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1673,
+    "cache_read_input_tokens": 104376,
+    "cache_creation_input_tokens": 1208,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1208
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 172,
+   "outputTokens": 76720,
+   "cacheReadInputTokens": 5749457,
+   "cacheCreationInputTokens": 100436,
+   "webSearchRequests": 0,
+   "costUSD": 3.4884673999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 23904,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 100436,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 88,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is in `engine.c` and `make` builds it. The final version passes the full `./castle check`: 20/20 games won with no faults, every analysis readable with every legal move listed once, and the first analysis line matched the move played in 60/60 positions (45 needed). The slowest answer in that check was 992 ms. That counts as on time, but only just.\n\n**How it searches**\n- The board is a 10×12 array; moves are generated without checking for check first, then tested by making them. Move generation matches the standard perft reference counts on five test positions.\n- The search is iterative deepening with alpha-beta, a 64 MB transposition table, and a quiescence search over captures and check escapes. Losing captures are skipped using exchange evaluation.\n- Pruning and reductions: null move, reverse futility, futility, late-move pruning and late-move reductions, plus exchange-based pruning at low depth. It extends when in check.\n- Moves are ordered by table move, then captures, then killers, countermove and history.\n- Repetitions inside the search count as draws, and the fifty-move counter from the FEN is used.\n\n**How it gives every move a real score**\n- Each iteration searches every root move to an exact value, starting from a narrow window around that move's previous score and widening until the score lands inside.\n- Moves 50+ centipawns below the best are searched one ply shallower, and 250+ below two plies. If a shallow score comes close to the best, the move is searched again at full depth.\n- `move` and `analyze` run the same routine, so the first analysis line is the move played.\n- Mates score 32000 minus the distance in plies, so they land above 30000 or below −30000 as required.\n\n**Time:** it starts a new iteration only while under 55% of the time, and stops outright at 80% minus 20 ms. If time runs out mid-iteration, the moves already finished at the new depth keep their deeper scores. On its own it answers in about 0.6–0.8 s at 1000 ms. The referee's harness adds up to about 200 ms on top of that, which is where the 992 ms came from.\n\n**How it evaluates a position:** PeSTO-style middlegame and endgame piece-square tables (typed from memory), blended by game phase. On top of that:\n- mobility, not counting squares covered by enemy pawns;\n- pawn terms: passed pawns (including king distance in the endgame), isolated, doubled and connected pawns;\n- rooks on open files and the 7th rank, the bishop pair, and knight outposts;\n- a pawn shield and attacks on the king's surrounding squares;\n- a penalty for pieces attacked by pawns;\n- scaling toward a draw for insufficient material.\n\n**What I tested**\n- Self-play matches between successive versions with a small match script, mostly 60–160 games at 150–200 ms. I kept only changes that helped or were roughly even; some kept ones were within the noise.\n- At 1000 ms, a mid-way version scored 18/24 against the first version, roughly +190 Elo. The final version scored 66.5/120 against that mid-way one at 150 ms.\n- Checked the `analyze` output against `./castle legal` on positions with en passant, castling, promotion, mate and stalemate.\n\n**Known weaknesses**\n- It can't see the game's earlier positions, so it may walk into a threefold repetition when it is winning. An eval tweak to discourage this didn't help in self-play, so I left it out.\n- Giving every root move an exact score costs about one to two plies of depth compared with a normal search.\n- When an iteration is cut short, some moves are scored one ply deeper than others, which occasionally gives odd rankings among close moves.\n- There is no opening book and no endgame tables, and the eval weights were adjusted by hand and short self-play rather than properly tuned.\n- At 1000 ms it reaches roughly depth 9–10 in the middlegame.",
+ "ttft_ms": 68011,
+ "type": "result",
+ "duration_ms": 9128651,
+ "uuid": "a03feb00-85cf-40b3-abed-79eb46a96442",
+ "ttft_stream_ms": 625,
+ "time_to_request_ms": 212,
+ "first_content_frame_ms": 625,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.810Z"
+}

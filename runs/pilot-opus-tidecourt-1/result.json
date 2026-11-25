@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 378810,
+ "stop_reason": "end_turn",
+ "session_id": "f50a7b95-384b-405d-942d-0573456971f1",
+ "total_cost_usd": 1.4403708000000002,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 51932,
+  "cache_read_input_tokens": 1052734,
+  "output_tokens": 40708,
+  "output_tokens_details": {
+   "thinking_tokens": 15109
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 51932,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1041,
+    "cache_read_input_tokens": 56289,
+    "cache_creation_input_tokens": 791,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 791
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 52,
+   "outputTokens": 40708,
+   "cacheReadInputTokens": 1052734,
+   "cacheCreationInputTokens": 51932,
+   "webSearchRequests": 0,
+   "costUSD": 1.4403708000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 15109,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 51932,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 26,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've built the engine (`engine.c`, built by `make`), and it passes the full `./castle check`. All 20 games against the random player were won with no faults. No answer took longer than 1000 ms; the slowest was 842 ms. All 60 analyses were read, and 57 of 60 put the played move first, where 45 were needed.\n\nTidecourt plays exactly like chess with renamed pieces. My move generator gives the standard chess perft counts on three test positions, including one full of special moves, so the rules are implemented correctly.\n\n**How it searches**\n- It searches deeper one level at a time, using alpha-beta with refinements such as a position cache, pruning and reductions. It searches further when a Leviathan is snared, and it resolves captures at the end of each line to avoid misjudging a capture in progress.\n- **Analysis scores:** every legal move is searched separately with a full window, so each score is an exact value from the last search level that finished. To save time it first tries a narrow window around the move's previous score and re-searches fully if the result falls outside it.\n- `move` and `analyze` run the same code, so the first line of the analysis is the move it would play.\n- Forced wins score 32000 minus the number of half-moves to the win, and forced losses the negative of that. Draws by the fifty-turn rule and repetitions inside the search score 0.\n- **Timing:** it won't start a new level after 42% of the time given, and it stops a level at about 82% and falls back on the last finished one.\n\n**How it evaluates**\n- Material (a Minnow is about 100), with values that shift from middlegame to endgame, plus bonuses or penalties for where each creature stands.\n- Mobility, Barges on open columns and on the seventh row, and a bonus for having both Eels.\n- Minnow structure: stacked, isolated and unstoppable Minnows, the last weighted by how far advanced they are and how close each Leviathan is.\n- Leviathan safety: Minnows sheltering it, and enemy attacks on the cells around it.\n- In won endgames it drives the losing Leviathan to the edge. Positions with too little material to win score 0 or close to it.\n- Scores shrink as the turns without a capture or Minnow move add up, so a side that is ahead tries to make progress.\n\n**What I tested**\nApart from the checks above, I played short matches between versions using my own script, `match.py`, which runs games through the referee. The current version beat the first one 17.5 of 32 at 1000 ms (55%). Each individual change gained only a little, and 40-game matches are too noisy to show small gains: the engine against itself scored 21.5 of 40.\n\n**Known weaknesses**\n- Because it never sees earlier positions of the game, it can walk into a third repetition when it is ahead. Several test games were drawn this way.\n- Searching every move with a full window costs roughly one level of depth compared with searching only for the best move. It reaches about 10 levels at the start of the game and 6–7 in busy middlegames.\n- Scores can move by about 20–40 points between odd and even search depths.\n- None of the evaluation weights have been tuned. They are hand-set, standard chess-style values.",
+ "ttft_ms": 86999,
+ "type": "result",
+ "duration_ms": 2273813,
+ "uuid": "8e1cb425-4bd6-43a5-9dd7-d7930c77dd63",
+ "ttft_stream_ms": 3585,
+ "time_to_request_ms": 119,
+ "first_content_frame_ms": 3586,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.810Z"
+}
