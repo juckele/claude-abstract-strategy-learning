@@ -22,7 +22,12 @@ has not started.
   `runs/play-*` and `runs/pilot-play-*`; the placement tables are in `analysis/`.
 - **Open question:** graded move by move by the engine, the models play like 3% to 7% engine, but by game
   results they sit higher (Opus breaks even near the 15% to 20% rungs). Grading the rungs' own moves the same
-  way puts each rung on its own share, so the gap is not in the arithmetic. It is not explained yet.
+  way puts each rung on its own share, so the gap is not in the arithmetic. First finding (`study/gap.mjs`,
+  80 games): a point the engine says a model lost costs the model about half as many real points at the end
+  of the game as a point the engine says a rung lost costs the rung (0.12 to 0.17 against 0.23 to 0.34). So the
+  engine's grading is harsher on the models' moves than the results bear out. Models do not make fewer large
+  mistakes than rungs of the same accuracy, which was the other guess. Still to do: grade with a deeper
+  search and see whether the gap closes.
 - **Not done:** the full batch of builds, direct play with the legal moves listed, the checks on analysis
   scores, charts, and the post.
 - **Spent on measured runs:** $57.05 of the $200 budget.
@@ -124,7 +129,7 @@ Having an LLM write a tool pays off in two separate ways:
   transcript.
 - `study/common.mjs`: what both harnesses share: how a session is launched, list prices, the cost check
   against the transcript, and the clean-up of names in filed runs.
-- `study/grade.mjs` and `study/place.mjs`: unmeasured. The first has an engine analyse every position a model
+- `study/grade.mjs`, `study/place.mjs` and `study/gap.mjs`: unmeasured. The first has an engine analyse every position a model
   faced in direct play and records what each move gave up. The second turns that into a place on the ladder:
   the mix that would have lost as many points in the same positions. `analysis/` holds its tables.
 - `study/play.mjs`: unmeasured. Plays matches between built engines, or one engine against weakened versions

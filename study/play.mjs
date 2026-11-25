@@ -6,6 +6,8 @@
 //               (the player against weakened versions of itself: mix:<share>:<player> for every share)
 //   A chain:    node study/play.mjs --game marches --chain <player> --out matches/<name>
 //               (each share against the next one down the list, which measures the gap between rungs)
+//   A league:   node study/play.mjs --game marches --league a=<player>,b=<player>,c=<player> --out matches/<name>
+//               (every player against every other; the summary ends with a table of scores)
 //   Options:    --pairs 8 (games come in pairs)   --shares 100,75,50,35,25,15,10,5,0   --time-ms 1000
 //               --opening-plies 4   --seed 1   --jobs 8
 //
@@ -23,7 +25,7 @@ function args(argv) {
   return o;
 }
 const a = args(process.argv.slice(2));
-if (!a.out || !(a.ladder || a.chain || (a.a && a.b))) {
+if (!a.out || !(a.ladder || a.chain || a.league || (a.a && a.b))) {
   console.error('usage: node study/play.mjs --game G (--a <player> --b <player> | --ladder <player> | --chain <player>) --out DIR [--pairs N] [--shares ...] [--time-ms T] [--opening-plies P] [--seed S] [--jobs J]');
   process.exit(2);
 }
@@ -39,7 +41,10 @@ const matches = a.ladder
   : a.chain
     ? shares.slice(1).map((lo, i) => ({ name: `share-${pad(shares[i])}-vs-${pad(lo)}`, share: shares[i], lowerShare: lo,
       a: `mix:${shares[i]}:${a.chain}`, b: `mix:${lo}:${a.chain}` }))
-    : [{ name: 'match', a: a.a, b: a.b }];
+    : a.league
+      // --league name=player,name=player,...: every player against every other.
+      ? a.league.split(',').map(x => x.split('=')).flatMap(([n1, p1], i, all) => all.slice(i + 1).map(([n2, p2]) => ({ name: `${n1}-vs-${n2}`, aName: n1, bName: n2, a: p1, b: p2 })))
+      : [{ name: 'match', a: a.a, b: a.b }];
 
 const queue = [];
 for (const m of matches) {
@@ -75,14 +80,33 @@ const summary = { game: game.name, timeMs, openingPlies, pairs, seed: seed0, job
     const n = m.games.length, count = k => m.games.filter(g => g.outcome === k).length;
     const wins = count('a'), draws = count('draw'), losses = count('b');
     const margins = m.games.map(g => g.margin).filter(x => x !== null);
-    return { name: m.name, share: m.share, lowerShare: m.lowerShare, a: m.a, b: m.b, games: n, aWins: wins, draws, bWins: losses,
+    return { name: m.name, share: m.share, lowerShare: m.lowerShare, aName: m.aName, bName: m.bName, a: m.a, b: m.b, games: n, aWins: wins, draws, bWins: losses,
       aScore: Math.round((wins + draws / 2) / n * 1000) / 1000, aMeanMargin: margins.length ? Math.round(mean(margins) * 10) / 10 : undefined,
       meanPlies: Math.round(mean(m.games.map(g => g.plies))), faults: m.games.filter(g => g.fault).map(g => ({ id: g.id, ...g.fault })),
       results: m.games.sort((x, y) => x.id < y.id ? -1 : 1) };
   }) };
+// A league's table: each player's score over all its games, and its mean margin where the game has one.
+if (a.league) {
+  const table = {};
+  const row = n => (table[n] ||= { games: 0, points: 0, margin: 0, faults: 0 });
+  for (const m of summary.matches) {
+    const ra = row(m.aName), rb = row(m.bName);
+    ra.games += m.games; rb.games += m.games;
+    ra.points += m.aWins + m.draws / 2; rb.points += m.bWins + m.draws / 2;
+    if (m.aMeanMargin !== undefined) { ra.margin += m.aMeanMargin * m.games; rb.margin -= m.aMeanMargin * m.games; }
+    ra.faults += m.faults.filter(f => f.by === 'a').length; rb.faults += m.faults.filter(f => f.by === 'b').length;
+  }
+  summary.league = Object.entries(table).map(([name, r]) => ({ name, games: r.games, score: Math.round(r.points / r.games * 1000) / 1000,
+    meanMargin: summary.matches[0].aMeanMargin === undefined ? undefined : Math.round(r.margin / r.games * 10) / 10, faults: r.faults }))
+    .sort((x, y) => y.score - x.score);
+}
 writeFileSync(join(a.out, 'summary.json'), JSON.stringify(summary, null, 1) + '\n');
 console.log(`\n${game.name}, ${timeMs} ms a move, ${openingPlies} random opening plies, ${summary.minutes} min`);
 for (const m of summary.matches) {
   console.log(`${m.name.padEnd(18)} a ${m.aWins}  draw ${m.draws}  b ${m.bWins}   a scored ${(m.aScore * 100).toFixed(0)}%` +
     `${m.aMeanMargin === undefined ? '' : `   mean margin ${m.aMeanMargin}`}   plies ${m.meanPlies}${m.faults.length ? `   FAULTS ${m.faults.length}` : ''}`);
+}
+if (summary.league) {
+  console.log('\nleague');
+  for (const r of summary.league) console.log(`${r.name.padEnd(22)} ${(r.score * 100).toFixed(0).padStart(3)}% of ${r.games} games${r.meanMargin === undefined ? '' : `   mean margin ${r.meanMargin}`}${r.faults ? `   faults ${r.faults}` : ''}`);
 }
