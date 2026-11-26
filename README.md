@@ -16,21 +16,26 @@ has not started.
   runs: `study/run-build.mjs` (a model builds an engine) and `study/run-play.mjs` (a model plays a game).
 - **Pilot builds:** one Opus build per game, each with a $10 cap. All three passed the gate. They cost $3.49
   (chess), $1.44 (Tidecourt) and $2.56 (Marches). Records are in `runs/pilot-opus-*-1/`.
-- **Direct play, first round:** 80 games of Marches against the Opus engine and weakened versions of it: Opus
+- **Direct play:** 128 games of Marches so far. The first round was 80 games against the Opus engine and weakened versions of it: Opus
   24, Sonnet 28, Haiku 28, half with the position shown each turn and half with only the last move. They
   cost $49.56. No model won a game against the 25% rung or anything stronger. Records are in
   `runs/play-*` and `runs/pilot-play-*`; the placement tables are in `analysis/`.
-- **Open question:** graded move by move by the engine, the models play like 3% to 7% engine, but by game
-  results they sit higher (Opus breaks even near the 15% to 20% rungs). Grading the rungs' own moves the same
-  way puts each rung on its own share, so the gap is not in the arithmetic. First finding (`study/gap.mjs`,
-  80 games): a point the engine says a model lost costs the model about half as many real points at the end
-  of the game as a point the engine says a rung lost costs the rung (0.12 to 0.17 against 0.23 to 0.34). So the
-  engine's grading is harsher on the models' moves than the results bear out. Models do not make fewer large
-  mistakes than rungs of the same accuracy, which was the other guess. Still to do: grade with a deeper
-  search and see whether the gap closes.
-- **Not done:** the full batch of builds, direct play with the legal moves listed, the checks on analysis
-  scores, charts, and the post.
-- **Spent on measured runs:** $57.05 of the $200 budget.
+- **Place by analysis and place by results.** Graded move by move by the engine the rungs are made from,
+  the models play like 3% to 7% engine, but by game results they sit higher (Opus breaks even near the 15% to
+  20% rungs). What we found (`study/gap.mjs`, `study/place.mjs --judge`):
+  - The arithmetic is sound: the rungs' own moves, graded the same way, land on their own shares.
+  - Searching four times longer changes little (Opus 6.3% at one second, 6.8% at four).
+  - Changing the judge changes a lot. Judged by a second Opus engine built separately
+    (`runs/build-opus-marches-2`), Opus plays like 11% engine (8.7% to 14%), Sonnet like 8.2% and Haiku like
+    4.8%, in the order their results give. An engine is a lenient judge of weakened copies of itself: their
+    mistakes are ones it half shares. **So moves are judged by an engine other than the one the ladder is
+    made from**, and by several once more builds are in.
+  - Listing the legal moves does not help: every model places lower with the list (Opus 5.4% against 11%)
+    and spends less on each move.
+- **Not done:** the rest of the batch of builds (stopped once by the account's usage limit and restarted),
+  rating the built engines against each other, charts, and the post.
+- **Spent on measured runs:** $98.17 of the $200 budget by the end of 2026-11-25, of which $6.99 went on three
+  builds the usage limit cut off.
 
 ## The claim under test
 

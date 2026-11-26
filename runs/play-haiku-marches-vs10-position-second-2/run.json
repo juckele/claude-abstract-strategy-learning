@@ -1,0 +1,62 @@
+{
+ "id": "play-haiku-marches-vs10-position-second-2",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "marches",
+ "model": "haiku",
+ "side": "R",
+ "sideName": "Red",
+ "opponent": "mix:10:cmd:build/pilot-opus-marches-1/engine",
+ "view": "position",
+ "list": false,
+ "seed": 322,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 5,
+ "commit": "a657019a789c91d1f30272cb2c602ef8143c0869",
+ "dirty": false,
+ "firstMessageSha256": "394b43710a8524057c2712a2c27d3d0f1e02057b7c777ce739b5517312e66916",
+ "started": "2026-11-26T00:22:32.045Z",
+ "finished": "2026-11-26T00:31:00.776Z",
+ "minutes": 8.5,
+ "session": "0bcf8682-937b-4b51-9026-1a1fc2fd52ff",
+ "outcome": "win",
+ "result": {
+  "winner": "R",
+  "reason": "score",
+  "scores": {
+   "B": 46,
+   "R": 82
+  }
+ },
+ "stopped": null,
+ "plies": 72,
+ "margin": 36,
+ "modelMoves": 36,
+ "calls": 36,
+ "illegalAnswers": 0,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 0,
+ "costUsd": 0.141304,
+ "costFromTranscriptUsd": 0.141304,
+ "costPerMoveUsd": 0.003925,
+ "apiCalls": 36,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": true,
+  "note": "Played while three engine builds were running their own test matches on the same computer (load average about 30 to 90 on 10 cores). The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than in the games played on a quiet computer."
+ }
+}

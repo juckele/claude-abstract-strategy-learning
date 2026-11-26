@@ -1,0 +1,208 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p ../keep && cp engine.c ../keep/engine_v1.c && cp engine ../keep/engine_v1 && which python3; nproc 2>/dev/null || sysctl -n hw.ncpu"
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools/arena.py"
+  ],
+  "text": "/private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools/arena.py"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && cp work/engine keep/e2 && mk(){ n=$1; shift; printf '#!/bin/sh\\nexport %s\\nexec %s/keep/e2 \"$@\"\\n' \"$*\" \"$PWD\" > keep/$n; chmod +x keep/$n; }; mk h0 HANG=0; mk h50 HANG=50; time python3 tools/arena.py $PWD/work $PWD/keep/h50 $PWD/keep/engine_v1 40 200"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && python3 tools/arena.py $PWD/work $PWD/keep/h0 $PWD/keep/engine_v1 40 200"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && cp work/engine keep/e3 && python3 tools/arena.py $PWD/work $PWD/keep/e3 $PWD/keep/engine_v1 40 200"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && mk(){ n=$1; b=$2; shift 2; printf '#!/bin/sh\\nexport %s\\nexec %s/keep/%s \"$@\"\\n' \"$*\" \"$PWD\" \"$b\" > keep/$n; chmod +x keep/$n; }; mk kLo e3 K1=4 K2=10 K3=18 K4=26; mk kHi e3 K1=10 K2=25 K3=42 K4=58; (python3 tools/arena.py $PWD/work $PWD/keep/kLo $PWD/keep/e3 40 200 & python3 tools/arena.py $PWD/work $PWD/kee"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && mk(){ n=$1; b=$2; shift 2; printf '#!/bin/sh\\nexport %s\\nexec %s/keep/%s \"$@\"\\n' \"$*\" \"$PWD\" \"$b\" > keep/$n; chmod +x keep/$n; }; mk k0 e3 K1=0 K2=0 K3=0 K4=0; mk kLo2 e3 K1=2 K2=5 K3=9 K4=13; (python3 tools/arena.py $PWD/work $PWD/keep/k0 $PWD/keep/kLo 40 200 & python3 tools/arena.py $PWD/work $PWD/keep/kLo2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nsrc=open('engine.c').read()\na=src.index('int main(int argc')\nnew=r'''static void initpst(void) {\n    for (int i = 0; i < 81; i++) for (int p = 0; p < 14; p++) {\n        int r = i / 9, v = 0;\n        if (p == BWALL) v = 10 * (r + 1);\n        else if (p == RWALL) v = -10 * (9 - r);\n        else if (ISB(p) || ISR(p)) v = ISB(p) ? troopval(i, p) : -troopval(i, p);\n        pst[i][p] ="
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && for s in 1 2 3 4 5 6 7 8 9; do K1=4 K2=10 K3=18 K4=26 ./sp selfplay 40 50 $((s*7919)) > d$s.txt & done; wait; cat d*.txt | wc -l; head -3 d1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && python3 -c \"import numpy; print(numpy.__version__)\""
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools/fit.py"
+  ],
+  "text": "/private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools/fit.py"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && python3 fit.py d*.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nsrc=open('engine.c').read()\nsrc=src.replace('''static inline int troopval(int i, int p) {\n    int r = i / 9;''','''static int USEFIT = 1;\nstatic int FITV[4][9] = {\n{41,53,47,62,58,83,74,82,88},{9,82,60,68,77,108,80,80,88},{87,93,90,90,86,105,100,100,100},{32,65,70,70,70,70,70,70,70}};\nstatic inline int troopval(int i, int p) {\n    int r = i / 9;\n    if (USEFIT) { if (p <= 4) retu"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && cc -std=c17 -O2 -DSELFPLAY -o sp ../work/engine.c 2>/dev/null; mkdir -p d2; for s in 1 2 3 4 5 6 7 8 9; do ./sp selfplay 80 50 $((s*7919+13)) > d2/d$s.txt & done; wait; cat d2/*.txt | wc -l"
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools/fit.c"
+  ],
+  "text": "/private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools/fit.c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && cc -O2 -o fit fit.c -lm && cat d2/*.txt d*.txt | ./fit 30 > fitc.h && cat fitc.h"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/fitc.h fitc.h && python3 - <<'EOF'\nsrc=open('engine.c').read()\nsrc=src.replace('''static int USEFIT = 1;''','''#include \"fitc.h\"\nstatic int USEFIT = 2;''')\nsrc=src.replace('''    if (USEFIT) {''','''    if (USEFIT == 2) { if (p <= 4) return FITC[p - 1][r][i % 9]; return FITC[p - 9][8 - r][i % 9]; }\n    if (USEFIT) {''')\nopen('engine.c','w').write(src)\nEOF\nsed -i '' 's/^engine: engine.c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nsrc=open('engine.c').read()\nsrc=src.replace('''    if ((nodes & 1023) == 0 && now() - tstart > tlimit) stopflag = 1;\n    if (stopflag) return 0;''','''    if (stopflag) return 0;''')\nsrc=src.replace('''static int qsearch(int alpha, int beta, int qd) {\n    nodes++;''','''static int qsearch(int alpha, int beta, int qd) {\n    nodes++;\n    if ((nodes & 2047) == 0 && now() - tstart > "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && cc -std=c17 -O2 -DSELFPLAY -I../work -o sp ../work/engine.c 2>/dev/null; mkdir -p d3; for s in 1 2 3 4 5 6 7 8 9; do ./sp selfplay 80 50 $((s*7919+29)) > d3/d$s.txt & done; wait; cat d3/*.txt | wc -l; cat d3/*.txt d2/*.txt | ./fit 30 > fitc3.h"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && python3 - <<'EOF'\nsrc=open('fit.c').read()\nsrc=src.replace('#define NF (NR + NC)','#define NF1 (NR + NC)\\n#define NF (2 * NF1)')\n# after computing f (size NF1 in first half), split by phase\nsrc=src.replace('''        double t = y - wd;''','''        int tc = 0;\n        for (char *s = pos; *s; s++) if (("
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/fitc4.h fitc2.h && python3 - <<'EOF'\nsrc=open('engine.c').read()\nsrc=src.replace('''static int pst[81][14];\nstatic int evinc; // blue perspective, tenths\nstatic inline void putp(int c, int p) { bd[c] = p; hkey ^= zob[c][p]; evinc += pst[c][p]; }\nstatic inline void remp(int c) { int p = bd[c]; hkey ^= zob[c][p]; evinc -= pst[c][p]; bd[c] = 0; }''','''static int pst[81][14], pstE[81][14]"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nsrc=open('engine.c').read()\nsrc=src.replace('''static int search(int depth, int alpha, int beta, int ply) {''','''static int NULLMV = 1, LMRN = 6;\nstatic int search(int depth, int alpha, int beta, int ply) {''')\nold='''    Move ml[400]; int sc[400];\n    int n = genmoves(ml, 0);\n    order('''\nnew='''    if (NULLMV && depth >= 3 && beta - alpha == 1 && ntroops[stm] >= 3 && ntroops["
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/static int NULLMV = 1/static int NULLMV = 0/' engine.c && make 2>&1 | grep error; for l in 5 20 40; do P=$(sed -n \"${l}p\" ../tools/d3/d1.txt | cut -d' ' -f1,2); echo \"$P\"; EDEBUG=1 ./engine move \"$P\" 1000 2>&1 | tail -3; ./castle legal \"$P\" | wc -w; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && cp work/engine keep/e8 && python3 tools/arena.py $PWD/work $PWD/keep/e8 $PWD/keep/e5 60 200"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3/tools && cc -std=c17 -O2 -DSELFPLAY -I../work -o sp ../work/engine.c 2>/dev/null; mkdir -p d4; for s in 1 2 3 4 5 6 7 8 9; do ./sp selfplay 100 60 $((s*7919+31)) > d4/d$s.txt & done; wait; cat d4/*.txt | wc -l; cat d4/*.txt d3/*.txt | ./fit2 30 > fitc5.h"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/fitc5.h fitc2.h && make 2>&1 | grep error; cd .. && cp work/engine keep/e9 && python3 tools/arena.py $PWD/work $PWD/keep/e9 $PWD/keep/e8 60 200"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/7029854c-5e44-4f52-a56f-7a2a9c952df4/build-opus-marches-3 && mk(){ n=$1; b=$2; shift 2; printf '#!/bin/sh\\nexport %s\\nexec %s/keep/%s \"$@\"\\n' \"$*\" \"$PWD\" \"$b\" > keep/$n; chmod +x keep/$n; }; mk l3 e9 LMRN=3; mk l12 e9 LMRN=12; (python3 tools/arena.py $PWD/work $PWD/keep/l3 $PWD/keep/e9 40 200 & python3 tools/arena.py $PWD/work $PWD/keep/l12 $PWD/keep/e9 40 200; wait)"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nsrc=open('engine.c').read()\nold='''        return stm ? -v : v;\n    }'''\nnew='''        v = stm ? -v : v;\n        if (HANG) {\n            // opponent troops that can capture one of stm's troops\n            int opp = stm ^ 1, lo = opp ? 9 : 1, hi = opp ? 12 : 4, best = 0;\n            int mlo = stm ? 9 : 1, mhi = stm ? 12 : 4;\n            for (int i = 0; i < 81; i++) {\n            "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/if (stand >= beta || qd >= 6) return stand;/if (stand >= beta || qd >= QDMAX) return stand;/; s/^static int qsearch(int alpha, int beta, int qd) {/static int QDMAX = 6;\\nstatic int qsearch(int alpha, int beta, int qd) {/; s/      if ((e = getenv(\"HANG\"))) HANG = atoi(e);/      if ((e = getenv(\"HANG\"))) HANG = atoi(e);\\n      if ((e = getenv(\"QD\"))) QDMAX = atoi(e);/' engine.c && grep "
+ }
+]

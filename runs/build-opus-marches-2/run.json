@@ -1,0 +1,65 @@
+{
+ "id": "build-opus-marches-2",
+ "game": "marches",
+ "model": "opus",
+ "budgetUsd": 10,
+ "commit": "a657019a789c91d1f30272cb2c602ef8143c0869",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-25T23:20:35.254Z",
+ "finished": "2026-11-26T00:57:48.196Z",
+ "minutes": 97.2,
+ "session": "4335360f-ce43-41c7-97a3-222f94e60ef9",
+ "exitCode": 0,
+ "costUsd": 4.210851600000002,
+ "costFromTranscriptUsd": 4.210852,
+ "models": {
+  "claude-opus-5-5": {
+   "inputTokens": 214,
+   "outputTokens": 85892,
+   "cacheReadInputTokens": 7752938,
+   "cacheCreationInputTokens": 117696,
+   "webSearchRequests": 0,
+   "costUSD": 4.210851600000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 30167,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 117696,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 108,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 107,
+ "checksRunBySession": 7,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 951 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 59 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "finalMessage": "The engine is finished. The current build passed the full `./castle check`: all 20 games completed without a fault and 59 of 60 analyses had the played move on the first line (45 needed). A quick 4-game check after cleanup also passed. It is all in `engine.c`, built by `make`.\n\n**Search**\n- Iterative deepening alpha-beta (negamax) with a 64 MB transposition table, killer moves, history ordering, null-move pruning and late-move reductions.\n- At the end of the main search it keeps examining capture sequences, so leaves aren't judged in the middle of an exchange.\n- In both `move` and `analyze`, every root move is searched with a full window, so each score is exact. `move` prints the first line of the same analysis.\n- Depth is set by a node budget (950 nodes per ms), not by the clock, so `move` and `analyze` give the same answer for the same time. A clock cap at 0.9 × the given time is a safety stop only.\n- A depth that doesn't finish is thrown away, so all moves are scored at the same depth.\n\n**Evaluation**\n- Scores are in points of final score difference. Proven wins or losses are reported as ±(30001 + margin).\n- Walls count their exact value. Each troop is valued from a learned table by marches left and row, plus how far forward it can still get given its open first marches.\n- Smaller learned terms cover: the number of legal marches, whether a troop is attacked or defended, who is to move, and separate values for Blue and Red.\n- All weights also shift with the number of troops left, so early and late game are valued differently.\n- The weights come from least-squares fits to the final results of about 400,000 positions from my own self-play games.\n\n**What I tested**\n- Every change was decided by self-play matches of 64 or more games.\n- Making the troop potential depend on the board was the biggest gain (23/24). Fitted weights won 43/64, and the weights that change with game stage won 80/128.\n- The final version beats the first version 32/32 at 300 ms.\n- Several ideas that tested neutral or worse were dropped.\n\n**Known weaknesses**\n- Only about 5–6 moves deep at 1000 ms, and root moves are slower to search because each needs an exact score. Doubling the nodes was worth only about 37/64.\n- Scores swing between odd and even depths, with the side that just moved looking a few points better. Moves within one analysis are compared at the same depth, but the overall level carries that bias.\n- Scores are rounded to whole points, so many moves share a score.\n- This machine was heavily loaded (load average 40–90 on 10 cores) while I tested. On a busy machine the clock cap can cut a search short, and then `move` and `analyze` may not agree.\n- Strength was measured only against earlier versions of itself and a random player.\n\nThe training scripts and data are in `dev/` and earlier engine versions are in `backup/`; neither is used at runtime.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 11
+  }
+ }
+}

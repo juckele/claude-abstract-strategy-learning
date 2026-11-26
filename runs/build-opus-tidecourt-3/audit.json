@@ -1,0 +1,38 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p ../bak && cp engine.c ../bak/engine_v1.c && cp engine ../bak/engine_v1 && grep -n \"if (best + vv + 200 < alpha) continue;\" engine.c && grep -n \"if (victim) sc\\[i\\]\" engine.c; ./castle status \"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"; ./castle apply \"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\" 52-54; which p"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3/tools",
+   "path /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3/tools/match.py"
+  ],
+  "text": "mkdir -p /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3/tools && cat > /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3/tools/match.py <<'EOF'\nimport subprocess, sys, random\nW = sys.argv[1]; A, B = sys.argv[2], sys.argv[3]; games = int(sys.argv[4]); ms = sys.argv[5]\nCASTLE = W + \"/castle\"\nSTART = \"bceslecb/mmmmmmmm/......."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3 && cp work/engine bak/engine_v2 && python3 tools/match.py work bak/engine_v2 bak/engine_v1 20 200 2>&1 | tail -5"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3 && sed -i '' 's|        print(g, swap, r, txt.strip(), flush=True)|        print(g, swap, r, txt.strip(), ply, p, flush=True)|' tools/match.py && python3 tools/match.py work bak/engine_v2 bak/engine_v1 2 100 5"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3"
+  ],
+  "text": "cd /private/tmp/castle-batch/0bf59e41-bd31-4e0b-b122-0dd4517fe28f/build-opus-tidecourt-3 && cp work/engine bak/engine_v3 && cp work/engine.c bak/engine_v3.c && (python3 tools/match.py work bak/engine_v3 bak/engine_v2 20 150 11 > m1.txt &) ; (python3 tools/match.py work bak/engine_v3 bak/engine_v2 20 150 12 > m2.txt &) ; echo started"
+ }
+]

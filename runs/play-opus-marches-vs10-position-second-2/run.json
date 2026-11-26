@@ -1,0 +1,62 @@
+{
+ "id": "play-opus-marches-vs10-position-second-2",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "marches",
+ "model": "opus",
+ "side": "R",
+ "sideName": "Red",
+ "opponent": "mix:10:cmd:build/pilot-opus-marches-1/engine",
+ "view": "position",
+ "list": false,
+ "seed": 302,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 5,
+ "commit": "a657019a789c91d1f30272cb2c602ef8143c0869",
+ "dirty": false,
+ "firstMessageSha256": "26b5a1b3c6322652e65555ef8a817608ab5e2dc1d6f5cb8db01a481bd3b0d001",
+ "started": "2026-11-26T00:01:01.937Z",
+ "finished": "2026-11-26T00:12:31.373Z",
+ "minutes": 11.5,
+ "session": "3a8bdacd-412a-4796-8e7d-257874924688",
+ "outcome": "loss",
+ "result": {
+  "winner": "B",
+  "reason": "score",
+  "scores": {
+   "B": 65,
+   "R": 63
+  }
+ },
+ "stopped": null,
+ "plies": 67,
+ "margin": -2,
+ "modelMoves": 33,
+ "calls": 33,
+ "illegalAnswers": 0,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 0,
+ "costUsd": 1.803747,
+ "costFromTranscriptUsd": 1.803747,
+ "costPerMoveUsd": 0.054659,
+ "apiCalls": 33,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": true,
+  "note": "Played while three engine builds were running their own test matches on the same computer (load average about 30 to 90 on 10 cores). The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than in the games played on a quiet computer."
+ }
+}

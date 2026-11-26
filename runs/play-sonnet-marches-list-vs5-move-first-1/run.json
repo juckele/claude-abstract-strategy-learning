@@ -1,0 +1,62 @@
+{
+ "id": "play-sonnet-marches-list-vs5-move-first-1",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "marches",
+ "model": "sonnet",
+ "side": "B",
+ "sideName": "Blue",
+ "opponent": "mix:5:cmd:build/pilot-opus-marches-1/engine",
+ "view": "move",
+ "list": true,
+ "seed": 211,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 5,
+ "commit": "a657019a789c91d1f30272cb2c602ef8143c0869",
+ "dirty": false,
+ "firstMessageSha256": "685640c695865e8de0d24795b5a006ceb742bdf55bca106469fe97844eef810c",
+ "started": "2026-11-25T23:29:40.729Z",
+ "finished": "2026-11-25T23:33:40.315Z",
+ "minutes": 4,
+ "session": "3a763d79-05f7-4e09-abe1-1e4a184e2883",
+ "outcome": "loss",
+ "result": {
+  "winner": "R",
+  "reason": "score",
+  "scores": {
+   "B": 71,
+   "R": 74
+  }
+ },
+ "stopped": null,
+ "plies": 66,
+ "margin": -3,
+ "modelMoves": 28,
+ "calls": 28,
+ "illegalAnswers": 0,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 0,
+ "costUsd": 0.312215,
+ "costFromTranscriptUsd": 0.312215,
+ "costPerMoveUsd": 0.011151,
+ "apiCalls": 28,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": true,
+  "note": "Played while three engine builds were running their own test matches on the same computer (load average about 30 to 90 on 10 cores). The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than in the games played on a quiet computer."
+ }
+}

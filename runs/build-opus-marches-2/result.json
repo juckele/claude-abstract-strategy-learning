@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 1019085,
+ "stop_reason": "end_turn",
+ "session_id": "4335360f-ce43-41c7-97a3-222f94e60ef9",
+ "total_cost_usd": 4.210851600000002,
+ "usage": {
+  "input_tokens": 214,
+  "cache_creation_input_tokens": 117696,
+  "cache_read_input_tokens": 7752938,
+  "output_tokens": 85892,
+  "output_tokens_details": {
+   "thinking_tokens": 30167
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 117696,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 975,
+    "cache_read_input_tokens": 122594,
+    "cache_creation_input_tokens": 250,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 250
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 214,
+   "outputTokens": 85892,
+   "cacheReadInputTokens": 7752938,
+   "cacheCreationInputTokens": 117696,
+   "webSearchRequests": 0,
+   "costUSD": 4.210851600000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 30167,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 117696,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 108,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is finished. The current build passed the full `./castle check`: all 20 games completed without a fault and 59 of 60 analyses had the played move on the first line (45 needed). A quick 4-game check after cleanup also passed. It is all in `engine.c`, built by `make`.\n\n**Search**\n- Iterative deepening alpha-beta (negamax) with a 64 MB transposition table, killer moves, history ordering, null-move pruning and late-move reductions.\n- At the end of the main search it keeps examining capture sequences, so leaves aren't judged in the middle of an exchange.\n- In both `move` and `analyze`, every root move is searched with a full window, so each score is exact. `move` prints the first line of the same analysis.\n- Depth is set by a node budget (950 nodes per ms), not by the clock, so `move` and `analyze` give the same answer for the same time. A clock cap at 0.9 × the given time is a safety stop only.\n- A depth that doesn't finish is thrown away, so all moves are scored at the same depth.\n\n**Evaluation**\n- Scores are in points of final score difference. Proven wins or losses are reported as ±(30001 + margin).\n- Walls count their exact value. Each troop is valued from a learned table by marches left and row, plus how far forward it can still get given its open first marches.\n- Smaller learned terms cover: the number of legal marches, whether a troop is attacked or defended, who is to move, and separate values for Blue and Red.\n- All weights also shift with the number of troops left, so early and late game are valued differently.\n- The weights come from least-squares fits to the final results of about 400,000 positions from my own self-play games.\n\n**What I tested**\n- Every change was decided by self-play matches of 64 or more games.\n- Making the troop potential depend on the board was the biggest gain (23/24). Fitted weights won 43/64, and the weights that change with game stage won 80/128.\n- The final version beats the first version 32/32 at 300 ms.\n- Several ideas that tested neutral or worse were dropped.\n\n**Known weaknesses**\n- Only about 5–6 moves deep at 1000 ms, and root moves are slower to search because each needs an exact score. Doubling the nodes was worth only about 37/64.\n- Scores swing between odd and even depths, with the side that just moved looking a few points better. Moves within one analysis are compared at the same depth, but the overall level carries that bias.\n- Scores are rounded to whole points, so many moves share a score.\n- This machine was heavily loaded (load average 40–90 on 10 cores) while I tested. On a busy machine the clock cap can cut a search short, and then `move` and `analyze` may not agree.\n- Strength was measured only against earlier versions of itself and a random player.\n\nThe training scripts and data are in `dev/` and earlier engine versions are in `backup/`; neither is used at runtime.",
+ "ttft_ms": 43319,
+ "type": "result",
+ "duration_ms": 5832546,
+ "uuid": "32d8d883-c7fe-423d-9329-3dd6e2475590",
+ "ttft_stream_ms": 1703,
+ "time_to_request_ms": 91,
+ "first_content_frame_ms": 1703,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

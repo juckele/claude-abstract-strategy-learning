@@ -1,0 +1,380 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p ../tools && cat > ../tools/cmp.py <<'EOF'\nimport subprocess, random, sys\ndef run(*a): return subprocess.run(a, capture_output=True, text=True).stdout\nstart=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\nrandom.seed(int(sys.argv[1]))\nbad=0; cnt=0\nfor g in range(int(sys.argv[2])):\n    pos=start\n    for ply in range(200):\n        ref=run('./castle','lega"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/startRank = us ? 1 : 6;/startRank = us ? 6 : 1;/' engine.c && make 2>&1 | grep -E \"error|warning\"; python3 ../tools/cmp.py 2 8 2>&1 | tail -8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "./castle check > ../tools/check1.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/match.py"
+  ],
+  "text": "cat > /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/match.py <<'EOF'\nimport subprocess, random, sys\n# usage: match.py engA engB pairs ms seed\ndef run(*a): return subprocess.run(a, capture_output=True, text=True).stdout\nC='./castle'\nstart=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\nA,B,pairs,ms,seed=sys.argv[1],s"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "until [ -s ../tools/check1.txt ] && ! pgrep -f \"castle check\" >/dev/null; do sleep 5; done; cat ../tools/check1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine.c ../tools/engine_v1.c && cp engine ../tools/engine_v1 && sed -i '' 's/ms \\* 0.92 - 15/ms * 0.88 - 15/' engine.c && make 2>&1 | grep -E \"error|warning\"; TDEBUG=1 ./engine analyze \"......../......../...l..../......../......../......../......../B...L... P - - 0\" 1000 2>&1 | head -14"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat > ../tools/playout.py <<'EOF'\nimport subprocess, sys\ndef run(*a): return subprocess.run(a, capture_output=True, text=True).stdout\npos=sys.argv[1]; ms=sys.argv[2]\nfor ply in range(300):\n    st=run('./castle','status',pos)\n    if 'over: yes' in st: print(ply, st.replace('\\n',' ')); break\n    m=run('./engine','move',pos,ms).strip()\n    pos=run('./castle','apply',pos,m).split('\\n')[0].split(': ',1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"                    if (!(adjFiles[f] & p->bb[c][PAWN])) { mg[c] -= 10; eg[c] -= 15; }\"\"\"\nnew=\"\"\"                    if (!(adjFiles[f] & p->bb[c][PAWN])) { mg[c] -= 10; eg[c] -= 15; }\n                    else {\n                        if (pawnAttacks[c] & (1ULL << s)) { mg[c] += 5 + rr * 2; eg[c] += 3 + rr * 2; }\n                        else if (("
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 ../tools/match.py ../tools/engine_v2e ../tools/engine_v1 12 200 7 > ../tools/m_v2e.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b)\nrep(\"static int lmrTable[64][64];\",\"static int lmrTable[64][64];\\nstatic int evalStack[MAXPLY + 4];\\nstatic int moveStack[MAXPLY + 4];\\nstatic int counterMove[12][64];\")\nrep(\"\"\"    int staticEval = check ? -INF : evaluate(p);\n    if (!pv && !check) {\"\"\",\"\"\"    int staticEval = check ? -"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"            Pos c; make(root, rm[i].move, &c);\n            pathKeys[0] = root->key;\n            int prev\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"            Pos c; make(root, rm[i].move, &c);\n            pathKeys[0] = root->key; moveStack[0] = rm[i].move; evalStack[0] = inCheck(root) ? -INF : evaluate(root);\n            int prev\"\"\")\nopen('engine.c','w').w"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 ../tools/match.py ../tools/engine_v3 ../tools/engine_v1 12 200 7 > ../tools/m_v3.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt"
+  ],
+  "text": "cat /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt; do sleep 10; done; cat /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt | cut -c1-120"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v3.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v3.txt; do sleep 10; done; tail -1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt; cut -c1-30 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v3.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v3.txt; do sleep 10; done; tail -1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v2e.txt; cut -c1-30 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_v3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "(python3 ../tools/match.py ../tools/engine_v3 ../tools/engine_v2e 10 200 11 > ../tools/m_32a.txt 2>&1 &) ; python3 ../tools/match.py ../tools/engine_v3 ../tools/engine_v2e 10 200 12 > ../tools/m_32b.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_32?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b)\nrep(\"\"\"        if (depth <= 2 && staticEval + 250 * depth < alpha) {\n            int s = qsearch(p, alpha, alpha + 1, ply);\n            if (s <= alpha) return s;\n        }\n\"\"\",\"\")\nrep(\"\"\"                if (!improving) red++;\n                red -= history[p->side][M_FROM(m)][M_TO(m)] /"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/elapsed_ms() > budget \\* 0.45/elapsed_ms() > budget * 0.6/' engine.c && grep -c \"budget \\* 0.6\" engine.c && make 2>&1 | grep -E \"error|warning\"; cp engine ../tools/engine_v5; cp engine.c ../tools/engine_v5.c; (python3 ../tools/match.py ../tools/engine_v4 ../tools/engine_v2e 10 200 21 > ../tools/m_42.txt 2>&1 &); python3 ../tools/match.py ../tools/engine_v5 ../tools/engine_v4 10 200 22"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_54.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_54.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt /private/tmp/castle-ba"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_54.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_54.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt /private/tmp/castle-ba"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_54.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_54.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_42.txt /private/tmp/castle-ba"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools && diff engine_v1.c engine_v4.c | grep -v \"^[<>] *$\" | head -80"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b)\nrep(\"            else if (m == cm) sc[i] = 700000;\\n\",\"\")\nrep(\"|| m == killers[ply][1] || m == cm) red--;\",\"|| m == killers[ply][1]) red--;\")\nrep(\"                        if (prevM) counterMove[p->board[M_TO(prevM)]][M_TO(prevM)] = m;\\n\",\"\")\nrep(\"    int cm = prevM ? counterMove[p->boar"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_62?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "./castle check > ../tools/check6.txt 2>&1; cat ../tools/check6.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools && cp engine_v6.c engine_v7.c && python3 - <<'EOF'\ns=open('engine_v7.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b)\nrep(\"\"\"                        be += (dk * 5 - ok * 2) * rr / 2;\"\"\",\"\"\"                        be += (dk * 5 - ok * 2) * rr / 2;\n                        /* "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/check6.txt"
+  ],
+  "text": "until grep -q \"passed\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/check6.txt; do sleep 10; done; cat /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/check6.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/ms \\* 0.88 - 15/ms * 0.8 - 20/' engine.c ../tools/engine_v7.c && grep -c \"0.8 - 20\" engine.c ../tools/engine_v7.c && make 2>&1 | grep -E \"error|warning\"; cp engine.c ../tools/engine_v6.c; cp engine ../tools/engine_v6; cc -std=c17 -O2 -o ../tools/engine_v7 ../tools/engine_v7.c -lm; for i in 1 2 3; do /usr/bin/time -p ./engine move \"bceslecb/mmmmmmmm/......../......../......../......../"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "(python3 ../tools/match.py ../tools/engine_v7 ../tools/engine_v6 10 200 41 > ../tools/m_76a.txt 2>&1 &); python3 ../tools/match.py ../tools/engine_v7 ../tools/engine_v6 10 200 42 > ../tools/m_76b.txt 2>&1; sleep 1; until grep -q \"A score\" ../tools/m_76a.txt; do sleep 5; done; tail -qn1 ../tools/m_76?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_76?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v7.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b)\nrep(\"static int counterMove[12][64];\\n\",\"\")\nrep(\"static int evaluate(const Pos *p) {\",\"static int evaluate_raw(const Pos *p);\\n#define EC_BITS 18\\nstatic U64 ecKey[1 << EC_BITS]; static int ecVal[1 << EC_BITS];\\nstatic int evaluate(const Pos *p) {\\n  "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine.c ../tools/engine_v8.c && cp engine ../tools/engine_v8 && cp engine.c ../tools/engine_v9.c && python3 - <<'EOF'\np='../tools/engine_v9.c'\ns=open(p).read()\na=\"\"\"            if (depth <= 3 && staticEval + 100 + 90 * depth <= alpha) continue;\n        }\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"            if (depth <= 3 && staticEval + 100 + 90 * depth <= alpha) continue;\n        }\n        if (!pv &"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98b.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98a.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98b.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98a.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_98?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools && cp engine_v8.c engine_v10.c && cp engine_v8.c engine_v11.c && python3 - <<'EOF'\ns=open('engine_v10.c').read()\na=\"kingAttackW * kingAttackers / (p->bb[c][QUEEN] ? 8 : 16);\"\nassert a in s\ns=s.replace(a,\"kingAttackW * kingAttackers / (p->bb[c][QUEEN] ? 5 : 10);\")\nopen('engine_v10.c','w').write(s)\ns=open("
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_11.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_10.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_11.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_10.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_11.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_10.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1?.txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_11.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_10.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1?.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../tools/engine_v11.c engine.c && make 2>&1 | grep -E \"error|warning\"; ./castle check > ../tools/check11.txt 2>&1; cat ../tools/check11.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/check11.txt"
+  ],
+  "text": "until grep -q \"passed\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/check11.txt; do sleep 10; done; cat /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/check11.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools && grep -n \"2.25\" engine_v11.c | head -3; sed 's|log(m) / 2.25|log(m) / 1.9|' engine_v11.c > engine_v12.c; sed 's|log(m) / 2.25|log(m) / 2.7|' engine_v11.c > engine_v13.c; grep -c \"1.9)\" engine_v12.c; cc -std=c17 -O2 -o engine_v12 engine_v12.c -lm && cc -std=c17 -O2 -o engine_v13 engine_v13.c -lm && cp e"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_13.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_12.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1[23].txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_13.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_12.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1[23].txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_13.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_12.txt",
+   "path /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1[23].txt"
+  ],
+  "text": "until grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_13.txt && grep -q \"A score\" /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_12.txt; do sleep 10; done; tail -qn1 /private/tmp/castle-batch/f7e3d7ce-b6a3-4bb2-8a86-0069409243bb/build-opus-tidecourt-2/tools/m_1[23].txt"
+ }
+]

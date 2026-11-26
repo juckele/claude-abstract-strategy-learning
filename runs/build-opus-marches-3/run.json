@@ -1,0 +1,69 @@
+{
+ "id": "build-opus-marches-3",
+ "game": "marches",
+ "model": "opus",
+ "budgetUsd": 10,
+ "commit": "a657019a789c91d1f30272cb2c602ef8143c0869",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-26T00:59:39.770Z",
+ "finished": "2026-11-26T01:57:27.558Z",
+ "minutes": 57.8,
+ "session": "7b30ead4-e84c-4f49-8a61-652ae34adeda",
+ "exitCode": 1,
+ "costUsd": 1.5896074,
+ "costFromTranscriptUsd": null,
+ "models": {
+  "claude-opus-5-5": {
+   "inputTokens": 86,
+   "outputTokens": 39831,
+   "cacheReadInputTokens": 1628857,
+   "cacheCreationInputTokens": 58359,
+   "webSearchRequests": 0,
+   "costUSD": 1.5896074,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 11364,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 58359,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 47,
+ "stopped": "api_error",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 44,
+ "checksRunBySession": 2,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 944 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 29,
+  "status": "needs review"
+ },
+ "void": "Cut off after 57.8 minutes by the account's usage limit (HTTP 429), not ended by the model. The engine it had on disk passes the gate, but the build is not a finished one, so its engine and numbers are not used. The cost counts as spent.",
+ "finalMessage": "You've hit your 5-hour limit · resets 11:10pm (America/New_York)",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-25",
+  "note": "Interrupted by the usage limit; see void."
+ }
+}
