@@ -1,0 +1,458 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/cmp.py"
+  ],
+  "text": "mkdir -p /tmp/tcscripts && cat > /tmp/tcscripts/cmp.py <<'EOF'\nimport subprocess, random, sys\nW=sys.argv[1]\ndef ref(*a): return subprocess.run([W+'/castle',*a],capture_output=True,text=True).stdout.strip()\ndef eng(p): return sorted(subprocess.run([W+'/engine','legal',p,'1'],capture_output=True,text=True).stdout.split())\nrandom.seed(int(sys.argv[2]))\nbad=0; cnt=0\nfor g in range(int(sys.argv[3])):\n "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/cmp.py"
+  ],
+  "text": "cd /tmp/tcscripts && python3 - <<'EOF'\ns=open('cmp.py').read()\ns=s.replace('''        p=ref('apply',p,random.choice(rl))\n        if 'game' in p.lower() or '/' not in p: break\n        p=p.strip().splitlines()[-1] if '\\\\n' in p else p''','''        out=ref('apply',p,random.choice(rl))\n        p=out.splitlines()[0].split(': ',1)[1]\n        if 'over: yes' in ref('status',p): break''')\nopen('cmp.py','w"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v1",
+   "path /tmp/tcscripts/check1.txt"
+  ],
+  "text": "cp engine /tmp/tcscripts/engine_v1 && ./castle check > /tmp/tcscripts/check1.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v2"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nsee='''\nstatic int lva(int to, int by) {\n    int c = by ? BLK : 0;\n    int a = by ? to + 15 : to - 15, b = by ? to + 17 : to - 17;\n    if (!OFF(a) && board[a] == (P | c)) return a;\n    if (!OFF(b) && board[b] == (P | c)) return b;\n    for (int i = 0; i < 8; i++) { int t = to + ndir[i]; if (!OFF(t) && board[t] == (N | c)) return t; }\n    int best = -1, bv"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/check1.txt"
+  ],
+  "text": "cat /tmp/tcscripts/check1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/match.py"
+  ],
+  "text": "cat > /tmp/tcscripts/match.py <<'EOF'\nimport subprocess, random, sys, collections\nfrom concurrent.futures import ThreadPoolExecutor\nW='/private/tmp/castle-batch/6c2fe00f-db77-4ab7-8a02-ec4105d8c56c/build-opus-tidecourt-5/work'\nA,Bn,G,MS=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]\ndef ref(*a): return subprocess.run([W+'/castle',*a],capture_output=True,text=True).stdout\nSTART=\"bceslecb/mmmm"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v2",
+   "path /tmp/tcscripts/engine_v1"
+  ],
+  "text": "cd /tmp/tcscripts && python3 -I match.py /tmp/tcscripts/engine_v2 /tmp/tcscripts/engine_v1 24 250 2>&1 | tail -5"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v2",
+   "path /tmp/tcscripts/engine_v3"
+  ],
+  "text": "make -s && cp engine /tmp/tcscripts/engine_v2 && python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int ksq[2];\",\"static int ksq[2];\\nstatic int cnt[16];\",1)\ns=s.replace('''        hkey ^= zp[cap][cs];\n        u->cap = cap;''','''        hkey ^= zp[cap][cs];\n        u->cap = cap; cnt[cap]--;''')\ns=s.replace('''        if (cap) hkey ^= zp[cap][to];''','''        if (cap) { hkey ^= zp[c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/pvs.c",
+   "path /tmp/tcscripts/engine_pvs"
+  ],
+  "text": "grep -n \"cur\\[i\\] = root_search_move\" engine.c && sed 's/            cur\\[i\\] = root_search_move(mvw\\[i\\], depth, depth > 1 ? root_sc\\[i\\] : -INF);/            if (i == 0 || depth < 3) cur[i] = root_search_move(mvw[i], depth, depth > 1 ? root_sc[i] : -INF); else { make(mvw[i]); int s = -search(depth - 1, -cur[0] - 1, -cur[0], 1, 1); if (s > cur[0] \\&\\& !stopped) s = -search(depth - 1, -INF, -cur[0"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_pvs",
+   "path /tmp/tcscripts/engine_v3"
+  ],
+  "text": "cd /tmp/tcscripts && python3 -I match.py /tmp/tcscripts/engine_pvs /tmp/tcscripts/engine_v3 24 250 2>&1 | tail -2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v4"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=s.index('static void think(int ms) {')\nb=s.index('static void mstr(')\nnew='''static int root_best_score;\n\n/* PVS root: exact score for best move only. Returns completed depth. */\nstatic int think_pvs(double budget_ms) {\n    t_hard = t_start + budget_ms * 0.92 - 15;\n    double last_t = now_ms();\n    int mvw[256];\n    int depth, done = 0;\n    root_best_s"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v4",
+   "path /tmp/tcscripts/genpos.py",
+   "path /tmp/tcscripts/positions.txt",
+   "path /tmp/tcscripts/agree.py"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    for (int i = 0; i < n2; i++) if (sc[i] > best) sc[i] = best;''','''    if (getenv(\"TCDEBUG\")) fprintf(stderr, \"phase2 depth %d of %d time %.0f\\\\n\", lastd, D, now_ms() - t_start);\n    for (int i = 0; i < n2; i++) if (sc[i] > best) sc[i] = best;''')\nopen('engine.c','w').write(s)\nEOF\ncc -O2 -std=c17 -Wall -Wno-unused-function -o /tmp/tcsc"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/agree.py",
+   "path /tmp/tcscripts/engine_v4",
+   "path /tmp/tcscripts/positions.txt"
+  ],
+  "text": "python3 -I /tmp/tcscripts/agree.py /tmp/tcscripts/engine_v4 1000; for i in 10 40 70; do sed -n ${i}p /tmp/tcscripts/positions.txt | xargs -I{} env TCDEBUG=1 /tmp/tcscripts/engine_v4 analyze \"{}\" 1000 2>&1 | head -4; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v4",
+   "path /tmp/tcscripts/positions.txt"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    t_start = now_ms();\n    root_n = legal_moves(root_mv);''','''    t_start = now_ms();\n    t_hard = t_start + ms * 0.92 - 15;\n    root_n = legal_moves(root_mv);''')\nopen('engine.c','w').write(s)\nEOF\ncc -O2 -std=c17 -Wall -Wno-unused-function -o /tmp/tcscripts/engine_v4 engine.c; for i in 10 70; do sed -n ${i}p /tmp/tcscripts/positions.tx"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/dbg.c",
+   "path /tmp/tcscripts/dbg"
+  ],
+  "text": "sed 's|if ((nodes \\& 1023) == 0 \\&\\& now_ms() > t_hard) stopped = 1;|if ((nodes \\& 1023) == 0 \\&\\& now_ms() > t_hard) { if (!stopped) fprintf(stderr, \"stop at %.0f\\\\n\", now_ms() - t_start); stopped = 1; }|' engine.c > /tmp/tcscripts/dbg.c && cc -O2 -std=c17 -Wno-unused-function -o /tmp/tcscripts/dbg /tmp/tcscripts/dbg.c && TCDEBUG=1 /tmp/tcscripts/dbg analyze \".b....b./...l..../..mme.m./...m...M/m"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v4",
+   "path /tmp/tcscripts/check4.txt"
+  ],
+  "text": "make -s && cp engine /tmp/tcscripts/engine_v4 && ./castle check > /tmp/tcscripts/check4.txt 2>&1; cat /tmp/tcscripts/check4.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v5"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''static int mobility(int s, int t, int us) {\n    int m = 0;\n    if (t == N) {\n        for (int i = 0; i < 8; i++) {\n            int to = s + ndir[i];\n            if (!OFF(to) && (!board[to] || COL(board[to]) != us)) m++;\n        }\n        return m;\n    }''','''static int zone_hits;\nstatic int ek_sq;\n#define INZONE(to) (abs(((to) & 7) - (ek_"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/check4.txt"
+  ],
+  "text": "until [ -s /tmp/tcscripts/check4.txt ] && grep -q passed /tmp/tcscripts/check4.txt; do sleep 5; done; cat /tmp/tcscripts/check4.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v5",
+   "path /tmp/tcscripts/engine_v4"
+  ],
+  "text": "cd /tmp/tcscripts && python3 -I match.py /tmp/tcscripts/engine_v5 /tmp/tcscripts/engine_v4 32 250 2>&1 | tail -2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v6",
+   "path /tmp/tcscripts/engine_v5"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('#include <time.h>','#include <time.h>\\n#include <math.h>')\ns=s.replace('''            if (depth >= 3 && quiet && !chk && !gives && legal > 3) {\n                red = 1 + (legal > 8) + (depth > 8);''','''            if (depth >= 3 && quiet && !chk && !gives && legal > 3) {\n                red = lmr_tab[depth < 64 ? depth : 63][legal < 64 ? le"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v6",
+   "path /tmp/tcscripts/engine_v4"
+  ],
+  "text": "sysctl -n hw.ncpu; cd /tmp/tcscripts && sed -i '' 's/ThreadPoolExecutor(4)/ThreadPoolExecutor(int(sys.argv[5]) if len(sys.argv)>5 else 4)/' match.py && time python3 -I match.py /tmp/tcscripts/engine_v6 /tmp/tcscripts/engine_v4 96 150 6 2>&1 | tail -1 | cut -c1-80"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v6",
+   "path /tmp/tcscripts/prof",
+   "path /tmp/tcscripts/sample.txt"
+  ],
+  "text": "make -s && cp engine /tmp/tcscripts/engine_v6 && cc -O2 -g -std=c17 -Wno-unused-function -o /tmp/tcscripts/prof engine.c -lm && (/tmp/tcscripts/prof move \"b...l..b/mmm..mmm/..c.sc../...mm.e./..E.M.../..CM.C../MMM..MMM/B..S.LB. P ah - 0\" 5000 & sleep 1; sample prof 3 -file /tmp/tcscripts/sample.txt >/dev/null 2>&1; wait) ; grep -A40 \"Sort by top of stack\" /tmp/tcscripts/sample.txt | head -30"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v7",
+   "path /tmp/tcscripts/engine_$e"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''static int evaluate(void) {''','''static int evaluate_full(void);\n#define EC_SIZE (1u << 20)\nstatic uint64_t ec_key[EC_SIZE];\nstatic int ec_val[EC_SIZE];\nstatic int evaluate(void) {\n    uint32_t i = (uint32_t)(hkey >> 40) & (EC_SIZE - 1);\n    if (ec_key[i] == hkey) return ec_val[i];\n    int v = evaluate_full();\n    ec_key[i] = hkey; ec_val"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v7",
+   "path /tmp/tcscripts/engine_v7t",
+   "path /tmp/tcscripts/agree.py"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''static int think_pvs(double budget_ms) {''','''#ifndef MOVE_TF\n#define MOVE_TF 2.2\n#endif\nstatic double tfac = 2.2;\nstatic int think_pvs(double budget_ms) {''')\ns=s.replace('''        if (tnow + it * 2.2 > t_hard) break;\n        if (best > MATE''','''        if (tnow + it * tfac > t_hard) break;\n        if (best > MATE''')\ns=s.replace(''' "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v7t",
+   "path /tmp/tcscripts/engine_v7"
+  ],
+  "text": "cd /tmp/tcscripts && python3 -I match.py /tmp/tcscripts/engine_v7t /tmp/tcscripts/engine_v7 96 200 5 2>&1 | tail -1 | cut -c1-80"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v7",
+   "path /tmp/tcscripts/engine_v7.c"
+  ],
+  "text": "make -s 2>/dev/null; cp engine /tmp/tcscripts/engine_v7; cp engine.c /tmp/tcscripts/engine_v7.c; grep -n \"^static\\|^/\\*\\|^#define\\|^int main\" engine.c | sed -n '1,200p' | awk -F: '$1>330'"
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /tmp/tcscripts/head.c"
+  ],
+  "text": "/tmp/tcscripts/head.c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/head.c",
+   "path /tmp/tcscripts/engine_bb",
+   "path /tmp/tcscripts/engine_$e"
+  ],
+  "text": "python3 - <<'EOF'\nimport re\ns=open('engine.c').read()\nhead=open('/tmp/tcscripts/head.c').read()\na=s.index('/* ---------------- search ---------------- */')\nb=s.index('static void mstr(')\nmid=s[a:b]\ndef cut(txt,start,end):\n    i=txt.index(start); j=txt.index(end,i); return txt[:i]+txt[j:]\nmid=cut(mid,'static int insufficient_old(void) {','static int lva(')\nmid=cut(mid,'static int lva(','static int "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_bb"
+  ],
+  "text": "cd /tmp/tcscripts && sed -i '' \"s|\\[W+'/engine','legal',p,'1'\\]|[sys.argv[4],'legal',p,'1']|\" cmp.py && python3 -I cmp.py /private/tmp/castle-batch/6c2fe00f-db77-4ab7-8a02-ec4105d8c56c/build-opus-tidecourt-5/work 7 15 /tmp/tcscripts/engine_bb | tail -3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_bb",
+   "path /tmp/tcscripts/engine_v7"
+  ],
+  "text": "cd /tmp/tcscripts && timeout 590 python3 -I match.py /tmp/tcscripts/engine_bb /tmp/tcscripts/engine_v7 60 200 5 2>&1 | tail -1 | cut -c1-80"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v8",
+   "path /tmp/tcscripts/engine_v8.c",
+   "path /tmp/tcscripts/check8.txt"
+  ],
+  "text": "mv engine2.c engine.c && make -s && cp engine /tmp/tcscripts/engine_v8 && cp engine.c /tmp/tcscripts/engine_v8.c && ./castle check > /tmp/tcscripts/check8.txt 2>&1; cat /tmp/tcscripts/check8.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/positions.txt",
+   "path /tmp/tcscripts/engine_v8"
+  ],
+  "text": "cd /tmp/tcscripts && cat > timing.py <<'EOF'\nimport subprocess, time, sys\nE=sys.argv[1]\nP=[l.strip() for l in open('/tmp/tcscripts/positions.txt') if l.strip()]\nres=[]\nfor p in P[::2]:\n    for mode in ('move','analyze'):\n        t=time.time(); out=subprocess.run([E,mode,p,'1000'],capture_output=True,text=True,env={'TCDEBUG':'1'}); dt=time.time()-t\n        res.append((dt,mode,p,out.stderr.strip().r"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/dbg.c",
+   "path /tmp/tcscripts/dbg"
+  ],
+  "text": "sed 's|if ((nodes \\& 1023) == 0 \\&\\& now_ms() > t_hard) stopped = 1;|if ((nodes \\& 1023) == 0 \\&\\& now_ms() > t_hard) { if (!stopped) fprintf(stderr, \"stop at %.0f\\\\n\", now_ms() - t_start); stopped = 1; }|' engine.c > /tmp/tcscripts/dbg.c && grep -c \"stop at\" /tmp/tcscripts/dbg.c && cc -O2 -std=c17 -o /tmp/tcscripts/dbg /tmp/tcscripts/dbg.c -lm && TCDEBUG=1 /tmp/tcscripts/dbg analyze \"......../..."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/timing.py"
+  ],
+  "text": "sed -i '' 's/#define TT_BITS 22/#define TT_BITS 20/; s/#define EC_SIZE (1u << 20)/#define EC_SIZE (1u << 18)/; s/budget_ms \\* 0.88 - 20/budget_ms * 0.86 - 25/; s/ms \\* 0.88 - 20/ms * 0.86 - 25/g' engine.c && grep -n \"0.86\\|TT_BITS 20\\|EC_SIZE (1u\" engine.c && make -s && python3 -I /tmp/tcscripts/timing.py ./engine"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/dbg.c",
+   "path /tmp/tcscripts/dbg"
+  ],
+  "text": "sed 's|if ((nodes \\& 1023) == 0 \\&\\& now_ms() > t_hard) stopped = 1;|if ((nodes \\& 1023) == 0 \\&\\& now_ms() > t_hard) { if (!stopped) fprintf(stderr, \"stop at %.0f\\\\n\", now_ms() - t_start); stopped = 1; }|' engine.c > /tmp/tcscripts/dbg.c && cc -O2 -std=c17 -o /tmp/tcscripts/dbg /tmp/tcscripts/dbg.c -lm && for i in 1 2 3; do TCDEBUG=1 /tmp/tcscripts/dbg analyze \"..b.l.../....m..m/...s..../..mmC.b."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v8",
+   "path /tmp/tcscripts/engine_v8.c",
+   "path /tmp/tcscripts/engine_v9"
+  ],
+  "text": "cp engine /tmp/tcscripts/engine_v8 && cp engine.c /tmp/tcscripts/engine_v8.c && python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    if (ec_key[i] == hkey) return ec_val[i];\n    int v = evaluate_full();\n    ec_key[i] = hkey; ec_val[i] = v;\n    return v;''','''    int v;\n    if (ec_key[i] == hkey) v = ec_val[i];\n    else { v = evaluate_full(); ec_key[i] = hkey; ec_val[i] = v; }\n    if (ha"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v9",
+   "path /tmp/tcscripts/engine_qtt",
+   "path /tmp/tcscripts/engine_prn"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    if (stopped) return 0;\n    int chk = in_check(side);\n    int best = -INF;\n    if (ply >= MAXPLY - 1) return evaluate();''','''    if (stopped) return 0;\n#ifdef QTT\n    if (beta - alpha == 1) {\n        TTE *e = &tt[hkey & (TT_SIZE - 1)];\n        if (e->key == hkey) {\n            int s = e->score;\n            if (s > MATE - 1000) s -= pl"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_qtt",
+   "path /tmp/tcscripts/engine_v9",
+   "path /tmp/tcscripts/engine_prn",
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "cd /tmp/tcscripts && python3 -I match.py /tmp/tcscripts/engine_qtt /tmp/tcscripts/engine_v9 60 200 4 > m_qtt.txt 2>&1 & cd /tmp/tcscripts && python3 -I match.py /tmp/tcscripts/engine_prn /tmp/tcscripts/engine_v9 60 200 4 > m_prn.txt 2>&1; wait; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "for i in $(seq 57); do [ -s /tmp/tcscripts/m_qtt.txt ] && [ -s /tmp/tcscripts/m_prn.txt ] && break; sleep 10; done; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "for i in $(seq 48); do [ -s /tmp/tcscripts/m_qtt.txt ] && [ -s /tmp/tcscripts/m_prn.txt ] && break; sleep 10; done; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt; uptime"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "for i in $(seq 24); do [ -s /tmp/tcscripts/m_qtt.txt ] && [ -s /tmp/tcscripts/m_prn.txt ] && break; sleep 10; done; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt; uptime"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt; uptime; pgrep -f \"match.py /tmp/tcscripts\" | wc -l"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "sleep 280; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "until [ -s /tmp/tcscripts/m_qtt.txt ] && [ -s /tmp/tcscripts/m_prn.txt ]; do sleep 5; done; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_cm"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"typedef struct { int cap, castle, ep, half; uint64_t key; } Undo;\",\"typedef struct { int cap, castle, ep, half, move; uint64_t key; } Undo;\")\ns=s.replace('''    u->castle = castle; u->ep = ep; u->half = half; u->key = hkey;\n    hist_keys[hist_n++] = hkey;\n    int p = board[from];''','''    u->castle = castle; u->ep = ep; u->half = half; u->k"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "until [ -s /tmp/tcscripts/m_qtt.txt ] && [ -s /tmp/tcscripts/m_prn.txt ]; do sleep 5; done; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt"
+  ],
+  "text": "until [ -s /tmp/tcscripts/m_qtt.txt ] && [ -s /tmp/tcscripts/m_prn.txt ]; do sleep 5; done; cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/m_qtt.txt",
+   "path /tmp/tcscripts/m_prn.txt",
+   "path /tmp"
+  ],
+  "text": "cut -c1-80 /tmp/tcscripts/m_qtt.txt /tmp/tcscripts/m_prn.txt; uptime; ps -eo etime,command | grep \"match.py /tmp\" | grep -v grep | head -3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "curl"
+  ],
+  "text": "ps -eo pid,ppid,etime,command | grep -E \"curl|castle\" | grep -v grep | grep -E \"5515[58]|tcscripts\" | head; pgrep -P 55155 | head; pgrep -P 55158 | head"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_tool"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace('''    if (castle & 2) putchar('A');\n    if (castle & 1) putchar('H');\n    if (castle & 8) putchar('a');\n    if (castle & 4) putchar('h');''','''    if (castle & 1) putchar('A');\n    if (castle & 2) putchar('H');\n    if (castle & 4) putchar('a');\n    if (castle & 8) putchar('h');''')\nopen('engine.c','w').write(s)\nEOF\ncc -O2 -std=c17 -Wall -o "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/lmatch.py",
+   "path /tmp/tcscripts/engine_tool",
+   "path /tmp/tcscripts/engine_v9",
+   "path /tmp/tcscripts/engine_v8"
+  ],
+  "text": "pkill -f \"match.py /tmp/tcscripts\" ; cat > /tmp/tcscripts/lmatch.py <<'EOF'\nimport subprocess, random, sys, collections\nfrom concurrent.futures import ThreadPoolExecutor\nT='/tmp/tcscripts/engine_tool'\nA,Bn,G,MS=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]\nTH=int(sys.argv[5]) if len(sys.argv)>5 else 4\ndef run(*a): return subprocess.run(list(a),capture_output=True,text=True).stdout.strip()\nS"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_$v",
+   "path /tmp/tcscripts/engine_v9"
+  ],
+  "text": "cd /tmp/tcscripts && for v in qtt prn cm; do python3 -I lmatch.py /tmp/tcscripts/engine_$v /tmp/tcscripts/engine_v9 80 150 5; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_lp"
+  ],
+  "text": "cc -O2 -std=c17 -DRFPM=100 -DLMPB=6 -DLMPM=3 -o /tmp/tcscripts/engine_lp engine.c -lm && F=/private/tmp/claude-501/-private-tmp-castle-batch-6c2fe00f-db77-4ab7-8a02-ec4105d8c56c-build-opus-tidecourt-5-work/eb16aaf5-69d9-47af-8f2b-b943024cc6a2/tasks/b8ghapikh.output; until [ $(wc -l < $F) -ge 3 ]; do sleep 5; done; cat $F"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_v10",
+   "path /tmp/tcscripts/engine_v10.c",
+   "path /tmp/tcscripts/engine_lp"
+  ],
+  "text": "sed -i '' 's/^#include <math.h>/#include <math.h>\\n#define CM 1/' engine.c && make -s && cp engine /tmp/tcscripts/engine_v10 && cp engine.c /tmp/tcscripts/engine_v10.c && cc -O2 -std=c17 -DRFPM=100 -DLMPB=6 -DLMPM=3 -o /tmp/tcscripts/engine_lp engine.c -lm && cd /tmp/tcscripts && python3 -I lmatch.py /tmp/tcscripts/engine_lp /tmp/tcscripts/engine_v10 80 150 5"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_ev2"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold='''            if (POP(mypawns & file_mask[f]) > 1) { mg[c] -= 8; eg[c] -= 15; }'''\nassert old in s\ns=s.replace('''                if (rel >= 3) eg[c] += (rel - 2) * (5 * cheb(ksq[c ^ 1], front) - 2 * cheb(ksq[c], front));''','''                if (rel >= 3) eg[c] += (rel - 2) * (5 * cheb(ksq[c ^ 1], front) - 2 * cheb(ksq[c], front));\n#ifdef EV2\n    "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_ev2",
+   "path /tmp/tcscripts/engine_v10"
+  ],
+  "text": "cd /tmp/tcscripts && python3 -I lmatch.py /tmp/tcscripts/engine_ev2 /tmp/tcscripts/engine_v10 100 150 5"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tcscripts/engine_ct",
+   "path /tmp/tcscripts/engine_v10"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"        if (half >= 100 || is_rep() || insufficient()) return 0;\",\"        if (half >= 100 || is_rep() || insufficient()) return DRAWV;\")\ns=s.replace(\"    if (!legal) return chk ? -MATE + ply : 0;\",\"    if (!legal) return chk ? -MATE + ply : DRAWV;\")\ns=s.replace('''static int killers[MAXPLY][2];''','''static int killers[MAXPLY][2];\n#ifndef C"
+ }
+]

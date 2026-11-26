@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 1376885,
+ "stop_reason": "end_turn",
+ "session_id": "c0cc841a-bdc6-4603-82d0-42cf9a7b2fd7",
+ "total_cost_usd": 5.681627,
+ "usage": {
+  "input_tokens": 198,
+  "cache_creation_input_tokens": 159923,
+  "cache_read_input_tokens": 9457855,
+  "output_tokens": 125494,
+  "output_tokens_details": {
+   "thinking_tokens": 48263
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 159923,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1626,
+    "cache_read_input_tokens": 164650,
+    "cache_creation_input_tokens": 1483,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1483
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 198,
+   "outputTokens": 125494,
+   "cacheReadInputTokens": 9457855,
+   "cacheCreationInputTokens": 159923,
+   "webSearchRequests": 0,
+   "costUSD": 5.681627,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 48263,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 159923,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 100,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is finished: `make` builds `./engine` from a single C17 file (`engine.c`), and the version on disk passed the full `./castle check` (no numbers). All 20 games were won with no faults, the slowest answer was 821 ms, the first analysis line matched the played move in 58 of 60 positions (45 needed), and no analysis put every other move on one score.\n\n**Board and move generation.** Bitboards plus a square-by-square board. Sliding-piece attacks come from tables built at startup, and the build checks them for collisions and against a slower method. Move generation matches the standard perft counts on six well-known test positions.\n\n**Search.** Iterative deepening alpha-beta (PVS), single-threaded, with:\n- a 64 MB transposition table and a quiescence search (captures, queen promotions, all moves when in check), with captures that lose material skipped;\n- null move, reverse futility pruning, razoring, late-move pruning and reductions, and check extensions;\n- move ordering from the table, capture values, killer and counter moves, and two kinds of history;\n- repetition and fifty-move draws within the search line, with checkmate taking priority on the hundredth half-move.\n\n**How the time is split.** Both commands use about 85% of the time given, minus 20 ms.\n- **Phase 1:** a normal search picks the best move, using up to 75% of that budget. `move` and `analyze` run exactly the same phase 1, which is why the first lines match. `move` stops here.\n- **Phase 2 (`analyze` only):** the remaining time gets every other move an exact score from a full search, at increasing depth up to the phase-1 depth. Phase 1 has already proven none of them beats the best move, so each is capped at the best move's score.\n\nSplitting it this way was the biggest gain. Scoring every move exactly from the start cost about eight times as much as a normal search, and limited it to depth 7–8. Phase 1 now reaches depth 11–14 in middlegames, and phase 2 gets the other moves to about depth 8. Forced wins print as about 32000 minus the moves to mate; forced losses are the negative.\n\n**Evaluation.** Material plus piece-square tables (half my own, half PeSTO-style values written from memory), blended between middlegame and endgame. On top of that:\n- pawn structure: doubled, isolated and connected pawns;\n- passed pawns, with king distance and a large bonus when one can't be caught in a pawn ending;\n- piece mobility, pawns attacking pieces, knight outposts, rooks on open files, the bishop pair;\n- king shelter and attacks on the squares around the king;\n- endgame help: pushing a lone king to the edge, and scaling down drawish material and opposite-coloured bishops;\n- a small reduction as the fifty-move counter rises, to push it to make progress.\n\n**Testing.**\n- A mirror test confirmed the evaluation is the same from both sides.\n- When I switched to bitboards, the old and new evaluations matched exactly on test positions. That comparison caught a passed-pawn bug in the new code.\n- Self-play matches between versions, mostly 60 games at 150 ms (+ one 24-game match at 1000 ms), backed every change I kept. The current version beat the first one 57/60 at 150 ms and an earlier one 18/24 at 1000 ms. Singular extensions and several parameter tweaks didn't help, so I took them out.\n\n**Known weaknesses.**\n- It only sees the current position, so it can walk into a threefold repetition when it is winning. The fifty-move reduction only partly makes up for this.\n- The other moves' scores in `analyze` come from a shallower search than the best move's, and are capped at its score, so ties with the best move can happen.\n- Small changes are hard to measure: 60-game matches can't detect differences of about 40 Elo, and the machine was heavily loaded (load average 15–24), which made timings noisy.\n- The evaluation was tuned by hand, not on data.\n- When the best move doesn't matter, scores can bunch up. For example, with a pawn about to promote, a few king moves score within a few points of promoting, because the pawn can't be stopped either way.\n\nThe engine also has three extra commands for testing (`perft`, `eval`, `slidertest`). It reads two optional debug settings, `ENGINE_DEBUG` and `ENGINE_DEPTH`; they do nothing unless set.",
+ "ttft_ms": 5439,
+ "type": "result",
+ "duration_ms": 8301682,
+ "uuid": "d7363a45-7592-4c3b-8fc3-db33e6971fb8",
+ "ttft_stream_ms": 3216,
+ "time_to_request_ms": 86,
+ "first_content_frame_ms": 3216,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

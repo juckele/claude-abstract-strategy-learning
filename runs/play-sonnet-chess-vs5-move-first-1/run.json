@@ -1,0 +1,56 @@
+{
+ "id": "play-sonnet-chess-vs5-move-first-1",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "chess",
+ "model": "sonnet",
+ "side": "w",
+ "sideName": "White",
+ "opponent": "mix:5:cmd:build/pilot-opus-chess-1/engine",
+ "view": "move",
+ "list": false,
+ "seed": 443,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 6,
+ "commit": "3111e7303a744fa424fb3fd0520d54e79bbeb610",
+ "dirty": false,
+ "firstMessageSha256": "c6c0375cf79441d2ec9fd2ba0559d5cc1e6cb25576396fb91fe21b4f3eaebb13",
+ "started": "2026-11-26T05:22:14.901Z",
+ "finished": "2026-11-26T05:25:42.101Z",
+ "minutes": 3.5,
+ "session": "7714f02b-7662-4e8d-b4d2-74d72754170b",
+ "outcome": "win",
+ "result": {
+  "winner": "w",
+  "reason": "checkmate"
+ },
+ "stopped": null,
+ "plies": 49,
+ "modelMoves": 25,
+ "calls": 26,
+ "illegalAnswers": 1,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 1,
+ "costUsd": 0.264765,
+ "costFromTranscriptUsd": 0.264765,
+ "costPerMoveUsd": 0.010591,
+ "apiCalls": 26,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": "Played while three engine builds were running their own test matches on the same computer. The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than on a quiet computer. Place these games by the grading of their moves, not by their results."
+ }
+}

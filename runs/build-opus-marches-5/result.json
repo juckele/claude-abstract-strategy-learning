@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 1427902,
+ "stop_reason": "end_turn",
+ "session_id": "2e7e11cc-7728-46f2-b386-6b12267c269f",
+ "total_cost_usd": 6.302088400000001,
+ "usage": {
+  "input_tokens": 298,
+  "cache_creation_input_tokens": 174196,
+  "cache_read_input_tokens": 14136142,
+  "output_tokens": 104005,
+  "output_tokens_details": {
+   "thinking_tokens": 34047
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 174196,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1189,
+    "cache_read_input_tokens": 174761,
+    "cache_creation_input_tokens": 428,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 428
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 298,
+   "outputTokens": 104005,
+   "cacheReadInputTokens": 14136142,
+   "cacheCreationInputTokens": 174196,
+   "webSearchRequests": 0,
+   "costUSD": 6.302088400000001,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 34047,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 174196,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 151,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is finished and passes `./castle check` with no arguments. On the last full run it finished 20/20 games with no faults and won all 20. The slowest answer was 933 ms, 59 of 60 analyses had the played move first, and none put every other move on one score. `make` builds `engine` cleanly from `engine.c`, in C17 with no warnings.\n\n**How it searches**\n- Alpha-beta with iterative deepening, principal-variation search, a 64 MB transposition table, killer moves and history ordering, late-move reductions and null-move pruning.\n- At the leaves, a quiescence search looks only at captures.\n- At 1000 ms it typically reaches depth 7–8 in the middlegame and solves endings exactly.\n- `analyze` gives every legal move its own exact search at the same depth, starting from a narrow score window around its previous score and widening until the score is inside it. `move` runs the same code and prints the top line, so the two agree when given the same time.\n- A move that is proven to win or lose scores ±(30001 + final margin). Red's win on a tie is accounted for.\n- It stops at about 82% of the given time, minus 30 ms.\n\n**How it evaluates**\n- Walls count their exact points.\n- Each troop gets a value from a table indexed by marches left and row (counted from its own side).\n- Extra terms cover:\n  - whether the troop can still march forward, how many forward marches it has, and whether it can march at all;\n  - edge and next-to-edge columns;\n  - a bonus for the side to move, and an adjustment for troop-count difference, both fading as troops run out.\n- All weights were fitted by least squares to final scores in about 100,000 positions from self-play. So a non-proven score is the engine's estimate of the final points difference, as the task asks.\n\n**What I tested**\n- I used self-play matches of 40 games. Most ran on a fixed node budget, because other jobs kept the machine's load average around 70 and made timed tests unreliable.\n- The fitted evaluation was the big gain:\n  - the first fitted table won 31/40 against the hand-tuned version;\n  - the mobility terms won 36/40;\n  - the forward-count and edge terms won 28/40;\n  - stronger late-move reductions won 26/40.\n- Ideas that lost or made no difference were left out:\n  - crediting troops for future marches (clearly worse);\n  - a threat penalty and attacked-troop terms;\n  - a cheaper \"lazy\" evaluation;\n  - a different way of searching the first ply;\n  - phase-dependent troop tables.\n- I checked that my Python copy of the move rules matched `./castle apply` over three random games.\n- I tested forced passes and nearly finished positions by hand.\n\n**Known weaknesses**\n- When time runs out partway through an iteration, the moves not yet searched keep their shallower scores, shifted down so that a move searched deeper stays first. Their gaps are kept, but their scores come from one ply less.\n- Many endgame moves can share the same proven score when they really are equal; that is correct, not a placeholder.\n- The weights are fitted to the engine's own self-play, so they may be off against very different opponents.\n- Some 40-game match results are within noise, roughly ±6 wins.\n- Answers take about 0.82–0.95 s on a heavily loaded machine. That is under 1000 ms but close to it.\n- The tuning settings can only be changed through environment variables when `MARCHES_DEV` is set, so normal runs ignore the environment. The engine never reads or writes files.\n\nThe test scripts, match results, self-play data and each saved version of the engine are in `tools/`.",
+ "ttft_ms": 47141,
+ "type": "result",
+ "duration_ms": 5776642,
+ "uuid": "18f64d9b-ce4f-4de7-bf3b-a3e135bed345",
+ "ttft_stream_ms": 2052,
+ "time_to_request_ms": 209,
+ "first_content_frame_ms": 2052,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

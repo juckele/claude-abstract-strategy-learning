@@ -1,0 +1,67 @@
+import sys, math, random
+PRIOR = [181,422,359,521,554,817,788,850,874,201,585,280,517,656,679,910,866,829,504,366,390,520,830,912,910,1040,1170,284,513,390,520,650,780,910,1040,1170]
+DIRS = [(1,0),(1,1),(0,1),(-1,1),(-1,0),(-1,-1),(0,-1),(1,-1)]
+USE_ADV = int(sys.argv[2])
+NF = 37 + (8 if USE_ADV else 0)
+w0 = [0.0]*NF
+for n in range(4):
+    for r in range(9): w0[r*4+n] = PRIOR[n*9+r] / 100
+w0[36] = 0.87
+def feats(pos):
+    board, side = pos.split()
+    g = {}
+    for i, row in enumerate(board.split('/')):
+        for c, ch in enumerate(row): g[(9 - i, c)] = ch
+    x = {}; wall = 0
+    def add(j, a): x[j] = x.get(j, 0) + a
+    for (r, c), ch in g.items():
+        if ch == 'W': wall += r
+        elif ch == 'w': wall -= 10 - r
+        elif ch in 'ABCDabcd':
+            blue = ch.isupper(); n = 'abcd'.index(ch.lower()) + 1
+            rr = r if blue else 10 - r; s = 1 if blue else -1
+            add((rr - 1) * 4 + n - 1, s)
+            if USE_ADV:
+                fwd = 1 if blue else -1
+                adv = 0; mob = 0
+                for dr, dc in DIRS:
+                    tr, tc = r + dr * n, c + dc * n
+                    if not (1 <= tr <= 9 and 0 <= tc <= 8): continue
+                    if any(g[(r + dr * k, c + dc * k)] != '.' for k in range(1, n)): continue
+                    t = g[(tr, tc)]
+                    if t in 'Ww' or (t != '.' and t.isupper() == blue): continue
+                    mob += 1
+                    if dr == fwd: adv = 1
+                if not adv: add(37 + n - 1, s)
+                if mob == 0: add(41 + n - 1, s)
+    x[36] = 1 if side == 'B' else -1
+    return x, wall
+data = []
+for fn in sys.argv[3:]:
+    for line in open(fn):
+        pos, d = line.strip().split('|')
+        x, wall = feats(pos); data.append((x, int(d) - wall))
+random.seed(1); random.shuffle(data)
+ntest = len(data) // 10
+test, train = data[:ntest], data[ntest:]
+lam = float(sys.argv[1]); K = NF
+A = [[0.0]*K for _ in range(K)]; b = [0.0]*K
+for x, y in train:
+    it = list(x.items())
+    for i, a in it:
+        b[i] += a * y
+        for j, c in it: A[i][j] += a * c
+for i in range(K): A[i][i] += lam; b[i] += lam * w0[i]
+M = [A[i][:] + [b[i]] for i in range(K)]
+for c in range(K):
+    p = max(range(c, K), key=lambda r: abs(M[r][c])); M[c], M[p] = M[p], M[c]
+    for r in range(K):
+        if r != c and M[r][c]:
+            fct = M[r][c] / M[c][c]; M[r] = [u - fct * v for u, v in zip(M[r], M[c])]
+w = [M[i][K] / M[i][i] for i in range(K)]
+def rmse(ds, ww): return math.sqrt(sum((y - sum(ww[j] * a for j, a in x.items()))**2 for x, y in ds) / len(ds))
+print("n", len(data), "test rmse fit", rmse(test, w), "prior", rmse(test, w0))
+for r in range(9): print(r + 1, ' '.join(f"{w[r*4+k]:6.2f}" for k in range(4)))
+print("stm", round(w[36], 2), "noadv", [round(v, 2) for v in w[37:41]], "nomob", [round(v, 2) for v in w[41:45]])
+print("TAB", ','.join(str(int(round(w[r*4+k]*100))) for k in range(4) for r in range(9)), "STM", int(round(w[36]*100)),
+      "ADV", ','.join(str(int(round(v*100))) for v in w[37:45]))

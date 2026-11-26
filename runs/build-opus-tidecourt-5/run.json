@@ -1,0 +1,73 @@
+{
+ "id": "build-opus-tidecourt-5",
+ "game": "tidecourt",
+ "model": "opus",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "324cff0d2037365bc525282ca6e4e271de02f38db1f47d692e4a604317a890b6",
+ "started": "2026-11-26T06:45:11.179Z",
+ "finished": "2026-11-26T12:30:10.201Z",
+ "minutes": 345,
+ "session": "eb16aaf5-69d9-47af-8f2b-b943024cc6a2",
+ "exitCode": 0,
+ "costUsd": 4.739010200000003,
+ "costFromTranscriptUsd": 4.73901,
+ "models": {
+  "claude-opus-5-5": {
+   "inputTokens": 188,
+   "outputTokens": 97203,
+   "cacheReadInputTokens": 8532431,
+   "cacheCreationInputTokens": 135964,
+   "webSearchRequests": 0,
+   "costUSD": 4.739010200000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 30528,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 135964,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 94,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 93,
+ "checksRunBySession": 6,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 1 (slowest 1045 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 54 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 57,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "I've built the engine and it passes the full `./castle check`: all 20 games won with no faults, every analysis read correctly, and the first analysis line matched the move played in 56 of 60 positions (45 needed). Two of the 1,200 answers ran a little over 1000 ms (the slowest took 1087 ms). That's well short of the cut-off, but they're reported as slow.\n\nThe engine is a single C17 file, `engine.c`, and `make` builds `./engine`.\n\n**Move generation.** The engine stores the board as bitboards and checks each move by playing it and rejecting it if it leaves your Leviathan snared. It agreed with `./castle legal` on all of about 4,000 positions from random games, including sheltering, wake bites and growing up.\n\n**Search.**\n- **Core:** an alpha-beta search with principal-variation windows that deepens one ply at a time. It uses a 16 MB position table and stops the next ply when it predicts that ply won't finish in time.\n- **Pruning and ordering:** it skips or shallows unpromising moves and replies in several standard ways. Captures are ranked by whether they win or lose material, and good quiet moves are remembered and tried first.\n- **Captures at the end:** it keeps following captures until the position is quiet, skipping captures that lose material. When the Leviathan is snared it looks at every reply.\n- **Draws:** it scores repeats within its own search, the fifty-turn rule, too little material to win, and having no move without being snared as draws.\n\n**How `move` and `analyze` differ.**\n- **`move`:** uses the whole time to find the single best move. Testing exact scores for every move inside the main search cost a lot of strength (the version without them scored 18.5 of 24 games against it).\n- **`analyze`:** spends about 55% of the time on the same search to choose the best move, which keeps its first line usually matching `move`. It then uses the rest to give every other move a real full-window score, a few plies shallower. Scores are in hundredths of a Minnow, and forced wins are above 30000 and forced losses below -30000.\n- **Agreement:** on 100 test positions the two modes picked the same move 88–92% of the time.\n\n**Evaluation.** It counts material and blends position tables between the opening and the endgame. It also scores:\n- Minnow structure: passed, doubled and isolated Minnows, plus how close each Leviathan is to a passed Minnow in the endgame.\n- How freely each piece can move, and whether a Barge has an open column.\n- Leviathan safety: the Minnows sheltering it and the enemy pieces attacking the cells around it.\n- Having both Eels.\n- In won endgames, pushing the lone Leviathan into a corner, and marking down endgames with no Minnows and only a small lead.\n- The evaluation also shrinks as the fifty-turn counter rises, so a side that is ahead prefers moves that make progress.\n\n**Testing.** I tested each change in self-play matches of 24–100 games, short ones at 150–250 ms a move:\n- **Kept:**\n  - Bitboards: about 1.8 times faster, 37 of 60 games against the earlier version.\n  - The plain search for `move`.\n  - Remembering the best reply to the opponent's last move: 44.5 of 80.\n  - Losing-capture pruning and the improved time control.\n- **Rejected:**\n  - Using the position table in the capture search: 30 of 80.\n  - Pruning harder: 32.5 of 80.\n  - Pruning less: 34.5 of 80.\n- **No measurable gain:** extra evaluation terms, contempt for draws, and a longer `move` search.\n\n**Known weaknesses.**\n- **Repetition:** the engine only sees the current position, so it can't detect repeats of earlier game positions and may walk into a draw by repetition when it is ahead.\n- **Shallower scores:** in `analyze`, the scores for moves other than the best come from a shallower search. Any that came out above the best move's score are lowered to equal it.\n- **`move` and `analyze` can disagree:** they stop on the clock, so the same position can occasionally get a different move from each, roughly 1 time in 10.\n- **Simple evaluation:** the evaluation weights are hand-written, not tuned.\n- **Noisy testing:** the machine was very heavily loaded during testing (load average 40–80 on 10 cores), so the timing figures and the small match results are noisy.\n\n**Extra commands.** I added `./engine legal`, `apply` and `status` as testing helpers. The graded `move` and `analyze` commands don't use them.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 27
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp/tcscripts), or a word in its own text that the audit takes for network use. Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It ran no network command and no outside game program. 19 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while two other builds were running their own test matches on the same computer, and at times eight direct-play games. The pilot build of this game ran alone.",
+  "slept": "The computer was asleep from 2026-11-26 07:58 to 12:04 UTC during this run. The minutes recorded include those four hours; the cost does not change."
+ }
+}

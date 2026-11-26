@@ -1,0 +1,490 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/match.py"
+  ],
+  "text": "mkdir -p /tmp/tc && cat > /tmp/tc/match.py <<'EOF'\nimport subprocess, sys, random\nW='/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work/'\ndef castle(*a): return subprocess.run([W+'castle',*a],capture_output=True,text=True).stdout\nSTART=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\ndef legal(p): return castle('legal',p)."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v1",
+   "path /tmp/tc/v2",
+   "path /tmp/tc/match.py",
+   "path /tmp/tc/m1.txt"
+  ],
+  "text": "cd /tmp/tc && python3 - <<'EOF'\ns=open('match.py').read()\ns=s.replace(\"\"\"            if 'won' in st.lower() or 'win' in st.lower():\n                # side to move lost\n                return 0 if p.split()[1]=='P' else 1\n            return 0.5\"\"\",\"\"\"            if 'winner: Pearl' in st: return 1\n            if 'winner: Ink' in st: return 0\n            return 0.5\"\"\")\nopen('match.py','w').write(s)\nE"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/m1.txt"
+  ],
+  "text": "sleep 240; cat /tmp/tc/m1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/m1.txt"
+  ],
+  "text": "until grep -q \"A score\" /tmp/tc/m1.txt; do sleep 5; done; cat /tmp/tc/m1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v3"
+  ],
+  "text": "cd /tmp/tc && W=/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work && cc -std=c17 -O2 -o /tmp/tc/v3 $W/engine.c && cat m1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v4",
+   "path /tmp/tc/m1.txt"
+  ],
+  "text": "python3 - <<'EOF'\np='engine.c'; s=open(p).read()\ns=s.replace(\"\"\"                    int q = bd[s + ndir[i]];\n                    if (q == EMPTY || (q != OFF && COL(q) != c)) mob++;\n                }\"\"\",\"\"\"                    int q = bd[s + ndir[i]];\n                    if (q == EMPTY || (q != OFF && COL(q) != c)) mob++;\n                    if (kz[c ^ 1][s + ndir[i]]) zh++;\n                }\n      "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/m1.txt"
+  ],
+  "text": "sleep 60; cat /tmp/tc/m1.txt; ps aux | grep -c \"tc/v\""
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/m1.txt"
+  ],
+  "text": "until [ $(wc -l < /tmp/tc/m1.txt) -ge 3 ]; do sleep 3; done; cat /tmp/tc/m1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v4",
+   "path /tmp/tc/ref"
+  ],
+  "text": "python3 - <<'EOF'\np='engine.c'; s=open(p).read()\ns=s.replace(\"\"\"    if (castle & 2) putchar('H');\n    if (castle & 1) putchar('A');\n    if (castle & 8) putchar('h');\n    if (castle & 4) putchar('a');\"\"\",\"\"\"    if (castle & 1) putchar('A');\n    if (castle & 2) putchar('H');\n    if (castle & 4) putchar('a');\n    if (castle & 8) putchar('h');\"\"\")\nopen(p,'w').write(s)\nEOF\ncc -std=c17 -O2 -Wall -o /tmp"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/ref",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/match.py"
+  ],
+  "text": "pkill -f match.py; cd /tmp/tc && python3 - <<'EOF'\ns=open('match.py').read()\ns=s.replace(\"\"\"def legal(p): return castle('legal',p).split(':',1)[1].split()\ndef apply(p,m):\n    for l in castle('apply',p,m).splitlines():\n        if l.startswith('position:'): return l.split(':',1)[1].strip()\ndef status(p): return castle('status',p)\"\"\",\"\"\"R='/tmp/tc/ref'\ndef ref(*a): return subprocess.run([R,*a],captur"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v2",
+   "path /tmp/tc/v1",
+   "path /tmp/tc/r21"
+  ],
+  "text": "/tmp/tc/par.sh /tmp/tc/v2 /tmp/tc/v1 10 100 /tmp/tc/r21"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r21.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r21.* | wc -l) -ge 8 ]; do sleep 3; done; cat /tmp/tc/r21.*"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r21.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r21.* | grep -c \"A score\") -ge 4 ]; do sleep 5; done; cat /tmp/tc/r21.* | grep \"A score\""
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v4",
+   "path /tmp/tc/v1",
+   "path /tmp/tc/r41"
+  ],
+  "text": "sed -i '' 's/for k in 0 1 2 3;/for k in 0 1 2 3 4 5 6 7;/' /tmp/tc/par.sh; /tmp/tc/par.sh /tmp/tc/v4 /tmp/tc/v1 10 100 /tmp/tc/r41"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v2",
+   "path /tmp/tc/v1",
+   "path /tmp/tc/r21b",
+   "path /tmp/tc/r41.*"
+  ],
+  "text": "/tmp/tc/par.sh /tmp/tc/v2 /tmp/tc/v1 10 100 /tmp/tc/r21b; cat /tmp/tc/r41.* | grep -v score | awk '{print $2}' | sort | uniq -c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v4"
+  ],
+  "text": "make -s && cmp engine /tmp/tc/v4; cp engine.c engine_v4.c; ./castle check 4 300"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/ref",
+   "path /tmp/tc/v4"
+  ],
+  "text": "cd /tmp/tc && cat > timing.py <<'EOF'\nimport subprocess,random,time,sys\nE=sys.argv[1]; ms=sys.argv[2]\nR='/tmp/tc/ref'\ndef ref(*a): return subprocess.run([R,*a],capture_output=True,text=True).stdout.strip()\np=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\nrandom.seed(int(sys.argv[3])); worst=0\nfor i in range(120):\n    if ref('status',p)!='ongoing': break\n    t="
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v5",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v4",
+   "path /tmp/tc/r54",
+   "path /tmp/tc/r54.*"
+  ],
+  "text": "python3 - <<'EOF'\np='engine.c'; s=open(p).read()\ns=s.replace(\"\"\"    score += side == WHITE ? 10 : -10; /* tempo */\"\"\",\"\"\"    if (half > 8) score = score * (160 - half) / 152; /* encourage progress */\n    score += side == WHITE ? 10 : -10; /* tempo */\"\"\")\ns=s.replace(\"t_hard = t_start + ms * 0.93 - 15;\",\"t_hard = t_start + ms * 0.90 - 20;\")\nopen(p,'w').write(s)\nEOF\ngrep -c \"0.90 - 20\" engine.c; cc "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v6",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v5",
+   "path /tmp/tc/r65"
+  ],
+  "text": "cc -std=c17 -O2 -o /tmp/tc/v6 engine.c && /tmp/tc/par.sh /tmp/tc/v6 /tmp/tc/v5 10 100 /tmp/tc/r65"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v6",
+   "path /tmp/tc/v5",
+   "path /tmp/tc/r65b"
+  ],
+  "text": "/tmp/tc/par.sh /tmp/tc/v6 /tmp/tc/v5 10 250 /tmp/tc/r65b"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v5",
+   "path /tmp/tc/v6"
+  ],
+  "text": "P=\"b...l..b/m.mmsme./ec..mcm./...MC.../.m..M.../..C..S.m/MMMEEMMM/B...L..B P AHah - 0\"; paste <(/tmp/tc/v5 analyze \"$P\" 1000) <(/tmp/tc/v6 analyze \"$P\" 1000) | head -20"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/match.py"
+  ],
+  "text": "cat /tmp/tc/match.py | sed -n 18,32p"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v5",
+   "path /tmp/tc/v5x3",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/rt"
+  ],
+  "text": "printf '#!/bin/bash\\nexec /tmp/tc/v5 \"$1\" \"$2\" $(( $3 * 3 ))\\n' > /tmp/tc/v5x3; chmod +x /tmp/tc/v5x3; /tmp/tc/par.sh /tmp/tc/v5x3 /tmp/tc/v5 10 80 /tmp/tc/rt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e5.c",
+   "path /tmp/tc/d$v.c",
+   "path /tmp/tc/d$v"
+  ],
+  "text": "cd /tmp/tc && W=/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work; for v in 5 6; do src=$W/engine.c; [ $v = 5 ] && { python3 - <<'EOF'\ns=open('/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work/engine.c').read()\ns=s.replace(\"\"\"            else if (i == 0) s = -search(depth - 1, -INF, INF, 1, 1);\n            else {\n   "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/d%s",
+   "path /tmp/tc/f$v",
+   "path /tmp/tc/f6",
+   "path /tmp/tc/f5",
+   "path /tmp/tc/rf"
+  ],
+  "text": "cd /tmp/tc && for v in 5 6; do printf '#!/bin/bash\\nMAXD=6 exec /tmp/tc/d%s \"$1\" \"$2\" 100000\\n' $v > /tmp/tc/f$v; chmod +x /tmp/tc/f$v; done; sed -i '' 's/for k in 0 1 2 3 4 5 6 7;/for k in 0 1 2 3 4 5;/' par.sh; ./par.sh /tmp/tc/f6 /tmp/tc/f5 10 1 /tmp/tc/rf"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e5.c",
+   "path /tmp/tc/v5",
+   "path /tmp/tc/e7.c",
+   "path /tmp/tc/v7",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/r75"
+  ],
+  "text": "cp /tmp/tc/e5.c engine.c && make -s && cmp engine /tmp/tc/v5 && echo same; sed 's/legal >= 4 + 3 \\* depth \\* depth/legal >= 1000/' engine.c > /tmp/tc/e7.c && cc -O2 -o /tmp/tc/v7 /tmp/tc/e7.c && /tmp/tc/par.sh /tmp/tc/v7 /tmp/tc/v5 10 100 /tmp/tc/r75"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e8.c",
+   "path /tmp/tc/v8",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v5",
+   "path /tmp/tc/r85"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"\"\"        else if (bd[TO(m)] != EMPTY || FLAG(m) == F_EP || PROMO(m) == Q) sc[i] = 100000 + capture_score(m);\"\"\",\"\"\"        else if (bd[TO(m)] != EMPTY || FLAG(m) == F_EP || PROMO(m) == Q) {\n            int a = TYP(bd[FROM(m)]), v = FLAG(m) == F_EP ? P : TYP(bd[TO(m)]);\n            if (!PROMO(m) && a != K && val_mg[a] > val_mg[v] + 50 && att"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e8.c",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v8",
+   "path /tmp/tc/v1",
+   "path /tmp/tc/r81"
+  ],
+  "text": "cp /tmp/tc/e8.c engine.c && make -s && cp engine.c engine_v8.c && /tmp/tc/par.sh /tmp/tc/v8 /tmp/tc/v1 4 1000 /tmp/tc/r81"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r81.*"
+  ],
+  "text": "cat /tmp/tc/r81.* | grep -v score | awk '{print $2}' | sort | uniq -c; cd /tmp/tc && python3 - <<'EOF'\ns=open('match.py').read()\ns=s.replace(\"if seen[key]>=3 or int(p.split()[4])>=100: return 0.5\",\"if seen[key]>=3 or int(p.split()[4])>=100: print('DRAW', 'rep' if seen[key]>=3 else '50', p, flush=True); return 0.5\")\nopen('match.py','w').write(s)\nEOF"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v8",
+   "path /tmp/tc/v5",
+   "path /tmp/tc/rd",
+   "path /tmp/tc/rd.*"
+  ],
+  "text": "/tmp/tc/par.sh /tmp/tc/v8 /tmp/tc/v5 6 100 /tmp/tc/rd; grep DRAW /tmp/tc/rd.* | head -20"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e9.c",
+   "path /tmp/tc/v9",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v8",
+   "path /tmp/tc/r98"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"                if (bd[front] != EMPTY) eg[c] -= passed_bonus[rr] / 4;\"\"\"\nnew=\"\"\"                if (bd[front] != EMPTY) eg[c] -= passed_bonus[rr] / 4;\n                if (rr >= 4) {\n                    int pr = c == WHITE ? 8 : 1;\n                    int ek = ksq[opp], ok = ksq[c];\n                    int de = abs(SCOL(ek) - f); if (abs(SROW(ek) "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v9",
+   "path /tmp/tc/v8",
+   "path /tmp/tc/r98b"
+  ],
+  "text": "/tmp/tc/par.sh /tmp/tc/v9 /tmp/tc/v8 30 60 /tmp/tc/r98b"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e9.c",
+   "path /tmp/tc/v9"
+  ],
+  "text": "cp /tmp/tc/e9.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int ksq[2];\",\"static int ksq[2];\\nstatic int cnt[16];\",1)\n# parse: count\ns=s.replace(\"\"\"                bd[SQ(col, row)] = pc;\"\"\",\"\"\"                bd[SQ(col, row)] = pc;\n                cnt[pc]++;\"\"\")\n# make move\ns=s.replace(\"\"\"        hash ^= zob[cap][cs];\n        bd[cs] = EMPTY;\n        u->captured = ca"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e9.c",
+   "path /tmp/tc/b.c",
+   "path /tmp/tc/b_$(basename"
+  ],
+  "text": "cd /tmp/tc && W=/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work; for f in /tmp/tc/e9.c $W/engine.c; do sed 's|        if (!done) break;|        if (!done) break;\\n        if (getenv(\"MAXD\") \\&\\& depth >= atoi(getenv(\"MAXD\"))) break;|' $f > /tmp/tc/b.c; cc -std=c17 -O2 -o /tmp/tc/b_$(basename $f .c) /tmp/tc/b.c; done; P=\"b...l..b/m.mmsme./ec..mcm./...MC..."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/bp",
+   "path /tmp/tc/b.c",
+   "path /tmp/tc/prof.txt"
+  ],
+  "text": "cd /tmp/tc && cc -std=c17 -O2 -g -o /tmp/tc/bp /tmp/tc/b.c && P=\"b...l..b/m.mmsme./ec..mcm./...MC.../.m..M.../..C..S.m/MMMEEMMM/B...L..B P AHah - 0\"; (MAXD=8 ./bp move \"$P\" 100000 &) ; sleep 0.5; sample bp 3 -file /tmp/tc/prof.txt >/dev/null 2>&1; grep -A25 \"Sort by top of stack\" /tmp/tc/prof.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/b.c",
+   "path /tmp/tc/b_new",
+   "path /tmp/tc/$b"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int evaluate(void) {\",\"static int evaluate_raw(void) {\",1)\nold=\"\"\"    if (half > 8) score = score * (160 - half) / 152; /* encourage progress */\n    score += side == WHITE ? 10 : -10; /* tempo */\n    return side == WHITE ? score : -score;\n}\"\"\"\nassert old in s\ns=s.replace(old,\"\"\"    return score;\n}\n\n#define EC_BITS 18\nstatic uint64_t e"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v10"
+  ],
+  "text": "sed -i '' 's|uint64_t k = hash & ~(uint64_t)0 ^ (side ? zside : 0); /\\* board-only key \\*/|uint64_t k = hash ^ (side ? zside : 0);|' engine.c && make -s 2>&1 && cp engine.c engine_v10.c && cp engine /tmp/tc/v10 && ./castle check 6 1000"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/b.c"
+  ],
+  "text": "cd /tmp/tc && W=/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work; sed 's|        if (!done) break;|        if (!done) break;\\n        if (getenv(\"MAXD\") \\&\\& depth >= atoi(getenv(\"MAXD\"))) break;|' $W/engine.c > /tmp/tc/b.c; cc -std=c17 -O2 -o b_o2 b.c; cc -std=c17 -O3 -o b_o3 b.c; cc -std=c17 -O3 -flto -fomit-frame-pointer -o b_o3l b.c; P=\"b...l..b/m.mmsm"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v10"
+  ],
+  "text": "cp engine.c engine_v10.c && cp engine /tmp/tc/v10 && ./castle check"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v10",
+   "path /tmp/tc/v1",
+   "path /tmp/tc/r101"
+  ],
+  "text": "/tmp/tc/par.sh /tmp/tc/v10 /tmp/tc/v1 20 300 /tmp/tc/r101"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r101.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r101.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; cat /tmp/tc/r101.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e11.c",
+   "path /tmp/tc/v11",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v10",
+   "path /tmp/tc/r1110"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"                if (zh) { katt[c]++; kunits[c] += 2 * zh; }\"\"\"\nnew=\"\"\"                if (zh) { katt[c]++; kunits[c] += 2 * zh; }\n                {   /* outpost: supported by own pawn, on enemy half */\n                    int rr = c == WHITE ? r : 9 - r;\n                    int bk = c == WHITE ? -10 : 10, own = P | (c << 3);\n                    if"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r1110.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r1110.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; cat /tmp/tc/r1110.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e11.c",
+   "path /tmp/tc/v11"
+  ],
+  "text": "cp /tmp/tc/e11.c engine.c && make -s && cp engine.c engine_v11.c && cp engine /tmp/tc/v11 && grep -n \"red = 1 + (legal > 8) + (depth > 6);\" -A4 engine.c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e12.c"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"red = 1 + (legal > 8) + (depth > 6);\",\"red = lmr_tab[depth < 63 ? depth : 63][legal < 63 ? legal : 63];\\n                if (sc[i] >= 89000) red--;\")\ns=s.replace(\"static int histo[16][120];\",\"static int histo[16][120];\\nstatic int lmr_tab[64][64];\")\ns=s.replace(\"#include <time.h>\",\"#include <time.h>\\n#include <math.h>\")\ns=s.replace(\"\"\"    fo"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e12.c",
+   "path /tmp/tc/v12",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v11",
+   "path /tmp/tc/r1211"
+  ],
+  "text": "cd /tmp/tc && python3 - <<'EOF'\ns=open('/tmp/tc/e12.c').read()\ns=s.replace(\"static int histo[16][120];\\nstatic int lmr_tab[64][64];\",\"static int histo[16][120];\")\ns=s.replace(\"static int castlemask[120];\",\"static int castlemask[120];\\nstatic int lmr_tab[64][64];\")\nopen('/tmp/tc/e12.c','w').write(s)\nEOF\ncc -std=c17 -O2 -Wall -o /tmp/tc/v12 /tmp/tc/e12.c -lm && sed 's|        if (!done) break;|     "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r1211.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r1211.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; head -3 /private/tmp/claude-501/-private-tmp-castle-batch-fd408de4-4baf-4e67-97f0-966e92d82d4d-build-opus-tidecourt-4-work/38aad552-0e5a-4232-b14c-460880383349/tasks/b41mo6ioy.output; cat /tmp/tc/r1211.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e13.c",
+   "path /tmp/tc/v13",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v11",
+   "path /tmp/tc/r1311"
+  ],
+  "text": "grep -n \"double soft\" engine.c && sed 's/double soft = ms \\* 0.40;/double soft = ms * 0.55;/' engine.c > /tmp/tc/e13.c && cc -O2 -o /tmp/tc/v13 /tmp/tc/e13.c && /tmp/tc/par.sh /tmp/tc/v13 /tmp/tc/v11 30 100 /tmp/tc/r1311"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r1311.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r1311.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; cat /tmp/tc/r1311.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e14.c",
+   "path /tmp/tc/v14",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v11",
+   "path /tmp/tc/r1411"
+  ],
+  "text": "sed 's/double soft = ms \\* 0.40;/double soft = ms * 0.30;/' engine.c > /tmp/tc/e14.c && cc -O2 -o /tmp/tc/v14 /tmp/tc/e14.c && /tmp/tc/par.sh /tmp/tc/v14 /tmp/tc/v11 30 100 /tmp/tc/r1411"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r1411.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r1411.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; cat /tmp/tc/r1411.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/prof.txt"
+  ],
+  "text": "cd /tmp/tc && W=/private/tmp/castle-batch/fd408de4-4baf-4e67-97f0-966e92d82d4d/build-opus-tidecourt-4/work; sed 's|        if (!done) break;|        if (!done) break;\\n        if (getenv(\"MAXD\") \\&\\& depth >= atoi(getenv(\"MAXD\"))) break;|' $W/engine.c > b.c && cc -O2 -g -o bp b.c; P=\"b...l..b/m.mmsme./ec..mcm./...MC.../.m..M.../..C..S.m/MMMEEMMM/B...L..B P AHah - 0\"; (MAXD=9 ./bp move \"$P\" 100000 "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/v15",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v11",
+   "path /tmp/tc/r1511"
+  ],
+  "text": "cp engine /tmp/tc/v15 && /tmp/tc/par.sh /tmp/tc/v15 /tmp/tc/v11 30 100 /tmp/tc/r1511"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r1511.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r1511.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; cat /tmp/tc/r1511.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/e16.c",
+   "path /tmp/tc/v16",
+   "path /tmp/tc/par.sh",
+   "path /tmp/tc/v15",
+   "path /tmp/tc/r1615"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"    int stat = chk ? -INF : evaluate();\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"    if (!ttmove && depth >= 5) depth--; /* internal iterative reduction */\n    int stat = chk ? -INF : evaluate();\"\"\")\nopen('/tmp/tc/e16.c','w').write(s)\nEOF\ncc -O2 -o /tmp/tc/v16 /tmp/tc/e16.c && /tmp/tc/par.sh /tmp/tc/v16 /tmp/tc/v15 30 100 /tmp/tc/r1615"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc/r1615.*"
+  ],
+  "text": "until [ $(cat /tmp/tc/r1615.* 2>/dev/null | grep -c \"A score\") -ge 6 ]; do sleep 5; done; cat /tmp/tc/r1615.* | grep \"A score\" | awk '{s+=$3; n+=$5} END {print s, n}'"
+ }
+]

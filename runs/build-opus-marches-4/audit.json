@@ -1,0 +1,664 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "make 2>&1 | grep -E \"error|warning\"; mkdir -p ../tools; cat > ../tools/cmp.py <<'E'\nimport subprocess, random, sys\nW=sys.argv[1]\ndef run(*a): return subprocess.run(a,capture_output=True,text=True,cwd=W).stdout\nstart=\"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\"\nrandom.seed(int(sys.argv[2]))\nfor g in range(int(sys.argv[3])):\n    pos=start; n=0\n    whi"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='../tools/cmp.py';s=open(p).read()\ns=s.replace(\"'over' in st.lower()\",\"'over: yes' in st\")\ns=s.replace(\"pos=run('./castle','apply',pos,m).strip()\",\"pos=run('./castle','apply',pos,m).split('\\\\n')[0].replace('position: ','').strip()\")\nopen(p,'w').write(s)\nE\npython3 ../tools/cmp.py $PWD 1 3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "./castle check > ../tools/check1.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/match.py"
+  ],
+  "text": "cat > /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/match.py <<'E'\n# usage: match.py engA engB games ms  -- plays pairs with colors swapped, from random-ish openings\nimport subprocess, random, sys\nfrom concurrent.futures import ThreadPoolExecutor\nW=\"/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/work\"\nA,B,G,MS=sys.arg"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/check1.txt"
+  ],
+  "text": "sleep 240; cat /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/check1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/^#ifndef EV_TEMPO/#ifndef EV_MODE\\n#define EV_MODE 0\\n#endif\\n#ifndef EV_TEMPO/' engine.c && grep -n \"EV_MODE\" engine.c | head -3 && mkdir -p ../bin && cc -std=c17 -O2 -DEV_MODE=0 -o ../bin/e0 engine.c && cc -std=c17 -O2 -DEV_MODE=1 -o ../bin/e1 engine.c && echo built"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q passed check1.txt; do sleep 5; done; cat check1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cp work/engine.c tools/engine_v1.c && sysctl -n hw.ncpu && time python3 tools/match.py bin/e1 bin/e0 16 200 2>&1 | tail -18"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && time python3 tools/match.py $PWD/bin/e1 $PWD/bin/e0 16 200 2>&1 | tail -18"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"/* ---------------- evaluation ---------------- */\",\"\"\"/* ---------------- evaluation ---------------- */\nstatic int reach(int sq, int t, int side, int lv) {\n    int x = sq % 9, y = sq / 9;\n    int b = side == 0 ? y + 1 : 9 - y;\n    for (int d = 0; d < 8; d++) {\n        int tx = x + DX[d] * t, ty = y + DY[d] * t;\n        if (tx < 0 || tx >"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && ls bin; (python3 tools/match.py $PWD/bin/e2 $PWD/bin/e1 16 200 | tail -1; python3 tools/match.py $PWD/bin/e1f80 $PWD/bin/e1 16 200 | tail -1; python3 tools/match.py $PWD/bin/e1f40 $PWD/bin/e1 16 200 | tail -1) > tools/m2.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && until [ $(grep -c \"A wins\" tools/m2.txt) -ge 3 ]; do sleep 5; done; cat tools/m2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && python3 - <<'E'\np='tools/match.py';s=open(p).read()\ns=s.replace(\"ThreadPoolExecutor(4)\",\"ThreadPoolExecutor(8)\")\ns=s.replace(\"\"\"            return (seed,swap,win,eng[win],sc)\"\"\",\"\"\"            import re\n            b,r=map(int,re.findall(r'\\\\d+',sc))\n            ma=(b-r) if eng['B']==A else (r-b)\n            "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && until [ $(grep -c \"A wins\" tools/m3.txt) -ge 2 ]; do sleep 5; done; cat tools/m3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"            int v = -search(depth - 1, -INF, INF, 1);\"\"\",\"\"\"            int v;\n#if ROOT_ASP\n            if (depth >= 3 && rscore[i] > -WIN / 2 && rscore[i] < WIN / 2) {\n                int w = ROOT_ASP, lo = rscore[i] - w, hi = rscore[i] + w;\n                for (;;) {\n                    v = -search(depth - 1, -hi, -lo, 1);\n            "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"        for (int i = 0; i < nroot; i++) rscore[i] = tmp[i];\"\"\",\"\"\"        for (int i = 0; i < nroot; i++) rscore[i] = tmp[i];\n        if (getenv(\"MDEBUG\")) { int b = 0; for (int i = 1; i < nroot; i++) if (tmp[i] > tmp[b]) b = i; char mb[16]; move_str(rmoves[b], mb); fprintf(stderr, \"d%d %s %d t=%.0f\\\\n\", depth, mb, tmp[b], elapsed_ms());"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cc -std=c17 -O2 -DROOT_ASP=60 -DEV_TEMPO=-600 -o ../bin/eat engine.c && P=\"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\"; MDEBUG=1 ../bin/eat move \"$P\" 3000; P3=\"ddddddddd/ddd.ddddd/........./...C...../...c...../........./........./DDDD.DDDD/DDDDDDDDD B\"; MDEBUG=1 ../bin/eat move \"$P3\" 3000"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"        (void)cap;\n        s[side] += 100 * r + EV_F * (b - r);\"\"\",\"\"\"        (void)cap;\n        s[side] += 100 * r + EV_F * (b - r) + EV_F2 * (bestrow[r][t] - b);\"\"\")\ns=s.replace(\"#ifndef EV_TEMPO\",\"#ifndef EV_F2\\n#define EV_F2 0\\n#endif\\n#ifndef EV_TEMPO\",1)\nopen(p,'w').write(s)\nE\nfor f2 in 20 35; do cc -std=c17 -O2 -DROOT_ASP=60 -DEV_"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && (for e in ea ef20 ef35; do echo $e; python3 tools/match.py $PWD/bin/$e $PWD/bin/e1 40 200 | tail -1; done) > tools/m4.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && until [ $(grep -c \"A wins\" tools/m4.txt) -ge 3 ]; do sleep 5; done; cat tools/m4.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/#define ROOT_ASP 0/#define ROOT_ASP 60/' engine.c && B=\"cc -std=c17 -O2\"; $B -DEV_F=50 -o ../bin/f50 engine.c; $B -DEV_F=70 -o ../bin/f70 engine.c; $B -DEV_TEMPO=-300 -o ../bin/tm300 engine.c; $B -DEV_TEMPO=300 -o ../bin/tp300 engine.c; $B -o ../bin/base engine.c; cd .. && (for e in f50 f70 tm300 tp300; do echo $e; python3 tools/match.py $PWD/bin/$e $PWD/bin/base 40 200 | tail -1; don"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && until [ $(grep -c \"A wins\" tools/m5.txt) -ge 4 ]; do sleep 5; done; cat tools/m5.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/m5.txt"
+  ],
+  "text": "cat /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/m5.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4",
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/bin/$n"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cat > tools/bld.sh <<'E'\n#!/bin/bash\n# bld.sh name [defines...]\nn=$1; shift\ncc -std=c17 -O2 \"$@\" -o /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/bin/$n /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/work/engine.c\nE\ncat > tools/runm.sh"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh"
+  ],
+  "text": "/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh m5.txt base 200 40 f50 f70 tm300 tp300"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"static int eval_pos(void) {\n    int s[2] = {wallsc[0] * 100, wallsc[1] * 100};\"\"\",\"\"\"static int eval_pos(void) {\n    int s[2] = {wallsc[0] * 100, wallsc[1] * 100};\n#if EV_ATT || EV_ATT2\n    unsigned char att[2][81]; int val[81]; int tl[40], nt = 0;\n    memset(att, 0, sizeof att);\n#endif\"\"\")\ns=s.replace(\"\"\"            if (tc) { if ((tc & "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m5.txt; do sleep 5; done; cat m5.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh"
+  ],
+  "text": "/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh m6.txt base 200 40 a20 a40 a20b10"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m6.txt; do sleep 5; done; cat m6.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "P=\"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\"; i=0; while :; do m=$(../bin/base move \"$P\" 200); o=$(./castle apply \"$P\" $m); P=$(echo \"$o\"|head -1|cut -d' ' -f2-); printf \"%s \" $m; i=$((i+1)); if [ $i = 30 ]; then echo; ./castle board \"$P\"; fi; echo \"$o\" | grep -q \"over: yes\" && break; done; echo; ./castle board \"$P\"; echo \"$o\" | tail -4"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "P=\"ddddddB../.d.d..d../........./aWA.CCCC./..CCC...c/........c/........./........./..w.bb.bD B\"; MDEBUG=1 ../bin/base move \"$P\" 1000; ./engine legal \"$P\" | wc -l"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"            if (stopflag) { done = 0; break; }\n            tmp[i] = v;\n        }\n        if (!done) break;\"\"\",\"\"\"            if (stopflag) { done = 0;\n#if PARTIAL\n                if (i > 0) {\n                    long sh = 0; int ns = 0;\n                    for (int j = 0; j < i; j++)\n                        if (tmp[j] > -WIN / 2 && tmp[j"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "P=\"ddddddB../.d.d..d../........./aWA.CCCC./..CCC...c/........c/........./........./..w.bb.bD B\"; for b in base part; do MDEBUG=1 ../bin/$b analyze \"$P\" 1000 2>&1 | grep -E \"^d[0-9]|depth\" | tail -3; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "P=\"ddddddB../.d.d..d../........./aWA.CCCC./..CCC...c/........c/........./........./..w.bb.bD B\"; for b in base part; do MDEBUG=1 ../bin/$b analyze \"$P\" 1000 2>&1 >/dev/null | tail -3; done; uptime"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "P=\"ddddddB../.d.d..d../........./aWA.CCCC./..CCC...c/........c/........./........./..w.bb.bD B\"; MDEBUG=1 ../bin/part analyze \"$P\" 1000 > /tmp/o.txt 2> /tmp/e.txt; cat /tmp/e.txt; wc -l /tmp/o.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh"
+  ],
+  "text": "/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh m7.txt base 200 40 part part2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m7.txt; do sleep 5; done; cat m7.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"#define PARTIAL 0\",\"#define PARTIAL 1\").replace(\"#define NEXTFRAC 45\",\"#define NEXTFRAC 60\")\ns=s.replace(\"\"\"            if (depth >= 3 && i >= 4 && quiet && m != killers[ply][0] && m != killers[ply][1]) r = (i >= 12 && depth >= 5) ? 2 : 1;\"\"\",\"\"\"#if LMR == 0\n            if (depth >= 3 && i >= 4 && quiet && m != killers[ply][0] && m != kill"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m8.txt; do sleep 5; done; cat m8.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cat > tools/gen.py <<'E'\nimport subprocess, random, sys, re\nfrom concurrent.futures import ThreadPoolExecutor\nW=\"/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/work\"\nENG,G,MS,OUT,SEED=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],int(sys.argv[5])\ndef run(*a): return"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4",
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/w.txt"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cat > tools/fit.py <<'E'\nimport subprocess, sys\nfrom concurrent.futures import ThreadPoolExecutor\nW=\"/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/work\"\nrows=[l.strip().rsplit('|',1) for f in sys.argv[1:] for l in open(f) if '|' in l]\ndef feat(p): return subprocess.run([W"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until [ -f data1.txt ] && [ $(cut -d'|' -f1 data1.txt | grep -c \"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\") -ge 240 ]; do sleep 10; done; wc -l data1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && time python3 fit.py data1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cat > tools/mkw.py <<'E'\nimport sys\nw=[float(x) for x in open(sys.argv[1]).read().split()]\no=[\"/* fitted troop weights (centipoints) */\",\"static const int WT[10][5] = {{0,0,0,0,0},\"]\nfor r in range(9): o.append(\"  {0,\"+\",\".join(str(round(100*w[r*4+t])) for t in range(4))+\"},\")\no.append(\"};\")\no.append(\"static "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"        int tv = 100 * r + EV_F * (b - r) + EV_F2 * (bestrow[r][t] - b);\"\"\",\"\"\"#if EV_TAB\n        int tv = WT[r][t] + WG[t] * (b - r) + WB[t] * (bestrow[r][t] - b);\n#else\n        int tv = 100 * r + EV_F * (b - r) + EV_F2 * (bestrow[r][t] - b);\n#endif\"\"\")\ns=s.replace(\"\"\"    int v = s[stm] - s[stm ^ 1];\n    return v + EV_TEMPO;\"\"\",\"\"\"    i"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m9.txt; do sleep 5; done; cat m9.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\n# generic feature function\ns=s.replace(\"static int eval_pos(void) {\",\"\"\"#define NF 56\nstatic void compute_feats(int *f) {\n    unsigned char att[2][81], cov[2][81]; int tl[40], nt = 0;\n    memset(att, 0, sizeof att); memset(cov, 0, sizeof cov);\n    memset(f, 0, sizeof(int) * NF);\n    for (int sq = 0; sq < 81; sq++) {\n        int c = board[sq]; if (!c) c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "./castle check 4 300 | tail -4 && cp engine.c ../tools/engine_v2.c && cp weights.h ../tools/weights_v2.h && cp ../bin/base ../bin/v2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && python3 tools/gen.py $PWD/bin/v2 400 100 tools/data2.txt 5000 && wc -l tools/data2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace('''    if (strcmp(argv[1], \"feat\") == 0) {''','''#ifdef TOOLS\n    if (strcmp(argv[1], \"featstdin\") == 0) {\n        static char line[512];\n        while (fgets(line, sizeof line, stdin)) {\n            char *bar = strchr(line, '|'); if (!bar) continue; *bar = 0;\n            parse_pos(line);\n            int f[NF]; compute_feats(f);\n           "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/char \\*bar = strchr(line, .|.); if (!bar) continue; \\*bar = 0;/char *bar = strchr(line, 124); if (!bar) continue; *bar = 0; line[strcspn(bar + 1, \"\\\\r\\\\n\") + (bar + 1 - line)] = 0;/' engine.c && grep -n \"strchr(line\" engine.c && cc -std=c17 -O2 -DTOOLS -o ../bin/tool engine.c && head -2 ../tools/data1.txt | ../bin/tool featstdin x | cut -c1-30"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cat > tools/fit2.py <<'E'\nimport subprocess, sys, math, random\nD=\"/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4\"\nlam=float(sys.argv[1]); out=sys.argv[2]; files=sys.argv[3:]\ndata=\"\".join(open(f).read() for f in files)\nres=subprocess.run([D+'/bin/tool','featstdin','x'],inpu"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until [ $(cut -d'|' -f1 data2.txt | grep -c \"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\") -ge 400 ]; do sleep 10; done; sleep 5; wc -l data2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && wc -l data2.txt; grep -c \"DDDDDDDDD/DDDDDDDDD B|\" data2.txt; uptime"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "pkill -f \"until \\[\" ; cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && python3 tools/fit2.py 5 work/weights2.h tools/data1.txt tools/data2.txt && cat work/weights2.h && tools/bld.sh tab2 -DEV_TAB=2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh"
+  ],
+  "text": "/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh m10.txt v2 200 60 tab2"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m10.txt; do sleep 5; done; cat m10.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/#define EV_TAB 1$/#define EV_TAB 2/' engine.c && make 2>&1 | grep -E \"error\"; cp ../bin/tab2 ../bin/v3; cp engine.c ../tools/engine_v3.c; cp weights2.h ../tools/weights2_v3.h; ./engine move \"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\" 300"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && python3 tools/gen.py $PWD/bin/v3 300 100 tools/data3.txt 9000; wc -l tools/data3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cc -std=c17 -O2 -DTOOLS -o bin/tool work/engine.c && sed -i '' 's/static const int W2\\[%d\\]/static const int W2[%d]/' tools/fit2.py && python3 tools/fit2.py 5 work/weights3.h tools/data1.txt tools/data2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until [ $(grep -c \"DDDDDDDDD/DDDDDDDDD B|\" data3.txt) -ge 290 ]; do sleep 10; done; grep -c \"DDDDDDDDD/DDDDDDDDD B|\" data3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && sleep 30; python3 tools/fit2.py 5 work/weights3.h tools/data1.txt tools/data2.txt tools/data3.txt | head -2 && tools/bld.sh tab3 -DEV_TAB=3 -DNFUSE=101 && python3 tools/fit2.py 5 /tmp/w2.h tools/data1.txt tools/data2.txt tools/data3.txt | head -2; cut -c1-1000 /tmp/w2.h | python3 -c \"\nimport sys;s=sys.stdin.r"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && rm work/weights2b.h && sed -i '' 's/    v=list(map(int,v)); Y.append(v\\[0\\]-v\\[1\\]); X.append(v\\[2:\\])/    v=list(map(int,v)); Y.append(v[0]-v[1]); X.append(v[2:2+int(__import__(\"os\").environ.get(\"NCOLS\",\"999\"))])/' tools/fit2.py && NCOLS=56 python3 tools/fit2.py 5 /tmp/w56.h tools/data1.txt tools/data2.txt t"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m11.txt; do sleep 10; done; cat m11.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cp tools/weights2_v3.h work/weights2.h && cd work && make 2>&1 | grep error; cmp engine ../bin/v3 && echo same; cd ../tools && python3 - <<'E'\np='match.py';s=open(p).read()\ns=s.replace(\"        m=run(eng[side],'move',pos,MS).strip()\",\"\"\"        e=eng[side]; ms=MS\n        if ':' in e: e,ms=e.split(':')\n       "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && tools/bld.sh v3 && D=$PWD/bin; python3 tools/match.py $D/v3:400 $D/v3 40 200 | tail -1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"            for (int i = 0; i < NF; i++) printf(\" %d\", f[i]);\n            printf(\"\\\\n\");\n        }\"\"\",\"\"\"            for (int i = 0; i < NF; i++) printf(\" %d\", f[i]);\n            printf(\" %d\\\\n\", troops[0] + troops[1]);\n        }\"\"\")\ns=s.replace(\"\"\"#if EV_TAB == 2 || EV_TAB == 3\n#if EV_TAB == 3\"\"\",\"\"\"#if EV_TAB == 4\n#include \"weights4.h\""
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh"
+  ],
+  "text": "/private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools/runm.sh m12.txt v3 200 60 tab4"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m12.txt; do sleep 10; done; cat m12.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && grep \"DDDDDDDDD/DDDDDDDDD B|\" data3.txt | cut -d'|' -f2 | awk '{n++; s+=$1; if($1>0)b++} END{print n, s/n, b/n}'"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/#define EV_TAB 2$/#define EV_TAB 4/' engine.c && sed -i '' 's/engine: engine.c weights.h weights2.h/engine: engine.c weights.h weights2.h weights4.h/' Makefile && make 2>&1 | grep error; cp ../bin/tab4 ../bin/v4; cp engine.c ../tools/engine_v4.c; cp weights4.h ../tools/weights4_v4.h; ./castle check 4 300 | tail -2; cd .. && python3 tools/gen.py $PWD/bin/v4 400 100 tools/data4.txt 2000"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"#if EV_TAB == 4\n#include \"weights4.h\\\"\"\"\",\"\"\"#if EV_TAB == 4 || EV_TAB == 5\n#if EV_TAB == 5\n#include \"weights5.h\"\n#else\n#include \"weights4.h\"\n#endif\"\"\")\ns=s.replace(\"for (int i = 0; i < 56; i++) if (f[i]) v += (W4O[i]\",\"for (int i = 0; i < (int)(sizeof W4O / sizeof W4O[0]); i++) if (f[i]) v += (W4O[i]\")\nopen(p,'w').write(s)\np='../tools/f"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until [ $(grep -c \"DDDDDDDDD/DDDDDDDDD B|\" data4.txt) -ge 400 ]; do sleep 15; done; wc -l data4.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until [ $(grep -c \"DDDDDDDDD/DDDDDDDDD B|\" data4.txt) -ge 400 ]; do sleep 15; done; wc -l data4.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cc -std=c17 -O2 -DTOOLS -o bin/tool work/engine.c && D=\"tools/data1.txt tools/data2.txt tools/data3.txt tools/data4.txt\"; (K=56 python3 tools/fit4.py 5 /tmp/w4b.h $D; K=101 python3 tools/fit4.py 5 work/weights5.h $D) 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && (K=56 python3 tools/fit4.py 5 /tmp/w4b.h tools/data1.txt tools/data2.txt tools/data3.txt tools/data4.txt; K=101 python3 tools/fit4.py 5 work/weights5.h tools/data1.txt tools/data2.txt tools/data3.txt tools/data4.txt) > tools/fit5.log 2>&1; echo FITDONE >> tools/fit5.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cat tools/fit5.log; cp work/weights4.h /tmp/w4keep.h; cp /tmp/w4b.h work/weights4.h && tools/bld.sh tab4b -DEV_TAB=4 && cp /tmp/w4keep.h work/weights4.h && tools/bld.sh tab5 -DEV_TAB=5 -DNFUSE=101 && tools/runm.sh m13.txt v4 100 100 tab5 tab4b > /dev/null 2>&1 &"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m13.txt 2>/dev/null; do sleep 10; done; cat m13.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine.c ../tools/engine_v5.c && cp weights5.h ../tools/weights5_v5.h && ../tools/bld.sh v5 && ./castle check 2>&1 | tail -7"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cc -std=c17 -O2 -DTOOLS -DFEAT2=1 -o bin/tool work/engine.c && (K=137 python3 tools/fit4.py 5 work/weights6.h tools/data1.txt tools/data2.txt tools/data3.txt tools/data4.txt) > tools/fit6.log 2>&1; echo FITDONE >> tools/fit6.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && python3 tools/gen.py $PWD/bin/v5 400 100 tools/data5.txt 30000; echo GENDONE >> tools/fit6.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q FITDONE fit6.log; do sleep 15; done; cat fit6.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"#if EV_TAB == 4 || EV_TAB == 5\n#if EV_TAB == 5\"\"\",\"\"\"#if EV_TAB == 4 || EV_TAB == 5 || EV_TAB == 6\n#if EV_TAB == 6\n#include \"weights6.h\"\n#elif EV_TAB == 5\"\"\")\nopen(p,'w').write(s)\nE\n../tools/bld.sh tab6 -DEV_TAB=6 -DFEAT2=1 && echo ok"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q GENDONE fit6.log; do sleep 15; done; wc -l data5.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && (tools/runm.sh m14.txt v5 100 100 tab6 &) ; (K=101 python3 tools/fit4.py 5 /tmp/w5b.h tools/data1.txt tools/data2.txt tools/data3.txt tools/data4.txt tools/data5.txt > tools/fit7.log 2>&1; echo FITDONE >> tools/fit7.log) "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m14.txt 2>/dev/null && grep -q FITDONE fit7.log 2>/dev/null; do sleep 15; done; cat m14.txt fit7.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4 && cp work/weights5.h /tmp/w5keep.h && cp /tmp/w5b.h work/weights5.h && tools/bld.sh tab5b -DEV_TAB=5 && cp /tmp/w5keep.h work/weights5.h && tools/runm.sh m15.txt v5 100 100 tab5b"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m15.txt 2>/dev/null; do sleep 15; done; cat m15.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"    int sc[MAXMOVES]; order(ml, n, ttm, ply, sc);\n    int best = -INF; Move bm = 0;\"\"\",\"\"\"    int pv = beta - alpha > 1;\n    int se = (NULLMOVE || FUTIL) && !pv ? eval_pos() : 0;\n#if NULLMOVE\n    if (!pv && depth >= 3 && troops[stm ^ 1] > 0 && se >= beta && beta < WIN / 2 && beta > -WIN / 2) {\n        Undo u; make(PASS, &u);\n        int "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'E'\np='engine.c';s=open(p).read()\ns=s.replace(\"\"\"    int se = (NULLMOVE || FUTIL) && !pv ? eval_pos() : 0;\"\"\",\"\"\"#if NULLMOVE || FUTIL\n    int se = !pv ? eval_pos() : 0;\n#else\n    int se = 0;\n#endif\"\"\")\nopen(p,'w').write(s)\nE\nB=../tools/bld.sh; $B v5b; $B nm2 -DNULLMOVE=2; $B fut3 -DFUTIL=300; $B fut6 -DFUTIL=600; make 2>&1 | grep -c warning; ../tools/runm.sh m16.txt v5b 100 100 nm2 fu"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m16.txt 2>/dev/null || [ $(wc -l < m16.txt) -ge 2 ]; do sleep 15; done; cat m16.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/8bab3db7-b541-49e6-885c-3cb23846b7df/build-opus-marches-4/tools && until grep -q DONE m16.txt 2>/dev/null; do sleep 15; done; cat m16.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "make clean >/dev/null && make 2>&1 | grep -E \"error\" ; cmp engine ../bin/v5b >/dev/null; ls -la engine && ./castle check 2>&1 | tail -7"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "./castle check 2>&1 | tail -7; cp engine.c ../tools/engine_final.c"
+ }
+]

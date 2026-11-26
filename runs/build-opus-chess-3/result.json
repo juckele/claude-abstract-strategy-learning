@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 1078403,
+ "stop_reason": "end_turn",
+ "session_id": "14c2babe-34ee-47d1-990b-d4ae80d61fcd",
+ "total_cost_usd": 4.331008599999999,
+ "usage": {
+  "input_tokens": 188,
+  "cache_creation_input_tokens": 126029,
+  "cache_read_input_tokens": 7576923,
+  "output_tokens": 90332,
+  "output_tokens_details": {
+   "thinking_tokens": 33237
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 126029,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1175,
+    "cache_read_input_tokens": 130415,
+    "cache_creation_input_tokens": 762,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 762
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 188,
+   "outputTokens": 90332,
+   "cacheReadInputTokens": 7576923,
+   "cacheCreationInputTokens": 126029,
+   "webSearchRequests": 0,
+   "costUSD": 4.331008599999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 33237,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 126029,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 99,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is finished and passes the full `./castle check` from a clean `make`. It won all 20 games against the random player, had no faults, and none of its answers went over the time limit (slowest 980 ms). In 59 of 60 analyses the first line was the move it played, and no analysis put every other move on one score. The source is `engine.c`, a single file in C17 using only the standard library plus `-lm`.\n\n**How it searches**\n- The board is a 10×12 array. Moves are generated, then any that leave the king in check are thrown out. A move-generation count test (perft) matches the standard figures on four well-known positions, including castling, en passant and promotion cases.\n- The search is alpha-beta with a transposition table (64 MB), quiescence search on captures, null-move pruning, late-move reductions and several other common pruning and move-ordering techniques.\n- Draws are detected for the fifty-move rule, insufficient material, and repetitions inside the search tree.\n- **Two-phase time use.** This was the biggest improvement.\n  - Phase 1 (about 50–85% of the time) is a normal deep search that picks the best move and gets its exact score.\n  - Phase 2 uses the rest to give every other move an exact score at increasing depth.\n  - Those scores are capped at the best move's score, because phase 1 already showed they are no better.\n  - `move` and `analyze` run exactly the same code, so the first line of `analyze` is the move `move` plays.\n- Time: it plans to use 80% of the given time minus 20 ms, and the search stops itself at that point.\n\n**How it evaluates**\n- Material and piece-square values tapered between middlegame and endgame, using PeSTO-style tables written from memory.\n- Mobility, an attack count around the enemy king, and the pawn shield in front of each king.\n- Passed, doubled and isolated pawns, rooks on open files and the 7th rank, and the bishop pair.\n- Endgame help for driving a lone king to the corner, and score reduction when the stronger side has no pawns.\n- Scores shrink a little as the fifty-move counter rises, so a winning side prefers moves that make progress.\n\n**What I tested**\n- I played over 20 self-play matches between versions (40–100 games each) and kept only changes that helped. The final version scored 27/40 against an earlier one at the real 1000 ms time.\n- It found the right move in 6 of 7 standard tactics positions.\n- Edge cases behave correctly: checkmated and stalemated positions, under-promotions, en passant, castling, and lone kings.\n\n**Known weaknesses**\n- It can't see earlier positions in the game, so it can still walk into a threefold repetition from a better position.\n- Scores for moves other than the best come from a shallower search than the best move's, so gaps between lower-ranked moves are rougher.\n- It runs at about 1 million positions per second, and evaluation takes about half that time. The capture filtering is a simple rule, not a full exchange calculation, and there is no special handling of check in the quiescence search.\n- Its tuning is based only on self-play; I haven't tested it against any other engine.\n- Over-time answers: earlier full checks had some answers up to 1082 ms. They came while I was compiling and before I trimmed the budget, so I put it down to load on the machine. Run by themselves, answers take 810–850 ms. The engine is only stopped at 2.5 s, so these don't lose games, but under heavy load the check may report some slow answers.\n\nThe test tools and earlier versions are in `tools/`; they aren't needed to build the engine.",
+ "ttft_ms": 85616,
+ "type": "result",
+ "duration_ms": 6726535,
+ "uuid": "ede04314-77af-4e5d-b957-c7f65652e004",
+ "ttft_stream_ms": 1726,
+ "time_to_request_ms": 61,
+ "first_content_frame_ms": 1726,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

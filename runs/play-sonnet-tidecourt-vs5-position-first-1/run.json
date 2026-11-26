@@ -1,0 +1,57 @@
+{
+ "id": "play-sonnet-tidecourt-vs5-position-first-1",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "tidecourt",
+ "model": "sonnet",
+ "side": "P",
+ "sideName": "Pearl",
+ "opponent": "mix:5:cmd:build/pilot-opus-tidecourt-1/engine",
+ "view": "position",
+ "list": false,
+ "seed": 461,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 6,
+ "commit": "3111e7303a744fa424fb3fd0520d54e79bbeb610",
+ "dirty": false,
+ "firstMessageSha256": "96ef3782dd0eb0b0de3cb987b1e54ea0092215408f6fdbf8c85b3bf1471644a1",
+ "started": "2026-11-26T09:37:03.096Z",
+ "finished": "2026-11-26T11:10:24.798Z",
+ "minutes": 93.4,
+ "session": "2ae7ea57-dc80-45ef-8b61-4ddca4181e88",
+ "outcome": "win",
+ "result": {
+  "winner": "P",
+  "reason": "the Leviathan is snared and has no legal move"
+ },
+ "stopped": null,
+ "plies": 61,
+ "modelMoves": 31,
+ "calls": 32,
+ "illegalAnswers": 1,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 1,
+ "costUsd": 0.532975,
+ "costFromTranscriptUsd": 0.498094,
+ "costPerMoveUsd": 0.017193,
+ "apiCalls": 32,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": "Played while three engine builds were running their own test matches on the same computer. The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than on a quiet computer. Place these games by the grading of their moves, not by their results.",
+  "slept": "The computer was asleep from 2026-11-26 07:58 to 12:04 UTC during this game. The minutes recorded include that time, and the first call afterwards paid to cache the conversation again."
+ }
+}

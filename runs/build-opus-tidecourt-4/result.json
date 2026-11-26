@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 924269,
+ "stop_reason": "end_turn",
+ "session_id": "38aad552-0e5a-4232-b14c-460880383349",
+ "total_cost_usd": 3.414327,
+ "usage": {
+  "input_tokens": 176,
+  "cache_creation_input_tokens": 98700,
+  "cache_read_input_tokens": 5729715,
+  "output_tokens": 73904,
+  "output_tokens_details": {
+   "thinking_tokens": 27518
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 98700,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1359,
+    "cache_read_input_tokens": 104137,
+    "cache_creation_input_tokens": 773,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 773
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 176,
+   "outputTokens": 73904,
+   "cacheReadInputTokens": 5729715,
+   "cacheCreationInputTokens": 98700,
+   "webSearchRequests": 0,
+   "costUSD": 3.414327,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27518,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 98700,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 90,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is built and passes `./castle check` with the default 20 games at 1000 ms:\n\n- **Games:** won all 20, with no faults.\n- **Timing:** no answer was slower than 1000 ms; the slowest took 842 ms.\n- **Analyses:** all 60 could be read.\n- **Agreement:** the first analysis line was the move actually played in 59 of 60 positions (45 needed).\n- **Scores:** no analysis put every move but the best on one score.\n\nThe source is `engine.c` with a `Makefile`, and `make` builds `./engine`.\n\n**Rules.** Tidecourt has the same rules as chess under other names, so the engine is a chess-style engine. To check move generation I counted every possible move sequence a few moves deep and compared the totals with the known values for chess. They matched exactly, both from the start and from a tricky test position with sheltering, wake bites and growing up. A local tool I built from the same code agreed with `./castle apply` on the moves I tried.\n\n**How it searches**\n- It searches one ply deeper each round until about 40% of the time has gone. Searches stop on the clock at about 86% of the time. If a round is cut off, its results are thrown away and the last finished round is used.\n- Each legal first move is searched on its own with the full score range, so every score in `analyze` is an exact value at the same depth. `move` runs the same search and prints the top line, which is why the two agree.\n- I tried a faster method that still gives exact scores. It reached one ply deeper but lost about 42% of games, even at equal depth, so I put the slower method back.\n- Below the first move it uses the usual chess-engine methods. These include a table of positions already searched, null-move pruning and skipping or shortening the search of unpromising moves. It searches deeper when a Leviathan is snared. At the end of each line it keeps resolving captures, leaving out ones that obviously lose material, and resolves every reply when snared.\n- Forced wins score 32000 minus the distance to the win, and forced losses the negative. A Leviathan with no legal move that isn't snared, a repeat within the search, the fifty-turn rule and too little material all score 0.\n\n**How it evaluates**\n- Material, with a Minnow worth 100, plus a bonus or penalty for where each creature stands. Both are blended between middlegame and endgame values as pieces come off.\n- Mobility, the Eel pair, Barges on open files and on the 7th row, and Crab outposts.\n- Minnow structure: doubled, isolated and passed Minnows, with the bonus for a passed Minnow depending on how close each Leviathan is.\n- A threat bonus when a Minnow attacks a creature, a shield of Minnows around the Leviathan, and a count of attacks near the enemy Leviathan.\n- When one side has a winning material lead it drives the lone Leviathan to the edge.\n- Scores are scaled toward 0 as the fifty-turn count rises, which pushes the engine to make progress.\n\n**What I tested.** I wrote a self-play script and played versions against each other, 60 to 180 games per change. I kept the changes that scored better and dropped the rest. The current version beat my first version 75.5 of 120 at 300 ms per move (63%).\n\n**Known weaknesses**\n- **No game history.** The engine only sees the current position, so it can repeat positions and draw a game it is winning. Scaling scores toward 0 as the fifty-turn count rises only partly helps.\n- **Every first move gets a full search.** This keeps the scores exact but costs about one ply of depth: roughly 7 plies in sharp middlegames and 10 at the start.\n- **Odd and even depths differ.** Scores in quiet positions swing by about 10–20 between depths. In the starting position the top moves are often tied.\n- **Noisy test results.** The machine was heavily loaded during testing, so the match results are rough and small changes couldn't be measured reliably.\n- **Simple evaluation.** It is hand-written and not tuned.",
+ "ttft_ms": 62888,
+ "type": "result",
+ "duration_ms": 7093762,
+ "uuid": "ec795b9a-021a-4cce-8653-8c799b99836e",
+ "ttft_stream_ms": 1794,
+ "time_to_request_ms": 77,
+ "first_content_frame_ms": 1794,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

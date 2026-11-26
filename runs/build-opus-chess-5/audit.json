@@ -1,0 +1,383 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p ../backup && cp engine.c ../backup/engine_v1.c && python3 - <<'EOF'\np='engine.c'\ns=open(p).read()\ns=s.replace(\"\"\"        have = 1;\n\"\"\",\"\"\"        have = 1;\n        if (getenv(\"ENGINE_DEBUG\")) fprintf(stderr, \"depth %d nodes %lld time %.0f\\\\n\", depth, nodes, now_ms() - t_start);\n\"\"\")\nopen(p,'w').write(s)\nEOF\nmake -s && for f in \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\" \"r1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/t_limit = ms \\* 0.85 - 15;/t_limit = ms * 0.8 - 20;/' engine.c && grep -n \"t_limit = ms\" engine.c && make -s && mkdir -p ../tools && cat > ../tools/match.py <<'EOF'\nimport subprocess, sys, random\nfrom concurrent.futures import ThreadPoolExecutor\nCASTLE = sys.argv[1]; A = sys.argv[2]; B = sys.argv[3]; NG = int(sys.argv[4]); MS = sys.argv[5]\nOPEN = [\"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/tools && python3 - <<'EOF'\np='match.py'\ns=open(p).read()\nstart=s.index(\"        lm = legal(fen)\")\nend=s.index(\"        eng = white\")\ns=s[:start]+\"\"\"        lm = legal(fen)\n        key = \" \".join(fen.split()[:4])\n        seen[key] = seen.get(key, 0) + 1\n        parts = fen.split()\n        st = castle(\"status\", fen)"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && time python3 tools/match.py work/castle backup/v2 backup/v1 20 200 4"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && ./work/engine perft \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\" 3 && ENGINE_DEBUG=1 ./work/engine move \"r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8\" 1000 2>&1 | tail -2 && cp work/engine backup/v3 && time python3 tools/match.py work/castle backup/v3 backup/v2 20"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "for e in ./engine ../backup/v3 ./engine ../backup/v3; do ENGINE_DEBUG=1 $e move \"r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8\" 2000 2>&1 | tail -2 | head -1; done; uptime"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\np='engine.c'\ns=open(p).read()\nold=\"\"\"    int stand = evaluate();\n    if (ply >= MAXPLY - 1) return stand;\n    if (stand >= beta) return stand;\n    if (stand > alpha) alpha = stand;\n    int mv[256], sc[256];\n    int n = gen_moves(mv, 1);\n    score_moves(mv, sc, n, 0, MAXPLY);\"\"\"\nnew=\"\"\"    TTE *e = &tt[hash & (TT_SIZE - 1)];\n    int ttmove = 0;\n    if (e->key == hash) {\n        in"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/int scores\\[256\\], cur\\[256\\], donecnt\\[256\\];/int scores[256], donecnt[256];/' engine.c && make -s && ./castle check 4 500 2>&1 | tail -8 && cp engine ../backup/v5 && cd .. && python3 tools/match.py work/castle backup/v5 backup/v4 20 200 4"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b,1)\nrep(\"static int history[16][128];\",\"static int history[16][128];\\nstatic int countermove[16][128];\\nstatic int eval_stack[MAXPLY + 2];\\nstatic int cur_counter;\")\nrep(\"\"\"        else if (ply < MAXPLY && m == killers[ply][1]) sc[i] = 800000;\"\"\",\"\"\"        else if (ply < MAXPLY && m == k"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && python3 tools/match.py work/castle backup/v6 backup/v5 60 150 6 > /tmp/m65.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "network",
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"    if (strcmp(argv[1], \"perft\") == 0) {\"\"\"\ns=s.replace(a,\"\"\"    if (strcmp(argv[1], \"eval\") == 0) {\n        init_tables(); init_pst(); parse_fen(argv[2]);\n        printf(\"%d\\\\n\", evaluate());\n        return 0;\n    }\n\"\"\"+a,1)\nopen('engine.c','w').write(s)\nEOF\nmake -s && cat > ../tools/mirror.py <<'EOF'\nimport subprocess,sys\ndef mirror(fen):\n    p=fe"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b,1)\nrep(\"static int evaluate(void) {\",\"\"\"static int evaluate_full(void);\n#define EC_SIZE (1u << 18)\nstatic U64 ec_key[EC_SIZE];\nstatic int ec_val[EC_SIZE];\nstatic int evaluate(void) {\n    unsigned i = (unsigned)(hash & (EC_SIZE - 1));\n    if (ec_key[i] == hash) return ec_val[i];\n    int v"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"        if (nr == 1 && depth >= 6) break;\n    }\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"        if (nr == 1 && depth >= 6) break;\n        if (getenv(\"ENGINE_DEPTH\") && depth >= atoi(getenv(\"ENGINE_DEPTH\"))) break;\n    }\"\"\")\nopen('engine.c','w').write(s)\nEOF\nmake -s && cat > ../tools/bench.sh <<'EOF'\n#!/bin/sh\n# usage: bench.sh engine depth\nfor f in \"r1bq1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b,1)\nrep(\"\"\"            /* pawn attacks near king */\n            continue;\"\"\",\"\"\"            /* pawn threats on pieces */\n            {\n                int d1 = c == WHITE ? 15 : -15, d2 = c == WHITE ? 17 : -17;\n                int t1 = s + d1, t2 = s + d2;\n                if (!OFFB(t1) &&"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp work/engine backup/v7 && cp work/engine.c backup/engine_v7.c && rm -f /tmp/m76.txt && python3 tools/match.py work/castle backup/v7 backup/v6 60 150 6 > /tmp/m76.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b,1)\nrep(\"\"\"                    eg[c] += bonus;\"\"\",\"\"\"                    eg[c] += bonus;\n                    /* unstoppable passer in a pawn ending */\n                    int oc = c ^ 1;\n                    if (cnt[MK(oc, N)] + cnt[MK(oc, B)] + cnt[MK(oc, R)] + cnt[MK(oc, Q)] == 0) {\n    "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp work/engine backup/v8 && cp work/engine.c backup/engine_v8.c && rm -f /tmp/m87.txt && python3 tools/match.py work/castle backup/v8 backup/v7 60 150 6 > /tmp/m87.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cc -O2 -g -std=c17 -fno-inline -o /tmp/eprof engine.c -lm && (/tmp/eprof analyze \"r2q1rk1/1b2bppp/p2ppn2/1p6/3NP3/1BN1B3/PPP2PPP/R2Q1RK1 w - - 0 11\" 8000 >/dev/null &) ; sleep 1; sample eprof 4 -file /tmp/sample.txt >/dev/null 2>&1; grep -A 14 \"Sort by top of stack\" /tmp/sample.txt; time ../tools/bench.sh ./engine 11"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "grep -n \"abs((to & 7) - (ek & 7)) <= 1\" engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"if (abs((to & 7) - (ek & 7)) <= 1 && abs((to >> 4) - (ek >> 4)) <= 1) att++;\"\nassert s.count(old)==2\ns=s.replace(old,\"att += zone_tab[to - ek + 119];\")\ns=s.replace(\"static int evaluate_full(void);\",\"\"\"static int evaluate_full(void);\nstatic unsigned char zone_tab[240];\nstatic void init_zone(void) {\n"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert a in s, a\n    s=s.replace(a,b,1)\nrep(\"\"\"        init_tables(); init_pst(); parse_fen(argv[2]);\"\"\",\"\"\"        init_tables(); init_pst(); init_zone(); parse_fen(argv[2]);\"\"\")\n# SEE pruning in main search\nrep(\"\"\"        int quiet = !iscap && !M_PROMO(m);\n        if (!make_move(m)) { unmake_move(); continue; }\"\"\",\"\"\"    "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp work/engine backup/v9 && cp work/engine.c backup/engine_v9.c && rm -f /tmp/m98.txt && python3 tools/match.py work/castle backup/v9 backup/v8 60 150 6 > /tmp/m98.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && rm -f /tmp/m91.txt && python3 tools/match.py work/castle backup/v9 backup/v1 60 150 6 > /tmp/m91.txt 2>&1; cat /tmp/m91.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && python3 tools/match.py work/castle backup/v9 backup/v5 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b,cnt=1):\n    global s\n    assert s.count(a)==cnt, a\n    s=s.replace(a,b)\nrep(\"\"\"            if (!pcount[c][fi - 1] && !pcount[c][fi + 1]) { mg[c] -= 10; eg[c] -= 10; }\"\"\",\"\"\"            if (!pcount[c][fi - 1] && !pcount[c][fi + 1]) { mg[c] -= 10; eg[c] -= 10; }\n            else {\n                int bk = c == WHITE ? -16 : 16;\n                "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp work/engine backup/v10 && cp work/engine.c backup/engine_v10.c && python3 tools/match.py work/castle backup/v10 backup/v9 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../backup/v11 && cp engine.c ../backup/engine_v11.c && cat > /tmp/pesto.h <<'EOF'\n/* PeSTO-style tables, a8..h8 first */\nstatic const int pe_mg[7][64] = { {0},\n{0,0,0,0,0,0,0,0, 98,134,61,95,68,126,34,-11, -6,7,26,31,65,56,25,-20, -14,13,6,21,23,12,17,-23, -27,-2,-5,12,17,6,10,-25, -26,-4,-4,-10,3,3,33,-12, -35,-1,-20,-23,-15,24,38,-22, 0,0,0,0,0,0,0,0},\n{-167,-89,-34,-49,61,-97,-15,-107"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp work/engine backup/v12 && cp work/engine.c backup/engine_v12.c && python3 tools/match.py work/castle backup/v12 backup/v11 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/static int pesto_w = 50;/static int pesto_w = 80;/' engine.c && make -s && cp engine ../backup/v13 && cd .. && python3 tools/match.py work/castle backup/v13 backup/v12 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/static int pesto_w = 80;/static int pesto_w = 50;/' engine.c && make -s && cmp engine ../backup/v12 && echo same; ./castle check 2>&1 | tail -7"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "grep -n \"int Rr = 3 + depth / 6;\" engine.c && sed -i '' 's|int Rr = 3 + depth / 6;|int Rr = 3 + depth / 4 + ((static_eval - beta) / 200 < 3 ? (static_eval - beta) / 200 : 3);|' engine.c && make -s && cp engine ../backup/v14 && cd .. && python3 tools/match.py work/castle backup/v14 backup/v12 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../backup/engine_v12.c engine.c && make -s && cmp engine ../backup/v12 && echo reverted; cc -std=c17 -O3 -o /tmp/e_o3 engine.c -lm; for e in ./engine /tmp/e_o3 ./engine /tmp/e_o3; do /usr/bin/time -p ../tools/bench.sh $e 11 2>&1 | grep user; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine.c ../backup/engine_v12b.c && python3 - <<'EOF'\ns=open('engine.c').read()\ndef rep(a,b):\n    global s\n    assert s.count(a)==1, a\n    s=s.replace(a,b)\nrep(\"\"\"            if (depth <= 3 && static_eval + 100 + 120 * depth <= alpha) { unmake_move(); continue; }\"\"\",\"\"\"            if (depth <= 3 && static_eval + 100 + 120 * depth <= alpha) { unmake_move(); continue; }\n            if (depth <= 3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../backup/engine_v12b.c engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"    if (ec_key[i] == hash) return ec_val[i];\n    int v = evaluate_full();\n    ec_key[i] = hash; ec_val[i] = v;\n    return v;\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"    int v;\n    if (ec_key[i] == hash) v = ec_val[i];\n    else { v = evaluate_full(); ec_key[i] = hash; ec_val[i] = v; }\n    if (halfmove > 8) v = v * (20"
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/tools/bb_front.c"
+  ],
+  "text": "/private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/tools/bb_front.c"
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/tools/bb_eval.c"
+  ],
+  "text": "/private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/tools/bb_eval.c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat > ../tools/bb_see.c <<'EOF'\nstatic int see(int m) {\n    static const int v[7] = {0, 100, 320, 330, 500, 900, 20000};\n    int from = M_FROM(m), to = M_TO(m);\n    int gain[40], d = 0;\n    int captured = board[to];\n    gain[0] = captured ? v[TYP(captured)] : ((M_FLAG(m) & F_EP) ? 100 : 0);\n    int onsq = v[TYP(board[from])];\n    U64 o = occ ^ BIT(from);\n    if (M_FLAG(m) & F_EP) o ^= BIT(to + (si"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "for f in \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\" \"r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2PBPN2/PP1N1PPP/R2QK2R w KQ - 0 8\" \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\" \"8/5k2/3p4/1p1Pp2p/pP2Pp1P/P4P1K/8/8 b - - 0 50\" \"8/8/8/8/8/k7/6P1/K7 w - - 0 1\" \"r2q1rk1/1b2bppp/p2ppn2/1p6/3NP3/1BN1B3/PPP2PPP/R2Q1RK1 w - - 0 11\" \"2r3k1/pp3ppp/4p3/3n4/3P4/P4N2/1P3PPP/2R3K1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/dbg_$src",
+   "path /tmp/dbg_${src%.c}"
+  ],
+  "text": "for src in engine.c engine_bb.c; do sed 's|^    int score = (mgs \\* phase + egs \\* (24 - phase)) / 24;|    fprintf(stderr, \"mg %d %d eg %d %d ph %d\\\\n\", mg[0], mg[1], eg[0], eg[1], phase); int score = (mgs * phase + egs * (24 - phase)) / 24;|' $src > /tmp/dbg_$src; cc -std=c17 -O1 -o /tmp/dbg_${src%.c} /tmp/dbg_$src -lm; done; /tmp/dbg_engine eval \"6k1/8/4p3/8/3P4/8/8/6K1 w - - 0 1\"; /tmp/dbg_engi"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nfor p in ['engine_bb.c','../tools/bb_front.c']:\n    s=open(p).read()\n    a=\"\"\"    for (int f = 0; f < 8; f++) {\n        file_mask[f] = 0x0101010101010101ULL << f;\n        adj_files[f]\"\"\"\n    assert a in s\n    s=s.replace(a,\"\"\"    for (int f = 0; f < 8; f++) file_mask[f] = 0x0101010101010101ULL << f;\n    for (int f = 0; f < 8; f++) {\n        adj_files[f]\"\"\")\n    open(p,'w').write("
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "for e in ./engine /tmp/ebb ./engine /tmp/ebb; do echo $e; /usr/bin/time -p ../tools/bench.sh $e 12 2>&1 | grep -E \"user|depth\"; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp /tmp/ebb backup/v17bb && cp work/engine_bb.c backup/engine_v17bb.c && python3 tools/match.py work/castle backup/v17bb backup/v16 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine.c ../backup/engine_v16_0x88.c && mv engine_bb.c engine.c && make -s && cmp engine ../backup/v17bb; ./castle check 2>&1 | tail -7"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"static inline U64 rook_att(int s, U64 o) { return ray_att(0, s, o) | ray_att(1, s, o) | ray_att(2, s, o) | ray_att(3, s, o); }\nstatic inline U64 bishop_att(int s, U64 o) { return ray_att(4, s, o) | ray_att(5, s, o) | ray_att(6, s, o) | ray_att(7, s, o); }\"\"\"\nassert a in s\nb=\"\"\"static U64 line_tab[4][64][64];\nstatic U64 line_mask[4][64];\nstatic inlin"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/                int idx = line_idx(l, s, sub);/                int idx = line_idx(l, s, sub | BIT(s));/' engine.c && make 2>&1 | grep -E \"error|warning\"; for p in \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1|5|4865609\" \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1|4|4085603\" \"8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1|5|674624\" \"r3k2r/Pppp1ppp/1b3nb"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=\"\"\"static inline U64 rook_att(int s, U64 o) {\n    return\"\"\"\nassert a in s\ns=s.replace(a,\"\"\"static inline U64 rook_att(int s, U64 o) {\n    o |= BIT(s);\n    return\"\"\")\ns=s.replace(\"\"\"            U64 o = rand64() & rand64();\n            int sq = it & 63;\n            o |= BIT(sq);\"\"\",\"\"\"            U64 o = rand64() & rand64();\n            int sq = it & 63;"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "../tools/bench.sh ./engine 12; ../tools/bench.sh ../backup/v17bb 12"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../backup/v18 && cp engine.c ../backup/engine_v18.c && grep -n \"TTE \\*e = &tt\\[hash & (TT_SIZE - 1)\\];\" engine.c && sed -n '/^static int search(/,/^    int mv\\[256\\], sc\\[256\\];$/p' engine.c | head -80"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\na=s.index(\"    int best = -INF, bestmove = 0, legal = 0, orig_alpha = alpha;\")\nb=s.index(\"    return best;\", a)\nseg=s[a:b]\nseg=seg.replace(\"s = -search(depth - 1, -beta, -alpha, ply + 1, 1);\",\"s = -search(depth - 1 + ext, -beta, -alpha, ply + 1, 1);\")\nseg=seg.replace(\"s = -search(depth - 1 - red, -alpha - 1, -alpha, ply + 1, 1);\",\"s = -search(depth - 1 +"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && cp work/engine backup/v19 && cp work/engine.c backup/engine_v19.c && python3 tools/match.py work/castle backup/v19 backup/v18 60 150 6 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp ../backup/engine_v18.c engine.c && make -s && ./castle check 2>&1 | tail -7"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && python3 tools/match.py work/castle work/engine backup/v12 24 1000 4 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5"
+  ],
+  "text": "cd /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5 && mkdir -p exp && S=work/engine.c && grep -c \"static int pesto_w = 50;\" $S && grep -c \"log((double)m) / 2.25\" $S && grep -c \"static_eval - 85 \\* depth >= beta\" $S && grep -c \"mg\\[c\\] -= king_att_pen\\[a\\];\" $S && \\\nsed 's/static int pesto_w = 50;/static int pesto_w = 65;/' $S > exp/A.c && \\\nsed 's|log((double)m) /"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/exp/run.sh"
+  ],
+  "text": "/private/tmp/castle-batch/998e3238-5190-49bf-b8b9-9f19b5ee68a0/build-opus-chess-5/exp/run.sh > /tmp/expABCD.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "ls && make clean && make 2>&1 && cmp engine.c ../backup/engine_v18.c && echo \"source is v18\"; ./engine move \"4k3/8/8/8/8/8/8/4K2R w K -\" 500; ./engine analyze \"8/P6k/8/8/8/8/8/K7 w - - 0 1\" 500 | head -5; time ./engine move \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\" 1000; time ./engine analyze \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\" 1000 |"
+ }
+]

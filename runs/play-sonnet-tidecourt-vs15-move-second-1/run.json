@@ -1,0 +1,57 @@
+{
+ "id": "play-sonnet-tidecourt-vs15-move-second-1",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "tidecourt",
+ "model": "sonnet",
+ "side": "I",
+ "sideName": "Ink",
+ "opponent": "mix:15:cmd:build/pilot-opus-tidecourt-1/engine",
+ "view": "move",
+ "list": false,
+ "seed": 468,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 6,
+ "commit": "3111e7303a744fa424fb3fd0520d54e79bbeb610",
+ "dirty": false,
+ "firstMessageSha256": "e664157fab8bdefccbafc7bfb9fbd88372bca1fe5431b8b7819374f7107e53b4",
+ "started": "2026-11-26T09:37:02.991Z",
+ "finished": "2026-11-26T12:02:35.029Z",
+ "minutes": 145.5,
+ "session": "eb1cd170-274f-40bc-83ce-c7d6a671a208",
+ "outcome": "win",
+ "result": {
+  "winner": "I",
+  "reason": "forfeit"
+ },
+ "stopped": null,
+ "plies": 66,
+ "modelMoves": 33,
+ "calls": 34,
+ "illegalAnswers": 1,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 1,
+ "costUsd": 0.524636,
+ "costFromTranscriptUsd": 0.504246,
+ "costPerMoveUsd": 0.015898,
+ "apiCalls": 34,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": "Played while three engine builds were running their own test matches on the same computer. The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than on a quiet computer. Place these games by the grading of their moves, not by their results.",
+  "slept": "The computer was asleep from 2026-11-26 07:58 to 12:04 UTC during this game. The minutes recorded include that time, and the first call afterwards paid to cache the conversation again."
+ }
+}

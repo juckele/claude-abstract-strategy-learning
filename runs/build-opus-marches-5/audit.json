@@ -1,0 +1,9 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "network"
+  ],
+  "text": "cat > tools/fast.py <<'EOF'\n# fast local rules for match play (engine moves are trusted)\ndef parse(pos):\n    rows, side = pos.split()\n    g = {}\n    for i, row in enumerate(rows.split('/')):\n        r = 9 - i\n        for c, ch in enumerate(row): g[(r, c)] = ch\n    return g, side\ndef unparse(g, side):\n    return '/'.join(''.join(g[(r, c)] for c in range(9)) for r in range(9, 0, -1)) + ' ' + side\nde"
+ }
+]

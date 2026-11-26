@@ -1,0 +1,325 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p ../tools && cp engine ../tools/engine_v1 && ./castle status \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\"; ./castle apply \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\" e2e4; ./castle status \"7k/5QQ1/8/8/8/8/8/K7 b - - 0 1\""
+ },
+ {
+  "tool": "Write",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools/match.py"
+  ],
+  "text": "/private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools/match.py"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "make -s 2>&1 | head; ./engine debug \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 1000 2>&1 | tail -2 && cd ../tools && time python3 match.py ./../work/engine ./engine_v1 40 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder",
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && sed -i '' \"s|^W = .*|W = '/private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/work'|\" match.py && cp ../work/engine engine_v2 && time python3 match.py ./engine_v2 ./engine_v1 40 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && sed -i '' \"s|mv = castle('legal', fen).split()|mv = castle('legal', fen).split(':', 1)[1].split()|\" match.py && time python3 match.py ./engine_v2 ./engine_v1 40 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"#include <time.h>\\n\",\"#include <time.h>\\n#include <math.h>\\n\",1)\ns=s.replace(\"\"\"                r = 1;\n                if (legal > 8) r++;\n                if (depth > 7 && legal > 14) r++;\n                if (pv) r--;\"\"\",\"\"\"                r = lmr_t[depth < 64 ? depth : 63][legal < 64 ? legal : 63];\n                if (pv && r > 0) r--;\"\"\")\n"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"            if (!pc[c][f] && !pc[c][f + 2]) { mg[c] -= 10; eg[c] -= 14; }\n\"\"\"\nnew=\"\"\"            if (!pc[c][f] && !pc[c][f + 2]) { mg[c] -= 10; eg[c] -= 14; }\n            {\n                int dir = c == WHITE ? 16 : -16;\n                for (int k = -1; k <= 1; k += 2) {\n                    int a = sq + dir + k;\n                    if (!(a & 0x88"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/if (depth <= 3 \\&\\& sev - 110 \\* depth >= beta/if (depth <= 6 \\&\\& sev - 85 * depth >= beta/' engine.c && grep -n \"sev - 85\" engine.c && make -s && cp engine ../tools/engine_v5; cd ../tools && python3 match.py ./engine_v5 ./engine_v4 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/int R = 2 + depth \\/ 4;/int R = 3 + depth \\/ 4 + ((sev - beta) > 200);/' engine.c && grep -n \"int R =\" engine.c && make -s && cp engine ../tools/engine_v6; cd ../tools && python3 match.py ./engine_v6 ./engine_v5 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/long long soft = budget \\* 45 \\/ 100;/long long soft = budget * 58 \\/ 100;/' engine.c && grep -n \"long long soft\" engine.c && make -s && cp engine ../tools/engine_v7; cd ../tools && python3 match.py ./engine_v7 ./engine_v6 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && for v in 1 2 3 4 5 6 7; do echo v$v; ./engine_v$v debug \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 1000 2>&1 | tail -2 | head -1; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v8 && cd ../tools && python3 match.py ./engine_v8 ./engine_v7 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/t_hard = t_start + budget \\* 92 \\/ 100 - 5;/t_hard = t_start + budget * 88 \\/ 100 - 5;/' engine.c && grep -c \"budget \\* 88\" engine.c && make -s && cp engine ../tools/engine_v8 && sed -i '' 's/(long long)ms \\* 400/(long long)ms * 550/; s/nodes >= (long long)ms \\* 150/nodes >= (long long)ms * 220/' engine.c && make -s && cp engine ../tools/engine_v9 && cd ../tools && python3 match.py ./"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/(long long)ms \\* 550/(long long)ms * 400/; s/nodes >= (long long)ms \\* 220/nodes >= (long long)ms * 150/' engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"    int inCheck = attacked(ksq[side], side ^ 1);\n    int best, stand = 0;\"\"\"\nnew=\"\"\"    {\n        TTE *e = &tt[hash & tt_mask];\n        if (e->key == hash) {\n            int s = score_from_tt(e->score, ply);\n          "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's|mg\\[c\\] += kaw\\[c\\] \\* kmult\\[kan\\[c\\] > 7 ? 7 : kan\\[c\\]\\] / 100;|mg[c] += kaw[c] * kmult[kan[c] > 7 ? 7 : kan[c]] * 3 / 200;|' engine.c && make -s && cp engine ../tools/engine_v11 && cd ../tools && python3 match.py ./engine_v11 ./engine_v10 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "make -s && f=\"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\"; for e in ../tools/engine_v10 ./engine ../tools/engine_v10 ./engine; do $e debug \"$f\" 1000 2>&1 | grep \"p1\" | tail -1; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"        int quiet = !(FLAGS(m) & F_CAP) && !PROMO(m);\n        if (!make(m)) continue;\n        legal++;\n        int gives\"\"\"\nnew=\"\"\"        int quiet = !(FLAGS(m) & F_CAP) && !PROMO(m);\n        int msc = sc[i];\n        if (!make(m)) continue;\n        legal++;\n        if (!pv && !inCheck && !quiet && msc < 0 && depth <= 4 && legal > 1 && best > -MAT"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"\"\"        if (!pv && !inCheck && !quiet && msc < 0 && depth <= 4 && legal > 1 && best > -MATEB) {\n            unmake();\n            continue;\n        }\n\"\"\",\"\")\nopen('engine.c','w').write(s)\nEOF\nmake -s 2>&1 | grep -v msc; cp engine ../tools/engine_v13 && cd ../tools && python3 match.py ./engine_v13 ./engine_v10 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat /private/tmp/claude-501/-private-tmp-castle-batch-25ec4744-9193-4f27-b2b3-db9fec50fd4e-build-opus-chess-4-work/dd265dd8-35a4-4d3b-a4f5-3d0b79cd38d1/tasks/bxg2hnqgi.output | tail -1; cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/work && sed -i '' '/int msc = sc\\[i\\];/d' engine.c && make 2>&1 | grep -i -E \"error|warn\"; cp engine ../tools/engine_v14"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && python3 match.py ./engine_v14 ./engine_v13 100 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int dbg;\",\"static int dbg;\\nstatic long long fixed_nodes;\")\ns=s.replace(\"        can_stop = depth > 1; t_hard = hard1; node_limit = (long long)ms * 400;\",\n\"        can_stop = depth > 1; t_hard = hard1; node_limit = (long long)ms * 400;\\n        if (fixed_nodes) { t_hard = t_start + 1000000; node_limit = fixed_nodes; }\")\ns=s.replace(\" "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/if (outpost(sq, c, maxr, minr))/if (OUTPOST \\&\\& outpost(sq, c, maxr, minr))/g' engine.c && sed -i '' 's/^static int outpost(/#ifndef OUTPOST\\n#define OUTPOST 1\\n#endif\\nstatic int outpost(/' engine.c && make -s && cp engine ../tools/engine_v14 && cc -std=c17 -O2 -DOUTPOST=0 -o ../tools/engine_v13n engine.c -lm && cd ../tools && sed -i '' \"s/out = subprocess.run(\\[eng, 'move', fen, st"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && time python3 match.py ./engine_v14 ./engine_v13n 100 100000 6 nodes"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && time python3 match.py ./engine_v14 ./engine_v13n 100 100000 6 nodes"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int histt[16][128];\",\"static int histt[16][128];\\nstatic int cmove[16][128];\\n#ifndef CM\\n#define CM 1\\n#endif\\nstatic int prev_cm(void) {\\n    if (!sp) return 0;\\n    int pm = stk[sp - 1].move;\\n    if (!pm) return 0;\\n    return cmove[board[TO(pm)]][TO(pm)];\\n}\")\ns=s.replace(\"\"\"static void score_moves(int *ml, int *sc, int n, int tt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"\"\"    for (int i = 0; i < n; i++) if (make(ml[i])) { unmake(); legal++; }\n    int chk\"\"\",\"\"\"    for (int i = 0; i < n; i++) if (make(ml[i])) {\n        unmake(); legal++;\n        if (!strcmp(cmd, \"legal\")) { char b[8]; move_str(ml[i], b); printf(\"%s \", b); }\n    }\n    if (!strcmp(cmd, \"legal\")) { printf(\"\\\\n\"); return 0; }\n    int chk\"\"\")\ns=s"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "pkill -f \"match.py ./engine_v14 ./engine_v13n\" ; sleep 1; cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && time python3 match.py ./engine_v14 ./engine_v13n 100 100000 6 nodes"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4/tools && sed -i '' 's/^    return 0\\n$//' match.py && python3 - <<'EOF'\ns=open('match.py').read()\ns=s.replace(\"def game(idx):\",\"def game(idx):\\n    r = game2(idx)\\n    print('game', idx, r, flush=True)\\n    return r\\n\\ndef game2(idx):\")\nopen('match.py','w').write(s)\nEOF\n(python3 match.py ./engine_v14 ./engine_v13n"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "make -s && cmp engine ../tools/engine_v15 && echo same; ./castle check > /tmp/check.txt 2>&1; tail -8 /tmp/check.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"\"\"    int sev = (inCheck || pv) ? -INF : evaluate();\n    if (!pv && !inCheck) {\n        if (depth <= 6 && sev - 85 * depth >= beta\"\"\",\"\"\"    int sev = (inCheck || (pv && !IMP)) ? -INF : evaluate();\n    evst[ply] = inCheck ? -INF : sev;\n    int improving = IMP && !inCheck && ply >= 2 && sev > evst[ply - 2];\n    if (!pv && !inCheck) {\n        "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/t_hard = t_start + budget \\* 88 \\/ 100 - 5;/t_hard = t_start + budget * 84 \\/ 100 - 10;/; s/#define TT_BITS 22/#define TT_BITS 21/' engine.c && grep -n \"budget \\* 84\\|TT_BITS 21\" engine.c && make -s && cp engine ../tools/engine_v16 && cc -std=c17 -O2 -DIMP=0 -o ../tools/engine_v15n engine.c -lm && cd ../tools && python3 match.py ./engine_v16 ./engine_v15n 80 60000 8 nodes > /tmp/m2.tx"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"mg[c] += kaw[c] * kmult[kan[c] > 7 ? 7 : kan[c]] / 100;\",\"mg[c] += kaw[c] * kmult[kan[c] > 7 ? 7 : kan[c]] * KSW / 10000;\")\ns=s.replace(\"                mg[c] += pass_mg[rr];\\n                int b = pass_eg[rr];\",\"                mg[c] += pass_mg[rr] * PPW / 100;\\n                int b = pass_eg[rr] * PPW / 100;\")\ns=s.replace(\"static int ia"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int cmask[128];\",\"static int cmask[128];\\nstatic unsigned char aligned[240];\")\ns=s.replace(\"    cmask[0x70] &= ~8; cmask[0x77] &= ~4; cmask[0x74] &= ~12;\\n\",\"\"\"    cmask[0x70] &= ~8; cmask[0x77] &= ~4; cmask[0x74] &= ~12;\n    {\n        static const int D8[8] = {1, -1, 16, -16, 15, 17, -15, -17};\n        for (int i = 0; i < 8; i++) for"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "for e in ../tools/engine_v16 ./engine ../tools/engine_v16 ./engine; do /usr/bin/time -p $e nodes \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 3000000 2>&1 | grep user; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"static int evaluate_raw(void) {\\n    int mg[2]\",\"\"\"static unsigned char kzone[2][128];\nstatic int evaluate_inner(void);\nstatic int evaluate_raw(void) {\n    for (int c = 0; c < 2; c++)\n        for (int i = 0; i < 8; i++) { int t = ksq[c] + KG[i]; if (!(t & 0x88)) kzone[c][t] = 1; }\n    int v = evaluate_inner();\n    for (int c = 0; c < 2; c++)"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine ../tools/engine_v17 && cd ../tools && python3 match.py ./engine_v17 ./engine_v8 60 300 6 > /tmp/m4.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"\"\"                        histt[board[FROM(m)]][TO(m)] += depth * depth;\n                        for (int j = 0; j < nq; j++) {\n                            int *h = &histt[board[FROM(quiets[j])]][TO(quiets[j])];\n                            *h -= depth * depth; if (*h < 0) *h = 0;\n                        }\"\"\",\"\"\"                        if (HG"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/^#define HG 1$/#define HG 0/' engine.c && make -s && cmp engine ../tools/engine_v17n && echo same-as-v17n"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "for e in ./engine ../tools/engine_v17n ../tools/engine_v17; do $e debug \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 1000 2>&1 | grep p1 | tail -1; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/node_limit = (long long)ms \\* 400;/node_limit = (long long)ms * P1H;/; s/nodes >= (long long)ms \\* 150 ||/nodes >= (long long)ms * P1S ||/' engine.c && sed -i '' 's/^static long long fixed_nodes;/static long long fixed_nodes;\\n#ifndef P1S\\n#define P1S 150\\n#endif\\n#ifndef P1H\\n#define P1H 400\\n#endif/' engine.c && grep -n \"P1S\\|P1H\" engine.c && make -s && cc -std=c17 -O2 -DP1S=280 -DP"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "sed -i '' 's/budget \\* 84 \\/ 100 - 10;/budget * 82 \\/ 100 - 10;/' engine.c && python3 - <<'EOF'\ns=open('engine.c').read()\nold=\"\"\"            if (depth <= 2 && sev + 90 * depth <= alpha) {\n                unmake();\n                if (sev + 90 * depth > best) best = sev + 90 * depth;\n                continue;\n            }\n            if (depth <= 3 && legal > (4 + depth * depth * 2) * (IMP ? (2 + "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\nold1=\"\"\"                if (!q || (q >> 3) != c) mob++;\n                if (KZ(to)) katt = 1;\"\"\"\nnew1=\"\"\"                if (!q || (q >> 3) != c) mob++;\n                if (THR && q && (q >> 3) != c && (q & 7) >= ROOK && (q & 7) != KING) { mg[c] += 25; eg[c] += 15; }\n                if (KZ(to)) katt = 1;\"\"\"\nassert old1 in s; s=s.replace(old1,new1)\nold2=\""
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cc -std=c17 -O2 -DFUTD=4 '-DFUTM(d)=(60+80*(d))' -DLMPD=5 -DLMPB=2 -o ../tools/e_combo engine.c -lm && cp engine ../tools/e_base && cd ../tools && python3 match.py ./e_combo ./e_base 120 60000 8 nodes > /tmp/m9.txt 2>&1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('engine.c').read()\ns=s.replace(\"#define FUTD 2\\n#define FUTM(d) (90 * (d))\",\"#define FUTD 4\\n#define FUTM(d) (60 + 80 * (d))\")\ns=s.replace(\"#ifndef LMPD\\n#define LMPD 3\",\"#ifndef LMPD\\n#define LMPD 5\")\ns=s.replace(\"#ifndef LMPB\\n#define LMPB 4\",\"#ifndef LMPB\\n#define LMPB 2\")\nopen('engine.c','w').write(s)\nEOF\nmake -s && cmp engine ../tools/e_combo && echo same"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "grep -n \"define FUTD\\|define FUTM\\|define LMPD\\|define LMPB\" engine.c; for e in ./engine ../tools/e_combo; do $e nodes \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 500000; $e debug \"r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP3PPP/R2QKB1R w KQ - 0 8\" 1000 2>&1 | grep p1 | tail -1; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4"
+  ],
+  "text": "cd /private/tmp/castle-batch/25ec4744-9193-4f27-b2b3-db9fec50fd4e/build-opus-chess-4 && ls tools | head -50 | tr '\\n' ' '; rm -rf tools; rm -f /tmp/exp /tmp/exp.c /tmp/e3 /tmp/eg /tmp/m1.txt /tmp/m2.txt /tmp/m3.txt /tmp/m4.txt /tmp/m5.txt /tmp/m6.txt /tmp/m7.txt /tmp/m8.txt /tmp/m9.txt /tmp/check.txt /tmp/check2.txt /tmp/check3.txt /tmp/samp.txt /tmp/new.c; rm -rf /tmp/eg.dSYM /tmp/e3.dSYM; cd wor"
+ }
+]

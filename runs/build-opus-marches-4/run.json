@@ -1,0 +1,72 @@
+{
+ "id": "build-opus-marches-4",
+ "game": "marches",
+ "model": "opus",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-26T04:45:49.457Z",
+ "finished": "2026-11-26T07:26:13.344Z",
+ "minutes": 160.4,
+ "session": "3a81f9d0-2073-4476-a7e4-f623d77ad3dc",
+ "exitCode": 0,
+ "costUsd": 4.635264999999999,
+ "costFromTranscriptUsd": 4.635265,
+ "models": {
+  "claude-opus-5-5": {
+   "inputTokens": 244,
+   "outputTokens": 78335,
+   "cacheReadInputTokens": 10037305,
+   "cacheCreationInputTokens": 132516,
+   "webSearchRequests": 0,
+   "costUSD": 4.635264999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 27627,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 132516,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 125,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 122,
+ "checksRunBySession": 9,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 7 (slowest 1047 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 94,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is finished and passes the full `./castle check`: 20 of 20 games with no faults, 58 of 60 analyses started with the move played (45 needed), and the slowest answer took 908 ms.\n\n**How it searches**\n- Alpha-beta search that goes one level deeper each round. It uses a 96 MB cache of positions already searched, tries the most promising moves first, and spends less depth on moves late in the list.\n- At the end of each line it keeps following captures until the position is quiet.\n- For `analyze`, every legal move gets its own full search, so each score is a searched value, not a bound. `move` runs the same search and prints the top line, which is why the two agree.\n- If time runs out partway through a round, the moves already searched at the new depth keep their new scores. The others are adjusted by the average change. I added this because scores swung between odd and even depths.\n- It aims to stop at about 80% of the time given. Finished games score 40000 plus the margin for the winner and −40000 plus the margin for the loser, with Red winning ties. Positions with only one legal move (such as a forced pass) still get a real searched score.\n\n**How it evaluates**\n- Walls count at their exact value.\n- Each troop is valued by its row, its marches left, and the furthest row it can still reach. That reach takes into account which of its next marches are actually open right now, against what it could reach on an empty board.\n- It also checks whether each troop can be captured, whether a friendly troop could recapture, and how many captures and marches are available. Being on move is a separate term.\n- The weights come from a least-squares fit of about 130,000 self-play positions against the final score difference. Each weight has an early-game and a late-game value, blended by how many troops are left. So the scores are calibrated estimates of the final margin in points.\n\n**What I tested**\n- My legal-move generator matched `./castle legal` at every step of several random games.\n- Each change was tested in 40–100-game engine-vs-engine matches with colours swapped.\n- Clear gains:\n  - Checking which marches are actually open beat the empty-board formula 16 of 16 games.\n  - The first fitted weights won 33 of 40.\n  - Partial rounds and the early/late-game weights each helped slightly.\n- Gave no clear gain or were worse: threat penalties tuned by hand, a two-march lookahead, null-move pruning, futility pruning, other cut-down schemes, and a tempo bonus. I left all of these out.\n\n**Known weaknesses**\n- In self-play Blue wins about 66% of games, so moving first is a big advantage.\n- Doubling the thinking time gained only about +2.6 points per game. The evaluation matters more than depth here, and the fitted evaluation has stopped improving with more features.\n- At 1000 ms it reaches only about 6–7 moves deep, partly because every root move gets a full search.\n- My match results were noisy: the gaps between engine versions were about the size of the random variation, and other jobs on the machine made timing uneven.\n- One check analysis of 60 had all non-best moves on the same score. The check still passed.\n\nEverything is in this folder: `engine.c`, `Makefile`, and the weight headers `weights*.h`, of which the default build uses `weights5.h`. My test scripts, saved data and earlier versions are in `../tools`.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 13
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (../tools, /tmp), or a word in its own text that the audit takes for network use. Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It ran no network command and no outside game program. 47 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while two other builds were running their own test matches on the same computer, and at times eight direct-play games. The pilot build of this game ran alone."
+ }
+}

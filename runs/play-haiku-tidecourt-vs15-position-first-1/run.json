@@ -1,0 +1,56 @@
+{
+ "id": "play-haiku-tidecourt-vs15-position-first-1",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "tidecourt",
+ "model": "haiku",
+ "side": "P",
+ "sideName": "Pearl",
+ "opponent": "mix:15:cmd:build/pilot-opus-tidecourt-1/engine",
+ "view": "position",
+ "list": false,
+ "seed": 505,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 6,
+ "commit": "3111e7303a744fa424fb3fd0520d54e79bbeb610",
+ "dirty": false,
+ "firstMessageSha256": "96ef3782dd0eb0b0de3cb987b1e54ea0092215408f6fdbf8c85b3bf1471644a1",
+ "started": "2026-11-26T12:18:59.707Z",
+ "finished": "2026-11-26T12:36:56.376Z",
+ "minutes": 17.9,
+ "session": "6108d2f9-6c45-4c56-af55-d15243cc6d22",
+ "outcome": "win",
+ "result": {
+  "winner": "P",
+  "reason": "the Leviathan is snared and has no legal move"
+ },
+ "stopped": null,
+ "plies": 155,
+ "modelMoves": 78,
+ "calls": 79,
+ "illegalAnswers": 1,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 1,
+ "costUsd": 0.827294,
+ "costFromTranscriptUsd": 0.827294,
+ "costPerMoveUsd": 0.010606,
+ "apiCalls": 79,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "conditions": {
+  "loaded": "Played while three engine builds were running their own test matches on the same computer. The opponent still had 1000 ms a move by the clock but less of a processor, so it searched less deeply than on a quiet computer. Place these games by the grading of their moves, not by their results."
+ }
+}

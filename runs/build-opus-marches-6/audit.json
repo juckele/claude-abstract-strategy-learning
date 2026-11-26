@@ -1,0 +1,9 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat > tools/t2.sh <<'EOF'\n#!/bin/sh\n# run engine with doubled time: args: move pos ms\nexec \"$(dirname \"$0\")/../eng_t1\" \"$1\" \"$2\" $(( $3 * 4 ))\nEOF\nchmod +x tools/t2.sh && python3 tools/match.py \"env NULLR=0 LMR=0 tools/t2.sh\" \"env NULLR=0 LMR=0 ./eng_t1\" 40 200 8"
+ }
+]

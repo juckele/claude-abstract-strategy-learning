@@ -1,0 +1,305 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/cmp.py"
+  ],
+  "text": "mkdir -p /tmp/tc_scripts && cat > /tmp/tc_scripts/cmp.py <<'E'\nimport subprocess, random, sys\nW=sys.argv[1]\ndef ref(*a): return subprocess.run([W+'/castle',*a],capture_output=True,text=True).stdout.strip()\nrandom.seed(int(sys.argv[2]))\nbad=0\nfor g in range(int(sys.argv[3])):\n    pos=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\n    for ply in range(200):\n    "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/match.py"
+  ],
+  "text": "cat > /tmp/tc_scripts/match.py <<'E'\nimport subprocess, random, sys\nW='/private/tmp/castle-batch/dff5b88e-c3c0-44e6-9227-488205dca7f7/build-opus-tidecourt-6/work'\nA,B,N,MS=sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4]\ndef ref(*a): return subprocess.run([W+'/castle',*a],capture_output=True,text=True).stdout\ndef legal(p): return subprocess.run([W+'/engine','legal',p,'1'],capture_output=True,t"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/match.py"
+  ],
+  "text": "cp engine.c engine_pass.c && cp engine engine_base && python3 -I /tmp/tc_scripts/match.py ./engine_dev ./engine_base 20 200 2>&1 | tail -3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh",
+   "path /tmp/tc_scripts/match.py",
+   "path /tmp/tc_scripts/out_$i.txt",
+   "path /tmp/tc_scripts/out_*.txt"
+  ],
+  "text": "cat > /tmp/tc_scripts/pm.sh <<'E'\n#!/bin/bash\n# usage: pm.sh A B gamesPerProc ms procs\ncd /private/tmp/castle-batch/dff5b88e-c3c0-44e6-9227-488205dca7f7/build-opus-tidecourt-6/work\nfor i in $(seq 1 $5); do python3 -I /tmp/tc_scripts/match.py $1 $2 $3 $4 $((i*101)) > /tmp/tc_scripts/out_$i.txt 2>&1 & done\nwait\ncat /tmp/tc_scripts/out_*.txt | grep -c draw\npython3 - \"$1\" \"$2\" <<'P'\nimport glob,ast,sy"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "/tmp/tc_scripts/pm.sh ./engine_dev ./engine_base 10 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "python3 - <<'E'\ns=open('engine_dev.c').read()\ns=s.replace(\"int inCheck = attacked(ksq[side], side ^ 1);\\n    int stand = inCheck\",\"int inCheck = 0;\\n    int stand = inCheck\",1)\nopen('engine_dev.c','w').write(s)\nE\ncc -std=c17 -O2 -Wall -o engine_dev engine_dev.c -lm && /tmp/tc_scripts/pm.sh ./engine_dev ./engine_base 10 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine_dev.c engine.c && make 2>&1 | grep -v ^cc; cp engine engine_base && cp engine.c engine_pass.c && sed -i '' 's|log(d) \\* log(m) / 2.1|log(d) * log(m) / 1.7|' engine_dev.c && grep -n \"1.7)\" engine_dev.c && cc -std=c17 -O2 -Wall -o engine_dev engine_dev.c -lm && /tmp/tc_scripts/pm.sh ./engine_dev ./engine_base 10 200 8"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''                s = -search(depth - 1, -b, -a, 1, 1);'''\nnew='''                int dd = depth - 1;\n                if (depth > 4 && i > 0 && prev < rsc[0] - 200) dd--;\n                s = -search(dd, -b, -a, 1, 1);'''\nassert old in s\ns=s.replace(old,new)\nopen('engine_dev.c','w').write(s)\nE\ncc -std=c17 -O2 -Wall -o en"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\n# helper: pawn of color c at square defends sq?\ns=s.replace('''static int evaluate(void) {''','''static inline int pawnAt(int sq, int pw) { return !(sq & 0x88) && board[sq] == pw; }\n/* is sq defended by a pawn of color c */\nstatic inline int pawnDef(int sq, int c) {\n    int pw = PAWN | (c << 3);\n    return c ? (pawnAt(sq + 1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''            if (stopflag) break;\n            cur[i] = s;\n        }\n        if (stopflag) break;'''\nnew='''            if (stopflag) break;\n            cur[i] = s;\n        }\n        if (stopflag) {\n            /* keep the moves finished at this depth; the rest keep last depth's scores */\n            for (int j = i; j <"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/out_*.txt"
+  ],
+  "text": "cat /tmp/tc_scripts/out_*.txt | wc -l"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "sed -i '' 's/thard = t0 + ms \\* 0.9 - 15;/thard = t0 + ms * 0.8 - 10;/' engine.c && grep -n \"thard = \" engine.c && make 2>&1 | grep -v ^cc; cp engine engine_base; cp engine.c engine_pass.c; cp engine.c engine_dev.c && sed -i '' 's/nodeSoft = (long)ms \\* 520/nodeSoft = (long)ms * 750/' engine_dev.c && grep -n nodeSoft engine_dev.c | head -2 && cc -std=c17 -O2 -Wall -o engine_dev engine_dev.c -lm &&"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh",
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "cp engine_dev.c engine.c && make 2>&1 | grep -v ^cc; cp engine engine_base; cp engine.c engine_pass.c; sed -i '' 's/nodeSoft = (long)ms \\* 520/nodeSoft = (long)ms * 750/' engine_dev2.c && sed -i '' 's/thard = t0 + ms \\* 0.9 - 15;/thard = t0 + ms * 0.8 - 10;/' engine_dev2.c && diff engine.c engine_dev2.c | head -30; cc -std=c17 -O2 -Wall -o engine_dev2 engine_dev2.c -lm && (/tmp/tc_scripts/pm.sh ./"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine_dev2.c engine.c && make 2>&1 | grep -v ^cc; cp engine engine_base; cp engine.c engine_pass.c; cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''            int R = 3 + depth / 6;'''\nnew='''            int R = 3 + depth / 6 + ((sev - beta) / 200 < 2 ? (sev - beta) / 200 : 2);'''\nassert old in s; s=s.replace(old,new)\nold='''    int ml[256], sc[256];\n    int n"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "sleep 540; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''static const int VAL[7] = {0, 100, 320, 330, 500, 900, 0};'''\nnew='''static const int VAL[7] = {0, 100, 320, 330, 500, 900, 0};\nstatic const int VMG[7] = {0, 100, 330, 340, 480, 950, 0};\nstatic const int VEG[7] = {0, 100, 290, 305, 520, 930, 0};'''\nassert old in s; s=s.replace(old,new)\nold='''        mg[c] += VAL[t] +"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine_dev.c engine.c && make 2>&1 | grep -v ^cc; cp engine engine_base; cp engine.c engine_pass.c; python3 - <<'E'\ns=open('engine.c').read()\nold='''static int histT[16][128];'''\nnew='''static int histT[16][128];\nstatic int counterM[16][128];'''\nassert old in s; s=s.replace(old,new)\nold='''        else if (m == killers[ply][1]) sc[i] = 800000;'''\nnew='''        else if (m == killers[ply][1]) sc"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''static const int passEg[8] = {0, 10, 15, 30, 55, 90, 140, 0};'''\nnew='''static const int passEg[8] = {0, 12, 20, 40, 70, 115, 175, 0};'''\nassert old in s; s=s.replace(old,new)\nopen('engine_dev.c','w').write(s)\nE\ncc -std=c17 -O2 -Wall -o engine_dev engine_dev.c -lm && rm -f /tmp/tc_scripts/res.txt; (/tmp/tc_scripts/pm."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''            int pen = a * a / 2;\n            if (pen > 500) pen = 500;'''\nnew='''            int pen = a * a * 3 / 4;\n            if (pen > 650) pen = 650;'''\nassert old in s; s=s.replace(old,new)\nopen('engine_dev.c','w').write(s)\nE\ncc -std=c17 -O2 -Wall -o engine_dev engine_dev.c -lm && rm -f /tmp/tc_scripts/res.txt;"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/out_\\*.txt",
+   "path /tmp/tc_scripts/out_*.txt",
+   "path /tmp/tc_scripts/last_games.txt",
+   "path /tmp/tc_scripts/pm.sh",
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "sed -i '' 's|^rm -f /tmp/tc_scripts/out_\\*.txt|cat /tmp/tc_scripts/out_*.txt > /tmp/tc_scripts/last_games.txt; rm -f /tmp/tc_scripts/out_*.txt|' /tmp/tc_scripts/pm.sh && cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''    if (pawns[strong] == 0 && npm[strong] - npm[strong ^ 1] < 400) score /= 4;'''\nnew='''    if (pawns[strong] == 0 && npm[strong] - npm[strong ^ 1] "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/last_games.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt; grep draw /tmp/tc_scripts/last_games.txt | grep -o \"result: draw ([a-z ]*\" | sort | uniq -c"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/match.py"
+  ],
+  "text": "cp engine_dev.c engine.c && make 2>&1 | grep -v ^cc; cp engine engine_base; cp engine.c engine_pass.c; python3 - <<'E'\ns=open('/tmp/tc_scripts/match.py').read()\ns=s.replace(\"print(g, r, (res or '').replace('\\\\n',' | ')[:120], flush=True)\",\"print(g, r, (res or '').replace('\\\\n',' | ')[:120], 'FINAL', pos, flush=True)\")\nopen('/tmp/tc_scripts/match.py','w').write(s)\nE\ngrep -n FINAL /tmp/tc_scripts/ma"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/match.py"
+  ],
+  "text": "python3 -I /tmp/tc_scripts/match.py ./engine ./engine_base 6 300 55 | grep -i fifty | sed 's/.*FINAL //' | while read -r p; do ./castle board \"$p\"; echo; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/pm.sh",
+   "path /tmp/tc_scripts/last_games.txt"
+  ],
+  "text": "/tmp/tc_scripts/pm.sh ./engine ./engine_base 8 300 8 >/dev/null; grep -i \"fifty\\|enough\" /tmp/tc_scripts/last_games.txt | sed 's/.*FINAL //' | head -6 | while read -r p; do echo \"$p\"; ./castle board \"$p\" | head -9; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt",
+   "path /tmp/tc_scripts/pm.sh"
+  ],
+  "text": "cp engine.c engine_dev.c && python3 - <<'E'\ns=open('engine_dev.c').read()\nold='''            sc[i] = 1000000 + VAL[v] * 16 - (board[FROM(m)] & 7);'''\nnew='''            int at = board[FROM(m)] & 7;\n            sc[i] = 1000000 + VAL[v] * 16 - at;\n            if (at != KING && VAL[at] > VAL[v] + 50 && attacked(TO(m), side ^ 1)) sc[i] = -200000 + VAL[v] * 16 - at;'''\nassert old in s; s=s.replace(old,"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tc_scripts/res.txt"
+  ],
+  "text": "until grep -q \"{\" /tmp/tc_scripts/res.txt 2>/dev/null; do sleep 10; done; cat /tmp/tc_scripts/res.txt"
+ }
+]

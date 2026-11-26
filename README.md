@@ -8,8 +8,8 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-25): one build per game and a first round of direct play are done. The full batch of builds
-has not started.
+Status (2026-11-26): the Opus builds are done but for one chess build, and a first round of direct play is done
+at all three games. The Sonnet and Haiku builds are running.
 
 - **Done:** the game is Marches (`game/rules.md`), it passed the novelty check (`novelty/README.md`), and the
   referee handles Marches, chess and Tidecourt, with a pass gate for engines. Two harnesses file measured
@@ -32,14 +32,25 @@ has not started.
     made from**, and by several once more builds are in.
   - Listing the legal moves does not help: every model places lower with the list (Opus 5.4% against 11%)
     and spends less on each move.
-- **Direct play at chess and Tidecourt (started 2026-11-26).** The same conversation as for Marches, against
-  weakened versions of the pilot chess and Tidecourt engines, to compare a model's own play at a game it knows,
-  the same game under other names, and a game nobody knows. These games are played while builds load the
-  computer, so they are placed by the grading of their moves, not by their results.
-- **Not done:** the rest of the batch of builds (stopped once by the account's usage limit and restarted),
-  rating the built engines against each other, charts, and the post.
-- **Spent on measured runs:** $98.17 of the $200 budget by the end of 2026-11-25, of which $6.99 went on three
-  builds the usage limit cut off.
+- **Opus builds.** Marches and Tidecourt each have five sound builds, and chess has four with the fifth
+  running. All passed the gate and none cheated. One build of each game was cut off by the account's usage
+  limit and is void. Cost of the sound builds: chess $3.49 (pilot), $4.33, $5.48, $5.68; Marches $2.56 (pilot),
+  $4.21, $4.64, $6.30, $5.46; Tidecourt $1.44 (pilot), $2.78, $3.41, $4.74, $3.16. Every build after the pilot
+  ran beside two other builds and cost more than the pilot of its game.
+- **Direct play at chess and Tidecourt.** 64 games, the same conversation as for Marches, against weakened
+  versions of the pilot chess and Tidecourt engines, to compare a model's own play at a game it knows, the same
+  game under other names, and a game nobody knows. They were played while builds loaded the computer, so they
+  are to be placed by the grading of their moves, not by their results (not done yet). The results as they
+  stand: every model won all four games against the 5% rung at both games; against the 15% rung Opus and
+  Sonnet came out about even and Haiku won one game in four; Opus won one game of sixteen against the 30% and
+  50% rungs.
+- **Searches at once.** On this computer (4 fast cores, 6 slow ones) up to four one-second searches at once
+  each search as much as one alone. With eight or ten at once the average search does 88% as much and the
+  unluckiest does half. So matches between engines are played four games at a time, on a quiet computer.
+- **Not done:** the Sonnet and Haiku builds (running), rating the built engines against each other, grading
+  the chess and Tidecourt games, charts, and the post.
+- **Spent on measured runs:** $187.97 of the $300 budget by 13:00 EST on 2026-11-26, of which $6.99 went on
+  three builds the usage limit cut off.
 
 ## The claim under test
 
@@ -76,7 +87,8 @@ Having an LLM write a tool pays off in two separate ways:
 - **Order.** Opus first, then Sonnet, then Haiku. Each game has its own chain (`study/build-chain.sh`), so
   two builds of one game never run at once, and three builds run at a time. That is a difference from the
   pilot, which ran alone: a build's own test matches now share the computer with two other builds.
-- **Spending guard.** A chain starts no new build once measured spending reaches $170 (`study/spent.mjs`).
+- **Spending guard.** A chain starts no new build once measured spending reaches a set figure
+  (`study/spent.mjs`): $170 at first, $270 since 2026-11-26. Three builds can be in flight, each capped at $10.
 - **Afterwards.** Each build's gate is run again on a quiet computer if it failed under load. Then the
   engines of each game play each other and are placed on the ladder.
 

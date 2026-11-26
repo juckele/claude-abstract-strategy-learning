@@ -1,0 +1,604 @@
+Analysis of sampling prof (pid 12321) every 1 millisecond
+Process:         prof [12321]
+Path:            /private/tmp/*/prof
+Load Address:    0x10411c000
+Identifier:      prof
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  zsh [12320]
+Target Type:     live task
+
+Date/Time:       2026-11-26 02:22:46.424 -0500
+Launch Time:     2026-11-26 02:22:45.081 -0500
+OS Version:      macOS 26.6 (25G72)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+----
+
+Call graph:
+    178 Thread_32678169   DispatchQueue_1: com.apple.main-thread  (serial)
+      178 start  (in dyld) + 6992  [0x18065c4e4]
+        178 main  (in prof) + 3744  [0x10411d438]  engine.c:970
+          111 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          + 60 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! 45 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : 39 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | 35 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + 29 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + ! 26 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + ! : 25 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + ! : | 25 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! : | + ! : |   25 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! : | + ! : |     25 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! : | + ! : |       25 qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+          + ! : | + ! : |         16 gen  (in prof) + 204  [0x10411df10]  engine.c:112
+          + ! : | + ! : |         9 gen  (in prof) + 868  [0x10411e1a8]  engine.c:163
+          + ! : | + ! : 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          + ! : | + ! :   1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! : | + ! :     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! : | + ! :       1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          + ! : | + ! :         1 evaluate  (in prof) + 844  [0x10411f448]  engine.c:0
+          + ! : | + ! 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + ! : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + ! : | 1 qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+          + ! : | + ! : |   1 gen  (in prof) + 1380  [0x10411e3a8]  engine.c:182
+          + ! : | + ! : 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | + ! :   1 evaluate  (in prof) + 1096  [0x10411f544]  engine.c:389
+          + ! : | + ! 1 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          + ! : | + !   1 attacked  (in prof) + 772  [0x10411ebd8]  engine.c:88
+          + ! : | + 4 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | + ! 4 evaluate  (in prof) + 1096  [0x10411f544]  engine.c:389
+          + ! : | + 2 search  (in prof) + 984  [0x104120b18]  engine.c:695
+          + ! : | +   1 score_move  (in prof) + 68  [0x1041201a4]  engine.c:0
+          + ! : | +   1 score_move  (in prof) + 996  [0x104120544]  engine.c:581
+          + ! : | 3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + ! 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + ! : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + ! :   1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | + ! :     1 evaluate  (in prof) + 152  [0x10411f194]  engine.c:338
+          + ! : | + ! 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | + !   1 evaluate  (in prof) + 364  [0x10411f268]  engine.c:349
+          + ! : | + 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | +   1 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          + ! : | +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | +       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | +         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! : | +           1 qsearch  (in prof) + 344  [0x10411ed88]  engine.c:612
+          + ! : | +             1 score_move  (in prof) + 936  [0x104120508]  engine.c:581
+          + ! : | 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : |   1 evaluate  (in prof) + 1872  [0x10411f84c]  engine.c:405
+          + ! : 4 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | 4 evaluate  (in prof) + 1140  [0x10411f570]  engine.c:389
+          + ! : 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :   + 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :   +   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :   +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :   +       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :   +         1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :   +           1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :   +             1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+          + ! :   +               1 attacked  (in prof) + 788  [0x10411ebe8]  engine.c:92
+          + ! :   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :       1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! :         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! :           1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          + ! :             1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          + ! :               1 evaluate  (in prof) + 172  [0x10411f1a8]  engine.c:340
+          + ! 9 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : 5 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | 3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + ! 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | + ! : 1 evaluate  (in prof) + 172  [0x10411f1a8]  engine.c:340
+          + ! : | + ! 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + !   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | + !     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | + !       1 score_move  (in prof) + 1452  [0x10412070c]  engine.c:587
+          + ! : | + 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | +   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! : | +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! : | +       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : | +         1 evaluate  (in prof) + 152  [0x10411f194]  engine.c:338
+          + ! : | 2 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! : |   2 evaluate  (in prof) + 172  [0x10411f1a8]  engine.c:340
+          + ! : 4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :   4 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :     3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + ! :     + 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + ! :     + ! 1 search  (in prof) + 712  [0x104120a08]  engine.c:0
+          + ! :     + ! 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! :     + !   1 evaluate  (in prof) + 1084  [0x10411f538]  engine.c:389
+          + ! :     + 1 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          + ! :     +   1 attacked  (in prof) + 772  [0x10411ebd8]  engine.c:88
+          + ! :     1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + ! :       1 evaluate  (in prof) + 364  [0x10411f268]  engine.c:349
+          + ! 6 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          + !   4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   | 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   | + 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   | +   2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   | +     2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   | +       2 search  (in prof) + 1328  [0x104120c70]  engine.c:698
+          + !   | 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !   |   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   |   ! 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !   |   !   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !   |   !     1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+          + !   |   !       1 attacked  (in prof) + 856  [0x10411ec2c]  engine.c:104
+          + !   |   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !   |     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !   |       1 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          + !   |         1 attacked  (in prof) + 256  [0x10411e9d4]  engine.c:83
+          + !   2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !     + 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !     +   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !     +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !     +       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          + !     +         1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !     +           1 search  (in prof) + 1328  [0x104120c70]  engine.c:698
+          + !     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !       1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          + !         1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          + !           1 evaluate  (in prof) + 164  [0x10411f1a0]  engine.c:339
+          + 51 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   38 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : 22 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | 16 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | + 12 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! 6 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   : | + ! : 2 evaluate  (in prof) + 1872  [0x10411f84c]  engine.c:405
+          +   : | + ! : 1 evaluate  (in prof) + 340  [0x10411f250]  engine.c:347
+          +   : | + ! : 1 evaluate  (in prof) + 356  [0x10411f260]  engine.c:348
+          +   : | + ! : 1 evaluate  (in prof) + 364  [0x10411f268]  engine.c:349
+          +   : | + ! : 1 evaluate  (in prof) + 480  [0x10411f2dc]  engine.c:356
+          +   : | + ! 3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | + ! : 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! : | 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | + ! : | + 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! : | +   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | + ! : | +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! : | +       1 search  (in prof) + 1192  [0x104120be8]  engine.c:698
+          +   : | + ! : | 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +   : | + ! : |   1 qsearch  (in prof) + 432  [0x10411ede0]  engine.c:0
+          +   : | + ! : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | + ! :   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! :     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | + ! :       1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | + ! :         1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   : | + ! :           1 evaluate  (in prof) + 188  [0x10411f1b8]  engine.c:342
+          +   : | + ! 2 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +   : | + ! : 1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | + ! : | 1 qsearch  (in prof) + 420  [0x10411edd4]  engine.c:623
+          +   : | + ! : |   1 attacked  (in prof) + 112  [0x10411e944]  engine.c:73
+          +   : | + ! : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! :   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + ! :     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | + ! :       1 qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+          +   : | + ! :         1 gen  (in prof) + 320  [0x10411df84]  engine.c:152
+          +   : | + ! 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + !   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | + !     1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   : | + !       1 evaluate  (in prof) + 2348  [0x10411fa28]  engine.c:382
+          +   : | + 4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   : | 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   : |   1 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          +   : | +   : |     1 attacked  (in prof) + 400  [0x10411ea64]  engine.c:83
+          +   : | +   : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | +   :   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   :     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | +   :       1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +   :         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +   :           1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   : | +   :             1 evaluate  (in prof) + 364  [0x10411f268]  engine.c:349
+          +   : | +   1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   : | +   : 1 evaluate  (in prof) + 2296  [0x10411f9f4]  engine.c:379
+          +   : | +   1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +   : | +     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +       1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +           1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +             1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   : | +               1 evaluate  (in prof) + 1372  [0x10411f658]  engine.c:417
+          +   : | 3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | + 3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   ! 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +   : | +   ! : 1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +   ! :   1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +   ! :     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +   ! :       1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   : | +   ! :         1 evaluate  (in prof) + 336  [0x10411f24c]  engine.c:348
+          +   : | +   ! 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | +   !   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   !     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   !       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   !         1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   !           1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   !             1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +   !               1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   : | +   !                 1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   : | +   !                   1 evaluate  (in prof) + 340  [0x10411f250]  engine.c:347
+          +   : | +   1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+          +   : | +     1 attacked  (in prof) + 756  [0x10411ebc8]  engine.c:0
+          +   : | 2 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          +   : | + 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | +   2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +     ! 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   : | +     !   1 qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+          +   : | +     !     1 gen  (in prof) + 756  [0x10411e138]  engine.c:158
+          +   : | +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : | +       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   : | +         1 evaluate  (in prof) + 1084  [0x10411f538]  engine.c:389
+          +   : | 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +   : |   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   : |     1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   : |       1 evaluate  (in prof) + 2856  [0x10411fc24]  engine.c:397
+          +   : 16 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   8 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + 5 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + ! 4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + ! : 1 score_move  (in prof) + 1444  [0x104120704]  engine.c:587
+          +   :   + ! : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + ! : | 1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   :   + ! : |   1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   :   + ! : |     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+          +   :   + ! : |       1 qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+          +   :   + ! : |         1 gen  (in prof) + 896  [0x10411e1c4]  engine.c:0
+          +   :   + ! : 1 search  (in prof) + 1328  [0x104120c70]  engine.c:698
+          +   :   + ! : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + ! :   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + ! :     1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+          +   :   + ! :       1 attacked  (in prof) + 228  [0x10411e9b8]  engine.c:85
+          +   :   + ! 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   :   + !   1 evaluate  (in prof) + 340  [0x10411f250]  engine.c:347
+          +   :   + 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + ! 1 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          +   :   + !   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + !     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + !       1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   :   + !         1 evaluate  (in prof) + 188  [0x10411f1b8]  engine.c:342
+          +   :   + 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   :   + ! 1 evaluate  (in prof) + 356  [0x10411f260]  engine.c:348
+          +   :   + 1 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          +   :   +   1 attacked  (in prof) + 772  [0x10411ebd8]  engine.c:88
+          +   :   5 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          +   :   + 3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + ! 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + ! : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + ! : | 1 search  (in prof) + 936  [0x104120ae8]  engine.c:694
+          +   :   + ! : |   1 gen  (in prof) + 1576  [0x10411e46c]  engine.c:175
+          +   :   + ! : |     1 attacked  (in prof) + 772  [0x10411ebd8]  engine.c:88
+          +   :   + ! : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + ! :   1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+          +   :   + ! :     1 evaluate  (in prof) + 152  [0x10411f194]  engine.c:338
+          +   :   + ! 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + !   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   + !     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   + !       1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   :   + !         1 evaluate  (in prof) + 600  [0x10411f354]  engine.c:357
+          +   :   + 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   +   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   +   : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   +   :   1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+          +   :   +   :     1 attacked  (in prof) + 88  [0x10411e92c]  engine.c:72
+          +   :   +   1 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          +   :   +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :   +       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   +         1 search  (in prof) + 1324  [0x104120c6c]  engine.c:698
+          +   :   3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :     3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :       3 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+          +   :         3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :           3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :             2 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+          +   :             ! 1 evaluate  (in prof) + 356  [0x10411f260]  engine.c:348
+          +   :             ! 1 evaluate  (in prof) + 796  [0x10411f418]  engine.c:364
+          +   :             1 qsearch  (in prof) + 344  [0x10411ed88]  engine.c:612
+          +   :               1 score_move  (in prof) + 1052  [0x10412057c]  engine.c:581
+          +   10 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +   : 10 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :   10 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +   :     6 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          +   :     | 6 attacked  (in prof) + 672  [0x10411eb74]  engine.c:83
+          +   :     4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +   :       3 qsearch  (in prof) + 432  [0x10411ede0]  engine.c:0
+          +   :       1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+          +   :         1 attacked  (in prof) + 788  [0x10411ebe8]  engine.c:92
+          +   3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +     3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +       2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +       | 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +       |   2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +       |     2 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+          +       |       2 qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+          +       |         2 gen  (in prof) + 232  [0x10411df2c]  engine.c:115
+          +       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +         1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +           1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +             1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+          +               1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+          +                 1 search  (in prof) + 1388  [0x104120cac]  engine.c:703
+          +                   1 attacked  (in prof) + 480  [0x10411eab4]  engine.c:84
+          67 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            37 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            ! 37 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   34 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : 32 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | 23 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + 22 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + ! 21 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : | + ! : 21 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + ! :   21 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + ! :     21 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + ! :       21 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : | + ! :         21 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + ! :           21 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : | + ! :             21 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + ! :               21 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+            !   : | + ! :                 21 evaluate  (in prof) + 1096  [0x10411f544]  engine.c:389
+            !   : | + ! 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + !   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | + !     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : | + !       1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+            !   : | + !         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+            !   : | + !           1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+            !   : | + !             1 qsearch  (in prof) + 328  [0x10411ed78]  engine.c:612
+            !   : | + 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+            !   : | +   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | +     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | +       1 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+            !   : | +         1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : | +           1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : | +             1 evaluate  (in prof) + 1816  [0x10411f814]  engine.c:405
+            !   : | 9 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   6 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   ! 3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   ! : 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   ! : | 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   ! : |   2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   ! : |     2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   ! : |       2 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : |   ! : |         2 evaluate  (in prof) + 356  [0x10411f260]  engine.c:348
+            !   : |   ! : 1 search  (in prof) + 1736  [0x104120e08]  engine.c:721
+            !   : |   ! :   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   ! :     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   ! :       1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   ! :         1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : |   ! :           1 evaluate  (in prof) + 600  [0x10411f354]  engine.c:357
+            !   : |   ! 3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   !   3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   !     3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   !       2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   !       | 1 search  (in prof) + 1324  [0x104120c6c]  engine.c:698
+            !   : |   !       | 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   !       |   1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : |   !       |     1 evaluate  (in prof) + 2348  [0x10411fa28]  engine.c:382
+            !   : |   !       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : |   !         1 evaluate  (in prof) + 164  [0x10411f1a0]  engine.c:339
+            !   : |   2 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+            !   : |   ! 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : |   ! : 1 evaluate  (in prof) + 468  [0x10411f2d0]  engine.c:356
+            !   : |   ! 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   !   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   !     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   !       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   !         1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |   !           1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   : |   !             1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+            !   : |   !               1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+            !   : |   !                 1 qsearch  (in prof) + 344  [0x10411ed88]  engine.c:612
+            !   : |   !                   1 score_move  (in prof) + 1428  [0x1041206f4]  engine.c:587
+            !   : |   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   : |       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   : |         1 evaluate  (in prof) + 984  [0x10411f4d4]  engine.c:405
+            !   : 2 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+            !   :   2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   :     2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !   :       2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !   :         2 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !   :           2 evaluate  (in prof) + 2324  [0x10411fa10]  engine.c:381
+            !   3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !     2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+            !     | 2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !     |   2 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+            !     |     2 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !     |       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !     |       + 1 evaluate  (in prof) + 732  [0x10411f3d8]  engine.c:0
+            !     |       1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !     |         1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+            !     |           1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+            !     |             1 attacked  (in prof) + 296  [0x10411e9fc]  engine.c:85
+            !     1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+            !       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+            !         1 evaluate  (in prof) + 500  [0x10411f2f0]  engine.c:357
+            30 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              22 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : 12 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | 11 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + 9 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! 4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! : 3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! : | 3 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! : |   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! : |   + 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! : |   +   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! : |   +     1 search  (in prof) + 984  [0x104120b18]  engine.c:695
+              : | + ! : |   +       1 score_move  (in prof) + 200  [0x104120228]  engine.c:581
+              : | + ! : |   +         1 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x180a31414]
+              : | + ! : |   1 search  (in prof) + 984  [0x104120b18]  engine.c:695
+              : | + ! : |   + 1 score_move  (in prof) + 936  [0x104120508]  engine.c:581
+              : | + ! : |   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! : |     1 qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+              : | + ! : |       1 evaluate  (in prof) + 340  [0x10411f250]  engine.c:347
+              : | + ! : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! :   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! :     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! :       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! :         1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! :           1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              : | + ! :             1 evaluate  (in prof) + 468  [0x10411f2d0]  engine.c:356
+              : | + ! 4 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              : | + ! : 2 search  (in prof) + 1228  [0x104120c0c]  engine.c:700
+              : | + ! : | 2 make  (in prof) + 544  [0x10411e754]  engine.c:222
+              : | + ! : 1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! : | 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! : |   1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              : | + ! : |     1 evaluate  (in prof) + 364  [0x10411f268]  engine.c:349
+              : | + ! : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | + ! :   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | + ! :     1 search  (in prof) + 1352  [0x104120c88]  engine.c:698
+              : | + ! 1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              : | + !   1 evaluate  (in prof) + 356  [0x10411f260]  engine.c:348
+              : | + 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | +   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : | +   : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | +   :   1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              : | +   :     1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+              : | +   :       1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+              : | +   :         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+              : | +   :           1 qsearch  (in prof) + 420  [0x10411edd4]  engine.c:623
+              : | +   :             1 attacked  (in prof) + 788  [0x10411ebe8]  engine.c:92
+              : | +   1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              : | +     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              : | +       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              : | +         1 evaluate  (in prof) + 172  [0x10411f1a8]  engine.c:340
+              : | 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              : |   1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : |     1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              : |       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              : |         1 qsearch  (in prof) + 344  [0x10411ed88]  engine.c:612
+              : |           1 score_move  (in prof) + 176  [0x104120210]  engine.c:581
+              : 10 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :   6 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              :   + 5 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :   + ! 5 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :   + !   5 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :   + !     4 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              :   + !     : 1 evaluate  (in prof) + 164  [0x10411f1a0]  engine.c:339
+              :   + !     : 1 evaluate  (in prof) + 172  [0x10411f1a8]  engine.c:340
+              :   + !     : 1 evaluate  (in prof) + 2376  [0x10411fa44]  engine.c:383
+              :   + !     : 1 evaluate  (in prof) + 1084  [0x10411f538]  engine.c:389
+              :   + !     1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              :   + !       1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+              :   + !         1 qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+              :   + !           1 qsearch  (in prof) + 344  [0x10411ed88]  engine.c:612
+              :   + !             1 score_move  (in prof) + 172  [0x10412020c]  engine.c:581
+              :   + 1 search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+              :   +   1 attacked  (in prof) + 772  [0x10411ebd8]  engine.c:88
+              :   4 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :     3 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :     ! 2 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :     ! : 1 search  (in prof) + 984  [0x104120b18]  engine.c:695
+              :     ! : | 1 score_move  (in prof) + 1392  [0x1041206d0]  engine.c:581
+              :     ! : |   1 _platform_memmove  (in libsystem_platform.dylib) + 180  [0x180a31414]
+              :     ! : 1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :     ! :   1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              :     ! :     1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :     ! :       1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              :     ! :         1 evaluate  (in prof) + 336  [0x10411f24c]  engine.c:348
+              :     ! 1 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              :     !   1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :     !     1 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              :     !       1 evaluate  (in prof) + 372  [0x10411f270]  engine.c:0
+              :     1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :       1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :         1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :           1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :             1 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :               1 search  (in prof) + 1784  [0x104120e38]  engine.c:0
+              :                 1 search  (in prof) + 1704  [0x104120de8]  engine.c:721
+              7 search  (in prof) + 2024  [0x104120f28]  engine.c:683
+              : 7 search  (in prof) + 1696  [0x104120de0]  engine.c:720
+              :   7 search  (in prof) + 884  [0x104120ab4]  engine.c:677
+              :     2 evaluate  (in prof) + 88  [0x10411f154]  engine.c:335
+              :     2 evaluate  (in prof) + 152  [0x10411f194]  engine.c:338
+              :     1 evaluate  (in prof) + 844  [0x10411f448]  engine.c:0
+              :     1 evaluate  (in prof) + 480  [0x10411f2dc]  engine.c:356
+              :     1 evaluate  (in prof) + 1084  [0x10411f538]  engine.c:389
+              1 search  (in prof) + 936  [0x104120ae8]  engine.c:694
+                1 gen  (in prof) + 848  [0x10411e194]  engine.c:164
+
+Total number in stack (recursive counted multiple, when >=5):
+        131       search  (in prof) + 1784  [0x104120e38]  engine.c:0
+        105       search  (in prof) + 1696  [0x104120de0]  engine.c:720
+        37       search  (in prof) + 884  [0x104120ab4]  engine.c:677
+        35       qsearch  (in prof) + 688  [0x10411eee0]  engine.c:625
+        25       search  (in prof) + 2024  [0x104120f28]  engine.c:683
+        13       qsearch  (in prof) + 268  [0x10411ed3c]  engine.c:605
+        9       search  (in prof) + 1736  [0x104120e08]  engine.c:721
+        8       evaluate  (in prof) + 0  [0x10411f0fc]  engine.c:389
+        8       search  (in prof) + 1260  [0x104120c2c]  engine.c:701
+        7       evaluate  (in prof) + 0  [0x10411f0fc]  engine.c:348
+        7       search  (in prof) + 0  [0x104120740]  engine.c:698
+        7       search  (in prof) + 1388  [0x104120cac]  engine.c:703
+        6       qsearch  (in prof) + 300  [0x10411ed5c]  engine.c:611
+        6       score_move  (in prof) + 0  [0x104120160]  engine.c:581
+        5       attacked  (in prof) + 0  [0x10411e8d4]  engine.c:88
+        5       evaluate  (in prof) + 0  [0x10411f0fc]  engine.c:340
+        5       evaluate  (in prof) + 0  [0x10411f0fc]  engine.c:349
+        5       qsearch  (in prof) + 344  [0x10411ed88]  engine.c:612
+
+Sort by top of stack, same collapsed (when >= 5):
+        evaluate  (in prof)        94
+        gen  (in prof)        32
+        attacked  (in prof)        23
+        score_move  (in prof)        10
+        search  (in prof)        10
+        qsearch  (in prof)        5
+
+Binary Images:
+       0x10411c000 -        0x104121c97 +prof (0) <8FAAF77E-715E-3536-B479-AC014352B0D2> /tmp/*/prof
+       0x1805b4000 -        0x180606b4b  libobjc.A.dylib (951.7) <40277974-D20C-3EC8-B25C-43AE30D8CC60> /usr/lib/libobjc.A.dylib
+       0x180607000 -        0x18063bd58  libdyld.dylib (1387) <634959D0-592E-349C-B549-B91F2FF09858> /usr/lib/system/libdyld.dylib
+       0x18063c000 -        0x1806ef4ff  dyld (1.0.0 - 1387) <DF42DD9D-AD11-33A7-8849-9AD5DF30A274> /usr/lib/dyld
+       0x1806f0000 -        0x1806f3228  libsystem_blocks.dylib (96) <A712B95E-BCEE-3F12-9F9B-58E6C2060E53> /usr/lib/system/libsystem_blocks.dylib
+       0x1806f4000 -        0x18074855f  libxpc.dylib (3102.160.5) <40BBE226-77D4-332E-9DA8-F0B5BACFB86D> /usr/lib/system/libxpc.dylib
+       0x180749000 -        0x1807699ff  libsystem_trace.dylib (1861.160.4) <E043667E-AD01-3228-837F-A381F32F2B30> /usr/lib/system/libsystem_trace.dylib
+       0x18076a000 -        0x1808185f7  libcorecrypto.dylib (1922.160.10) <D54389FC-4078-370D-A863-9FEF16E00DFD> /usr/lib/system/libcorecrypto.dylib
+       0x180819000 -        0x180869257  libsystem_malloc.dylib (812.160.5) <971CDCFE-4D20-300E-A1D6-EC8672FDD258> /usr/lib/system/libsystem_malloc.dylib
+       0x18086a000 -        0x1808b123f  libdispatch.dylib (1542.160.2) <243E06A0-7BFF-3C3F-8A9B-D7732729B361> /usr/lib/system/libdispatch.dylib
+       0x1808b2000 -        0x1808b4ffb  libsystem_featureflags.dylib (103) <5E7CDBD5-44AB-34C0-A0F5-FC72F6116CDC> /usr/lib/system/libsystem_featureflags.dylib
+       0x1808b5000 -        0x1809361e7  libsystem_c.dylib (1752.160.4) <FDC4E366-5C14-3A1E-BC35-D933D28CDCF3> /usr/lib/system/libsystem_c.dylib
+       0x180937000 -        0x1809c7ae7  libc++.1.dylib (2100.43) <C6DC2145-7B94-3E01-ADE5-96A6C2D078BC> /usr/lib/libc++.1.dylib
+       0x1809c8000 -        0x1809e275f  libc++abi.dylib (2100.43) <DDE77B06-5E25-380B-85B7-BA1A27D09021> /usr/lib/libc++abi.dylib
+       0x1809e3000 -        0x180a202e7  libsystem_kernel.dylib (12377.161.13) <7CFB3A10-ADB2-32C4-99B5-922A111B3224> /usr/lib/system/libsystem_kernel.dylib
+       0x180a21000 -        0x180a2db3b  libsystem_pthread.dylib (539.100.4) <12342372-0084-37A5-9EA6-2E4DC940C685> /usr/lib/system/libsystem_pthread.dylib
+       0x180a2e000 -        0x180a36963  libsystem_platform.dylib (375.120.2) <4C6BD0FE-25F2-38D8-BE5C-24DAC1DEDCFB> /usr/lib/system/libsystem_platform.dylib
+       0x180a37000 -        0x180a666eb  libsystem_info.dylib (600) <7402662E-F235-3F48-BB65-F64C8CF0F2BB> /usr/lib/system/libsystem_info.dylib
+       0x184a04000 -        0x184a0de5f  libsystem_darwin.dylib (1752.160.4) <A095E4FE-0EE1-34DF-B00A-7D349FBC55E0> /usr/lib/system/libsystem_darwin.dylib
+       0x184e6f000 -        0x184e811b6  libsystem_notify.dylib (348.160.3) <F9B1BAFF-4D09-3A1F-839B-189C21EB5FBB> /usr/lib/system/libsystem_notify.dylib
+       0x187140000 -        0x18715af7b  libsystem_networkextension.dylib (2226.160.6) <01D14A9E-16DC-372C-8AA8-CC7AD39E797F> /usr/lib/system/libsystem_networkextension.dylib
+       0x1871dd000 -        0x1871f4fdf  libsystem_asl.dylib (406) <FF57F6FA-F3A1-343D-815D-57B769D31445> /usr/lib/system/libsystem_asl.dylib
+       0x188d96000 -        0x188d9e387  libsystem_symptoms.dylib (2169.160.3) <CE07A0DF-31B6-3528-B7CE-91CAD89AA519> /usr/lib/system/libsystem_symptoms.dylib
+       0x18d03b000 -        0x18d0735b7  libsystem_containermanager.dylib (725.160.3) <2E14025A-52C2-361D-8A8F-5DD45825A2C9> /usr/lib/system/libsystem_containermanager.dylib
+       0x18e44d000 -        0x18e4515d7  libsystem_configuration.dylib (1405.160.3) <A14ED142-2F56-33A6-A23C-EEB8417DC90E> /usr/lib/system/libsystem_configuration.dylib
+       0x18e452000 -        0x18e45899f  libsystem_sandbox.dylib (2680.160.6) <6592D3CE-38C6-3C08-9EA5-75D64F37993F> /usr/lib/system/libsystem_sandbox.dylib
+       0x18faad000 -        0x18fab01fb  libquarantine.dylib (196.160.2) <78C5B827-8152-358D-90E9-B02F02A68B17> /usr/lib/system/libquarantine.dylib
+       0x19024c000 -        0x190252d03  libsystem_coreservices.dylib (191.5.1) <F335DA14-69E8-336E-85A3-11EE239255F0> /usr/lib/system/libsystem_coreservices.dylib
+       0x1907db000 -        0x190818a77  libsystem_m.dylib (3312.100.1) <3739A40F-2C17-3503-92D6-098141E56E89> /usr/lib/system/libsystem_m.dylib
+       0x19081a000 -        0x19081d527  libmacho.dylib (1387) <3E43AF47-AD89-3BB4-82B9-A9533F4334DF> /usr/lib/system/libmacho.dylib
+       0x190837000 -        0x1908443a7  libcommonCrypto.dylib (600035) <72D94140-1281-3886-971B-37C810403C03> /usr/lib/system/libcommonCrypto.dylib
+       0x190845000 -        0x19084eca3  libunwind.dylib (2100.2) <B21A1015-83D4-31D8-BA41-88688962D9A6> /usr/lib/system/libunwind.dylib
+       0x190857000 -        0x190861bef  libcopyfile.dylib (240.160.2.0.1) <58F425CF-7D4F-34FD-9620-706A2A7F8BDC> /usr/lib/system/libcopyfile.dylib
+       0x190862000 -        0x190865987  libcompiler_rt.dylib (103.3) <D60A9B54-A909-3FD5-93B9-3F38BE0A2BE8> /usr/lib/system/libcompiler_rt.dylib
+       0x190866000 -        0x19086a78b  libsystem_collections.dylib (1752.160.4) <BDA28F78-F479-3C22-B9C7-4ABCB6801592> /usr/lib/system/libsystem_collections.dylib
+       0x19086b000 -        0x19086e4cf  libsystem_secinit.dylib (168.100.7) <C85AF062-AA9B-35BB-904C-C055B2C21602> /usr/lib/system/libsystem_secinit.dylib
+       0x19086f000 -        0x190871bf7  libremovefile.dylib (85.100.6) <DA9C2B48-7A9C-32EA-888D-6C7AEB5250E6> /usr/lib/system/libremovefile.dylib
+       0x190872000 -        0x190872f27  libkeymgr.dylib (31) <18EFA1CE-C535-3EAC-BC2C-7955593B7382> /usr/lib/system/libkeymgr.dylib
+       0x190873000 -        0x19087be37  libsystem_dnssd.dylib (2881.160.4) <2C4C3043-008E-3BD8-BC29-AB9AD235DBA9> /usr/lib/system/libsystem_dnssd.dylib
+       0x19087c000 -        0x19088109b  libcache.dylib (95) <EA7C2E0B-52BF-3D45-9A33-38F54A535452> /usr/lib/system/libcache.dylib
+       0x190882000 -        0x190883ce3  libSystem.B.dylib (1356) <4CC4CAD6-45A6-361E-9343-DE636A0B5C02> /usr/lib/libSystem.B.dylib
+       0x28482b000 -        0x284832349  libRosetta.dylib (367.9) <F41D814B-FE1F-311A-A778-5F0699628188> /usr/lib/libRosetta.dylib
+       0x28643e000 -        0x286441a4b  libsystem_darwindirectory.dylib (122) <6C03D78B-BFAB-3C7A-B713-50881791EE08> /usr/lib/system/libsystem_darwindirectory.dylib
+       0x286442000 -        0x28644c39b  libsystem_eligibility.dylib (319.160.17) <A279E124-8499-3FFC-A788-655070028F97> /usr/lib/system/libsystem_eligibility.dylib
+       0x28644d000 -        0x28645488b  libsystem_sanitizers.dylib (26.1) <C92FAEE5-DAED-3340-96B3-0C42B005ADF9> /usr/lib/system/libsystem_sanitizers.dylib
+       0x286455000 -        0x286455bb7  libsystem_trial.dylib (474.2.18.2) <2FF186A6-F448-38CD-9A30-8B5B1AEFCA10> /usr/lib/system/libsystem_trial.dylib

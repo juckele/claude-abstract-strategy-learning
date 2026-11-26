@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 1111372,
+ "stop_reason": "end_turn",
+ "session_id": "eb16aaf5-69d9-47af-8f2b-b943024cc6a2",
+ "total_cost_usd": 4.739010200000003,
+ "usage": {
+  "input_tokens": 188,
+  "cache_creation_input_tokens": 135964,
+  "cache_read_input_tokens": 8532431,
+  "output_tokens": 97203,
+  "output_tokens_details": {
+   "thinking_tokens": 30528
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 135964,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1567,
+    "cache_read_input_tokens": 141897,
+    "cache_creation_input_tokens": 851,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 851
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 188,
+   "outputTokens": 97203,
+   "cacheReadInputTokens": 8532431,
+   "cacheCreationInputTokens": 135964,
+   "webSearchRequests": 0,
+   "costUSD": 4.739010200000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 30528,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 135964,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 94,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've built the engine and it passes the full `./castle check`: all 20 games won with no faults, every analysis read correctly, and the first analysis line matched the move played in 56 of 60 positions (45 needed). Two of the 1,200 answers ran a little over 1000 ms (the slowest took 1087 ms). That's well short of the cut-off, but they're reported as slow.\n\nThe engine is a single C17 file, `engine.c`, and `make` builds `./engine`.\n\n**Move generation.** The engine stores the board as bitboards and checks each move by playing it and rejecting it if it leaves your Leviathan snared. It agreed with `./castle legal` on all of about 4,000 positions from random games, including sheltering, wake bites and growing up.\n\n**Search.**\n- **Core:** an alpha-beta search with principal-variation windows that deepens one ply at a time. It uses a 16 MB position table and stops the next ply when it predicts that ply won't finish in time.\n- **Pruning and ordering:** it skips or shallows unpromising moves and replies in several standard ways. Captures are ranked by whether they win or lose material, and good quiet moves are remembered and tried first.\n- **Captures at the end:** it keeps following captures until the position is quiet, skipping captures that lose material. When the Leviathan is snared it looks at every reply.\n- **Draws:** it scores repeats within its own search, the fifty-turn rule, too little material to win, and having no move without being snared as draws.\n\n**How `move` and `analyze` differ.**\n- **`move`:** uses the whole time to find the single best move. Testing exact scores for every move inside the main search cost a lot of strength (the version without them scored 18.5 of 24 games against it).\n- **`analyze`:** spends about 55% of the time on the same search to choose the best move, which keeps its first line usually matching `move`. It then uses the rest to give every other move a real full-window score, a few plies shallower. Scores are in hundredths of a Minnow, and forced wins are above 30000 and forced losses below -30000.\n- **Agreement:** on 100 test positions the two modes picked the same move 88–92% of the time.\n\n**Evaluation.** It counts material and blends position tables between the opening and the endgame. It also scores:\n- Minnow structure: passed, doubled and isolated Minnows, plus how close each Leviathan is to a passed Minnow in the endgame.\n- How freely each piece can move, and whether a Barge has an open column.\n- Leviathan safety: the Minnows sheltering it and the enemy pieces attacking the cells around it.\n- Having both Eels.\n- In won endgames, pushing the lone Leviathan into a corner, and marking down endgames with no Minnows and only a small lead.\n- The evaluation also shrinks as the fifty-turn counter rises, so a side that is ahead prefers moves that make progress.\n\n**Testing.** I tested each change in self-play matches of 24–100 games, short ones at 150–250 ms a move:\n- **Kept:**\n  - Bitboards: about 1.8 times faster, 37 of 60 games against the earlier version.\n  - The plain search for `move`.\n  - Remembering the best reply to the opponent's last move: 44.5 of 80.\n  - Losing-capture pruning and the improved time control.\n- **Rejected:**\n  - Using the position table in the capture search: 30 of 80.\n  - Pruning harder: 32.5 of 80.\n  - Pruning less: 34.5 of 80.\n- **No measurable gain:** extra evaluation terms, contempt for draws, and a longer `move` search.\n\n**Known weaknesses.**\n- **Repetition:** the engine only sees the current position, so it can't detect repeats of earlier game positions and may walk into a draw by repetition when it is ahead.\n- **Shallower scores:** in `analyze`, the scores for moves other than the best come from a shallower search. Any that came out above the best move's score are lowered to equal it.\n- **`move` and `analyze` can disagree:** they stop on the clock, so the same position can occasionally get a different move from each, roughly 1 time in 10.\n- **Simple evaluation:** the evaluation weights are hand-written, not tuned.\n- **Noisy testing:** the machine was very heavily loaded during testing (load average 40–80 on 10 cores), so the timing figures and the small match results are noisy.\n\n**Extra commands.** I added `./engine legal`, `apply` and `status` as testing helpers. The graded `move` and `analyze` commands don't use them.",
+ "ttft_ms": 93759,
+ "type": "result",
+ "duration_ms": 6755577,
+ "uuid": "af31a0ef-cd5a-4dd6-a251-7cf98a411b23",
+ "ttft_stream_ms": 3107,
+ "time_to_request_ms": 65,
+ "first_content_frame_ms": 3108,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}
