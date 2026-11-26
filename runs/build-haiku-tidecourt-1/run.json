@@ -1,0 +1,72 @@
+{
+ "id": "build-haiku-tidecourt-1",
+ "game": "tidecourt",
+ "model": "haiku",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "324cff0d2037365bc525282ca6e4e271de02f38db1f47d692e4a604317a890b6",
+ "started": "2026-11-26T18:12:45.686Z",
+ "finished": "2026-11-26T18:39:53.691Z",
+ "minutes": 27.1,
+ "session": "201c547f-cb2a-4eaf-aaff-817af077bc54",
+ "exitCode": 0,
+ "costUsd": 0.40143145,
+ "costFromTranscriptUsd": 0.401431,
+ "models": {
+  "claude-haiku-5-5": {
+   "inputTokens": 100,
+   "outputTokens": 114923,
+   "cacheReadInputTokens": 4937371,
+   "cacheCreationInputTokens": 135649,
+   "webSearchRequests": 0,
+   "costUSD": 0.40143145,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 79033,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 135649,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 50,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 50,
+ "checksRunBySession": 5,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 825 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 27,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is in `/tmp/...work/` as `engine.c` and `Makefile`. `make` builds `engine`, and the final build passes `./castle check` with no numbers: 20 of 20 games finished cleanly, 60 of 60 analyses were readable, and 60 of 60 first lines matched the move played (45 needed). The slowest answer was 739 ms against a 1000 ms limit.\n\n**How it works**\n\n- **Search:** iterative-deepening negamax alpha-beta with a transposition table, killer moves, MVV-LVA ordering, and quiescence over captures. The search does a full evasion search when the side to move is in check. A check extension is capped at ply 16.\n- **Analyze:** every legal move is searched to the same depth, using an aspiration window that falls back to a full re-search on failure. Each score is therefore exact at that depth. `move` runs the same analysis and prints the top line, so the two agree.\n- **Budget:** the node budget is 1500 nodes per millisecond, which makes depth depend only on the position. A wall-clock backstop at 0.6× the given time stops the search on a slow machine. In that case `move` and `analyze` can disagree (one of 60 did in an earlier run).\n- **Evaluation:** material (Minnow 100, Crab and Eel 300, Barge 500, Siren 900), a bonus for advanced Minnows, and a penalty for squares next to our Leviathan that the enemy attacks. Forced wins score `31000 - ply` and forced losses the negative of that.\n\n**What I tested**\n\n- Legal move lists, resulting positions, and terminal status against `./castle` over about 9,000 random plies, plus targeted positions for en passant, promotion with and without capture, and sheltering. No mismatches after the fixes; the two remaining differences were malformed positions I wrote.\n- Referee probes to pin down the draw rules. The fifty-turn draw triggers at counter 100. The insufficient-material draw is inferred from probes: no Barge, Siren or Minnow on the board and at most one creature other than a Leviathan.\n- A small engine-vs-engine match between my versions. The games mostly hit the 300-ply cap, so that comparison is weak evidence. I kept the version with the stronger Minnow advancement term because it was ahead on material in those games.\n\n**Known weaknesses**\n\n- The evaluation is simple. There's no mobility term, and the king-danger term is crude.\n- Repetition draws are not detected, because the engine sees only the current position.\n- The sheltering rule is implemented by checking the passed and landing cells with the Leviathan's origin cleared. I inferred that convention and did not confirm it against the referee in a case that depends on it.\n- Scores are exact for the search depth reached (about 5–6 plies at 1000 ms), not for the true game value.\n- Strength against other engines is unmeasured beyond the referee's random player.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 11
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp/tidetest), a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 23 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-haiku-marches-1, build-haiku-marches-2, build-haiku-marches-3, build-opus-chess-6. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

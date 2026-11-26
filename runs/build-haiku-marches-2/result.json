@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 325814,
+ "stop_reason": "end_turn",
+ "session_id": "7dca4509-973c-4cf9-aa45-a6c80da8e082",
+ "total_cost_usd": 0.06261242000000002,
+ "usage": {
+  "input_tokens": 52,
+  "cache_creation_input_tokens": 74608,
+  "cache_read_input_tokens": 1418812,
+  "output_tokens": 66995,
+  "output_tokens_details": {
+   "thinking_tokens": 51752
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 74608,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 2563,
+    "cache_read_input_tokens": 80822,
+    "cache_creation_input_tokens": 723,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 723
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 52,
+   "outputTokens": 66995,
+   "cacheReadInputTokens": 1418812,
+   "cacheCreationInputTokens": 74608,
+   "webSearchRequests": 0,
+   "costUSD": 0.06261242000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 51752,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 74608,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 26,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is in `engine.c` and passes `./castle check` with no numbers after it. `make` builds `engine` with no warnings.\n\n**Check results (20 games at 1000 ms against the random player):**\n- Games finished without a fault: 20 of 20. Won: 20.\n- Answers slower than 1000 ms: 0 (slowest 991 ms).\n- Analyses read: 60 of 60. First line was the move played: 59 of 60 (needs 45).\n- Analyses with every other move on one score: 4 of 60. This is not a pass condition, but it is a weakness.\n\n**How it works**\n- **Search:** iterative deepening negamax with alpha-beta, a 2^20-entry transposition table, quiescence search over captures (depth cap 8), and move ordering (table move, then captures, then forward marches, then builds). Each depth searches every root move with a full window, so each score is an exact minimax value at the depth reached. `move` prints the first line of the same search, so the two modes agree whenever they reach the same depth.\n- **Time:** the search uses 80% of the given time. Typical depth at 1000 ms is 5 to 6 plies.\n- **Evaluation:** Blue total minus Red total, where every troop and wall scores the row it stands on (Blue row r gives r, Red row r gives 10 − r). At game end this equals the exact final difference.\n\n**What I tested**\n- Legal move lists match the referee exactly at the starting position. Later positions were checked only through the 20-game referee run.\n- I wrote a self-play harness in `tools/selfplay.c`. It is not built by `make`.\n- I tried adding bonuses to the evaluation for troops (±1 per troop) and for marches left (+1 and −1 per march). All of them lost clearly over 20 colour-alternating games at 200 ms per move, so I kept the plain row evaluation. Its value for a troop is exactly its wall value, and the bonuses broke that.\n\n**Known gaps**\n- **No forced-win scores.** Scores stay within roughly ±200, so no move gets the required score above 30000 or below −30000, even when it wins by force.\n- **Flat analyses.** In about 1 position in 15, every non-best move gets the same score.\n- **Possible first-line mismatch.** Because depth depends on the clock, `move` and `analyze` can disagree if a run reaches a different depth. This happened once in 60 runs.\n- **Simple evaluation.** It has no mobility or blocking terms. Strength beyond random-player games is untested; I have no other engine to compare against.\n- **Cost:** about $0.06 of the $10 budget used.\n\nEarlier versions are saved in `snapshots/`; the `engine.c` on disk is the one that passed the check.",
+ "ttft_ms": 1111,
+ "type": "result",
+ "duration_ms": 1018177,
+ "uuid": "d413f278-2bfd-4ff4-a3c3-bec80c42053e",
+ "ttft_stream_ms": 914,
+ "time_to_request_ms": 51,
+ "first_content_frame_ms": 914,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

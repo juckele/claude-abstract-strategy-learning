@@ -1,0 +1,59 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work/tests && cat > /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work/tests/harness.c <<'EOF'\n/* Test harness: includes the engine and plays random games with its rules.\n *   harness walk <seed> <games> <maxplies>   prints POS / LEGAL / MOVE lines\n *   harness l"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work && python3 - <<'EOF'\nsrc=open('engine.c').read()\nold=\"\"\"    int snared = attacked(p, p->lev[s], 1 - s);\n    Move lm[MAXMOVES];\n    int n = gen_legal(p, lm);\n    int best;\n    if (!snared) {\n        int stand = eval(p);\n        if (stand >= beta) return stand;\n        if (stand > alpha) alpha = stand;\n   "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "network",
+   "parent folder"
+  ],
+  "text": "cc -std=c17 -O2 -o backup/engine_v1 backup/engine_pass1.c && python3 - <<'EOF'\nsrc=open('engine.c').read()\ndef rep(old,new,cnt=1):\n    global src\n    assert src.count(old)==cnt, (src.count(old), old[:60])\n    src=src.replace(old,new)\n# killers\nrep(\"static TTE *tt;\\n\", \"static TTE *tt;\\nstatic uint32_t killers[128][2];\\n\")\nrep(\"static void score_moves(const Pos *p, const Move *mv, int n, uint32_t t"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work/tests && cat > match.py <<'EOF'\n# Plays engine A (Pearl in even games) against engine B using the referee for rules.\n# usage: match.py <engineA> <engineB> <games> <ms> [start_game_index]\nimport subprocess, sys, urllib.request, urllib.parse, urllib.error\nURL = \"http://127.0.0.1:29959\"\nSTART = \"bceslecb/mm"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work/tests && python3 - <<'EOF'\nsrc=open('match.py').read()\nsrc=src.replace('''    res = \"\"\n    for l in out.splitlines():\n        if l.startswith(\"result:\"): res = l\n    return over, res''','''    res = \"\"\n    for l in out.splitlines():\n        if l.startswith(\"result:\") or \"wins\" in l or \"won\" in l: res = l"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work/tests && python3 - <<'EOF'\nsrc=open('match.py').read()\nsrc=src.replace('if l.startswith(\"result:\") or \"wins\" in l or \"won\" in l: res = l','if l.startswith(\"result:\") or l.startswith(\"winner:\"): res = l')\nopen('match.py','w').write(src)\nEOF\ncd .. && (python3 -I tests/match.py ./engine ./backup/engine_v1 1"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/d549d895-4fa6-4498-b987-b7981aca6a6b/build-haiku-tidecourt-3/work/tests && ./harness walk 11 6 150 | grep \"^POS\" | awk 'NR%7==0' | sed 's/^POS //' > /tmp/timing_positions.txt; wc -l < /tmp/timing_positions.txt; cd .. && python3 - <<'EOF'\nimport subprocess, time\nmx=(0,None); tot=0; n=0\nfor line in open('/tmp/timing_positions.txt'):\n    p=line.strip()\n    t=time.time()\n "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\nsrc=open('engine.c').read()\ndef rep(old,new,cnt=1):\n    global src\n    assert src.count(old)==cnt, (src.count(old), old[:70])\n    src=src.replace(old,new)\nrep(\"static int qsearch(const Pos *p, int alpha, int beta, int ply) {\\n    tick();\\n    if (aborted) return 0;\\n    int s = p->side;\\n\",\n    \"#define QCAP 6\\n\\nstatic int qsearch(const Pos *p, int alpha, int beta, int ply, int "
+ }
+]

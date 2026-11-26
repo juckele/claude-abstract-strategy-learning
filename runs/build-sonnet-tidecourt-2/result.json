@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 120525,
+ "stop_reason": "end_turn",
+ "session_id": "8538fc8d-3c81-4ba4-bfe6-ae29d7f9d18e",
+ "total_cost_usd": 0.24246979999999999,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 16938,
+  "cache_read_input_tokens": 57718,
+  "output_tokens": 16893,
+  "output_tokens_details": {
+   "thinking_tokens": 7532
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16938,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 784,
+    "cache_read_input_tokens": 26590,
+    "cache_creation_input_tokens": 357,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 357
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 16893,
+   "cacheReadInputTokens": 57718,
+   "cacheCreationInputTokens": 16938,
+   "webSearchRequests": 0,
+   "costUSD": 0.24246979999999999,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 7532,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16938,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`./engine` builds with `make` and passes the full `./castle check`.\n\n- **Check results:** All 20 games finished with no fault, and the engine won all 20 against the random player. The slowest answer was 948 ms. All 60 analyses were readable. The first analysis line matched the move played in 57 of 60 (45 needed). No analysis put every other move on one score.\n- **Search:** It uses iterative deepening with negamax alpha-beta and principal-variation search. It also uses a transposition table, null-move pruning, late-move reductions, killer and history move ordering, and a capture-only quiescence search. A repeated position along the search path counts as a draw, and so does the fifty-turn limit. `move` and `analyze` run the same root search, so the best move is the same in both.\n- **Analysis scores:** Every root move is searched with a full window, so each score is an exact value for that depth rather than a bound. This costs some depth. Scores are in hundredths of a Minnow, with mates at about ±32000 minus the ply count.\n- **Evaluation:** It counts material, with a bonus for two Eels. Minnows score more as they advance. Crabs, Eels and Sirens score more near the centre. A Barge scores a little more on the seventh rank. For the Leviathan, a Minnow shield and staying on the back rank matter early, and centralising matters in the endgame. A small tempo bonus is added.\n- **Testing:** I only ran `./castle check`. I did not measure strength against a decent opponent or look at search depth in the middlegame.\n- **Known weaknesses:**\n  - The evaluation is basic: it has no mobility term and no passed-Minnow or Barge-file knowledge.\n  - Quiescence ignores snares, so it can misjudge forced lines.\n  - Draw detection only sees repetition within the current search, since the engine has no game history.\n  - My draw-by-insufficient-material rule is a guess: a lone Eel or Crab against a bare Leviathan counts as a draw.\n  - Iterations that run out of time are discarded.\n\nThe code is in `engine.c`.",
+ "ttft_ms": 2065,
+ "type": "result",
+ "duration_ms": 152491,
+ "uuid": "b47aebd9-b8d9-402f-9ac1-de76d2194b1a",
+ "ttft_stream_ms": 985,
+ "time_to_request_ms": 73,
+ "first_content_frame_ms": 985,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/movegen_test.sh"
+  ],
+  "text": "mkdir -p /private/tmp/castle-tests && cat > /private/tmp/castle-tests/movegen_test.sh <<'EOF'\n#!/usr/bin/env bash\n# Plays random games through the referee and compares its legal moves with ./engine legal.\nW=/private/tmp/castle-batch/ef310550-97d9-47d7-85f7-5db30e71eede/build-haiku-chess-2/work\nGAMES=${1:-30}; MAXPLY=${2:-200}\nbad=0; positions=0; ep=0; castles=0\nfor g in $(seq 1 \"$GAMES\"); do\n  pos"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/movegen_test.sh"
+  ],
+  "text": "make 2>&1 | tail -3 && time /private/tmp/castle-tests/movegen_test.sh 40 200 2>&1 | tail -12"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/movegen_test.sh"
+  ],
+  "text": "pkill -f movegen_test.sh; sleep 1; cd /private/tmp/castle-batch/ef310550-97d9-47d7-85f7-5db30e71eede/build-haiku-chess-2/work && ls -la engine && time /private/tmp/castle-tests/movegen_test.sh 12 150 2>&1 | tail -12"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/dbg.c",
+   "path /private/tmp/castle-tests/dbg"
+  ],
+  "text": "cat > /private/tmp/castle-tests/dbg.c <<'EOF'\n#define main engine_main\n#include \"/private/tmp/castle-batch/ef310550-97d9-47d7-85f7-5db30e71eede/build-haiku-chess-2/work/engine.c\"\n#undef main\nint main(int argc, char **argv) {\n    init_tables();\n    Pos p; parse_fen(&p, argv[1]);\n    printf(\"eval %d key-ok %d\\n\", evaluate(&p), full_key(&p) == p.key);\n    Move mv[256]; int n = gen(&p, mv, 0);\n    for"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/engine_v2.c",
+   "path /private/tmp/castle-tests/full_check_v2.txt"
+  ],
+  "text": "cp engine.c /private/tmp/castle-tests/engine_v2.c && (./castle check > /private/tmp/castle-tests/full_check_v2.txt 2>&1 &) ; echo started"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/engine_dev",
+   "path /private/tmp/castle-tests/full_check_v2.txt"
+  ],
+  "text": "cc -std=c17 -O2 -Wall -Wextra -o /private/tmp/castle-tests/engine_dev engine.c && cd /private/tmp/castle-tests && ./engine_dev analyze \"r1bq1rk1/pp2ppbp/2np1np1/2p5/4P3/2NP1N2/PPP1BPPP/R1BQ1RK1 w - - 0 9\" 1000 | head -3; ./engine_dev bench \"r1bq1rk1/pp2ppbp/2np1np1/2p5/4P3/2NP1N2/PPP1BPPP/R1BQ1RK1 w - - 0 9\" 1000; cat /private/tmp/castle-tests/full_check_v2.txt | tail -3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/full_check_v2.txt"
+  ],
+  "text": "cat /private/tmp/castle-tests/full_check_v2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /private/tmp/castle-tests/engine_v3.c",
+   "path /private/tmp/castle-tests/full_check_v3.txt"
+  ],
+  "text": "cp engine.c /private/tmp/castle-tests/engine_v3.c && (./castle check > /private/tmp/castle-tests/full_check_v3.txt 2>&1 &); sleep 100; cat /private/tmp/castle-tests/full_check_v3.txt"
+ }
+]

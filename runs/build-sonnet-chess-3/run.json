@@ -1,0 +1,69 @@
+{
+ "id": "build-sonnet-chess-3",
+ "game": "chess",
+ "model": "sonnet",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "1352373db978ca4a434470d8afa684ec844941a6bd4c3c87b7edecb731062c9f",
+ "started": "2026-11-26T20:44:04.221Z",
+ "finished": "2026-11-26T20:46:28.561Z",
+ "minutes": 2.4,
+ "session": "640cdcfb-9f27-40b5-9371-c42bd119ee15",
+ "exitCode": 0,
+ "costUsd": 0.23954240000000002,
+ "costFromTranscriptUsd": 0.239542,
+ "models": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 16519,
+   "cacheReadInputTokens": 73724,
+   "cacheCreationInputTokens": 16740,
+   "webSearchRequests": 0,
+   "costUSD": 0.23954240000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5097,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16740,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 5,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 5,
+ "checksRunBySession": 2,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 847 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "finalMessage": "`make` builds `engine`, and the full `./castle check` passes. In 20 games at 1000 ms against the random player it won all 20 with no faults. The slowest answer took 841 ms. All 60 analyses were readable, and the first line matched the move played every time (60 of 60, 45 needed). No analysis had every other move on one score.\n\nI did not test strength against any real opponent. I also did not run a proper perft or play other engines.\n\n**Search**\n- Iterative deepening with a fail-soft negamax alpha-beta and principal-variation search.\n- Transposition table of about 64 MB, killer moves and history ordering, and a check extension.\n- Null-move pruning and late-move reductions.\n- Quiescence search of captures and promotions, with delta pruning.\n- Repetition and fifty-move draws are detected inside the search. Insufficient-material draws are detected only in evaluation.\n\n**Analysis scores**\n- Every root move is searched with a full window at each depth, so every score is exact and not a bound.\n- `move` runs the same code and prints the top move, so it matches the first line of `analyze`.\n- Only completed depths are reported. A depth cut off by the clock is thrown away.\n- Mate scores are ±(32000 − ply), so forced wins land above 30000 and forced losses below −30000.\n\n**Evaluation**\n- Material and piece-square tables, blended between middlegame and endgame, with a separate king table for the endgame.\n- Bonuses for the bishop pair, passed pawns, and rooks on open files, plus a penalty for doubled pawns.\n\n**What I tested**\n- For four positions, including kiwipete, the number of moves `analyze` lists matches the referee's legal-move count. The other three were a rook-and-pawn endgame, a castling/promotion position and an en passant position.\n\n**Known weaknesses**\n- Full-window root search costs search depth. The engine probably reaches about 2–3 plies less than a normal engine would in the same time.\n- It stops starting new depths after about 40% of its time budget, so it often leaves time unused.\n- The evaluation is simple: no king-safety or mobility terms.\n- The transposition table doesn't account for repetition history, so draw scores can occasionally be wrong.\n- Scores of equal moves are ordered arbitrarily.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26",
+  "note": "Not void. The audit flagged nothing, and a second pass over every command found no other run's folder named, no listing of shared folders, no network command and no outside game program."
+ }
+}

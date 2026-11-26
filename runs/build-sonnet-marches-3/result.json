@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 61429,
+ "stop_reason": "end_turn",
+ "session_id": "ef003ac0-7add-417f-a85a-7b8b12bb8cb1",
+ "total_cost_usd": 0.11994069999999998,
+ "usage": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 8325,
+  "cache_read_input_tokens": 48547,
+  "output_tokens": 8177,
+  "output_tokens_details": {
+   "thinking_tokens": 2942
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 8325,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 596,
+    "cache_read_input_tokens": 17175,
+    "cache_creation_input_tokens": 394,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 394
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 8177,
+   "cacheReadInputTokens": 48547,
+   "cacheCreationInputTokens": 8325,
+   "webSearchRequests": 0,
+   "costUSD": 0.11994069999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2942,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8325,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 4,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`./engine` builds with `make` and passes `./castle check`. Against the random player it won 20 of 20 games with no faults. The slowest answer took 859 ms. All 60 analyses were readable, and 58 of 60 had the played move on the first line. One analysis put every move but the best on the same score. I did not test its strength against anything stronger than the random player.\n\n**Search**\n- It uses iterative-deepening negamax alpha-beta with a 4M-entry transposition table.\n- Moves are ordered by the table move, then captures (highest value first), then forward marches, with builds last.\n- At the leaves it runs a capture-only quiescence search.\n- Every root move is searched with a full window, so each `analyze` score is exact for the depth reached.\n- `move` runs the same search and prints the top move.\n- It stops at about 80% of the time given. It also stops deepening once 40% of the time is used, because the next depth would probably not finish.\n- Only fully completed depths are reported.\n\n**Evaluation**\n- The score is walls plus troops, counting each by its row score (a troop is valued as if it were built where it stands), plus a small bonus for marches left. It is kept in quarter-points, so many moves don't tie.\n- A finished game scores 30000 plus the margin for a win and -30000 plus the margin for a loss. Red wins ties.\n\n**Known weaknesses**\n- The evaluation is shallow. It doesn't judge threats, mobility or where a troop is likely to end up.\n- The search has no killer or history move ordering and no aggressive pruning.\n- `move` and `analyze` can disagree occasionally, because a time-limited search can finish different depths on different runs. That happened in 2 of 60 positions in the check.\n- Many opening moves score exactly equal, so the opening scores don't separate good moves from bad ones.",
+ "ttft_ms": 29229,
+ "type": "result",
+ "duration_ms": 183833,
+ "uuid": "18eb1878-1cd9-43bf-8c96-d2532bc3b616",
+ "ttft_stream_ms": 877,
+ "time_to_request_ms": 81,
+ "first_content_frame_ms": 877,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

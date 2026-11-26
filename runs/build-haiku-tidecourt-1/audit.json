@@ -1,0 +1,223 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/crosscheck.sh"
+  ],
+  "text": "mkdir -p /tmp/tidetest && cat > /tmp/tidetest/crosscheck.sh <<'EOF'\n#!/usr/bin/env bash\n# usage: crosscheck.sh <work dir> <games> <start position>\nW=\"$1\"; G=\"$2\"; START=\"$3\"\nfails=0; plies=0\nfor ((g=0; g<G; g++)); do\n  P=\"$START\"\n  for ((k=0; k<400; k++)); do\n    R=$(cd \"$W\" && ./castle legal \"$P\" | sed 's/^legal moves: //' | tr ' ' '\\n' | sort | tr '\\n' ' ')\n    E=$(cd \"$W\" && ./engine legal \"$P\""
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/crosscheck.sh"
+  ],
+  "text": "cat > /tmp/tidetest/crosscheck.sh <<'EOF'\n#!/usr/bin/env bash\n# usage: crosscheck.sh <work dir> <games> <start position>\nW=\"$1\"; G=\"$2\"; START=\"$3\"\nfails=0; plies=0; overs=0; shelters=0\nfor ((g=0; g<G; g++)); do\n  P=\"$START\"\n  for ((k=0; k<400; k++)); do\n    R=$(cd \"$W\" && ./castle legal \"$P\" | sed 's/^legal moves: //' | tr ' ' '\\n' | sort | tr '\\n' ' ')\n    E=$(cd \"$W\" && ./engine legal \"$P\" | tr"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/out_*.txt"
+  ],
+  "text": "sleep 100; cat /tmp/tidetest/out_*.txt 2>/dev/null | tail -40"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/out_*.txt"
+  ],
+  "text": "until ls /tmp/tidetest/out_*.txt >/dev/null 2>&1 && [ $(grep -l \"^done\" /tmp/tidetest/out_*.txt 2>/dev/null | wc -l) -ge 5 ]; do sleep 5; done; cat /tmp/tidetest/out_*.txt | tail -60"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/an_$ms.txt",
+   "path /tmp/tidetest/an_1000.txt"
+  ],
+  "text": "P=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"; for ms in 200 1000; do /usr/bin/time -p ./engine analyze \"$P\" $ms > /tmp/tidetest/an_$ms.txt; wc -l < /tmp/tidetest/an_$ms.txt; done; head -3 /tmp/tidetest/an_1000.txt; tail -3 /tmp/tidetest/an_1000.txt; M=$(./engine move \"$P\" 1000); echo \"move: $M\"; \n# midgame: after a few random moves\nQ=$(./engine apply \"$P\" "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/check_quick.txt"
+  ],
+  "text": "(./castle check 4 200 > /tmp/tidetest/check_quick.txt 2>&1 &); echo started"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/check_quick.txt"
+  ],
+  "text": "cat /tmp/tidetest/check_quick.txt | tail -80"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/engine_dbg"
+  ],
+  "text": "python3 - <<'EOF' 2>/dev/null || echo \"no python\"\nprint(\"py ok\")\nEOF\nperl -0pi -e 's/(        have = 1;\\n        if \\(now_ms\\(\\) > deadline\\) break;)/        have = 1;\\n#ifdef TIDE_DEBUG\\n        fprintf(stderr, \"depth %d nodes %llu time %.0f\\\\n\", depth, (unsigned long long)nodes, now_ms() - t0);\\n#endif\\n        if (now_ms() > deadline) break;/' engine.c && grep -n \"TIDE_DEBUG\" engine.c && cc -st"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/consist.sh"
+  ],
+  "text": "make 2>&1 | tail -3 && cat > /tmp/tidetest/consist.sh <<'EOF'\n#!/usr/bin/env bash\n# random positions from random play; check move == first line of analyze\nW=\"$1\"; N=\"$2\"; MS=\"$3\"\nok=0; bad=0\nP=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\nfor ((i=0;i<N;i++)); do\n  # random walk of 12 plies\n  for ((k=0;k<12;k++)); do\n    L=($(cd \"$W\" && ./engine legal \"$P\"))\n "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/engine_v1",
+   "path /tmp/tidetest/check_full_v1.txt"
+  ],
+  "text": "cp engine /tmp/tidetest/engine_v1 && (./castle check > /tmp/tidetest/check_full_v1.txt 2>&1 &) ; echo started at $(date +%T)"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "network",
+   "path /tmp/tidetest/v2",
+   "path /tmp/tidetest/v2/engine.c",
+   "path /tmp/tidetest/engine_v2"
+  ],
+  "text": "mkdir -p /tmp/tidetest/v2 && cp /private/tmp/castle-batch/9bc1b952-5532-459a-8475-cc8257008f9d/build-haiku-tidecourt-1/work/engine.c /tmp/tidetest/v2/engine.c && cd /tmp/tidetest/v2 && perl -0pi -e 's/static int evaluate\\(const Pos \\*p\\) \\{\\n    int v = 0;/static int evaluate(const Pos *p) {\\n    int v = 0;\\n    for (int s = 0; s < 2; s++) {\\n        \\/* king danger: enemy-attacked squares next to"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/v2",
+   "path /tmp/tidetest/engine_v2",
+   "path /tmp/tidetest/check_full_v1.txt"
+  ],
+  "text": "cd /tmp/tidetest/v2 && sed -i 's|    if (depth > 0 \\&\\& attacked(p, p->kp\\[s\\], 1 - s)) depth++; /\\* check extension \\*/|    if (depth > 0 \\&\\& ply < 16 \\&\\& attacked(p, p->kp[s], 1 - s)) depth++; /* check extension, bounded */|' engine.c && grep -n \"check extension\" engine.c && cc -std=c17 -O2 -Wall -Wextra -o /tmp/tidetest/engine_v2 engine.c && echo built; cat /tmp/tidetest/check_full_v1.txt 2>/"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/v2",
+   "path /tmp/tidetest/engine_v2",
+   "path /tmp/tidetest/check_full_v1.txt"
+  ],
+  "text": "cd /tmp/tidetest/v2 && perl -pi -e 's/if \\(depth > 0 && attacked\\(p, p->kp\\[s\\], 1 - s\\)\\) depth\\+\\+;/if (depth > 0 && ply < 16 && attacked(p, p->kp[s], 1 - s)) depth++;/' engine.c && grep -n \"ply < 16\" engine.c && cc -std=c17 -O2 -Wall -Wextra -o /tmp/tidetest/engine_v2 engine.c && echo built; cat /tmp/tidetest/check_full_v1.txt 2>/dev/null | tail -3"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/match.sh",
+   "path /tmp/tidetest/engine_v2",
+   "path /tmp/tidetest/engine_v1",
+   "path /tmp/tidetest/match_test.txt",
+   "path /tmp/tidetest/check_full_v1.txt"
+  ],
+  "text": "cat > /tmp/tidetest/match.sh <<'EOF'\n#!/usr/bin/env bash\n# usage: match.sh <W> <engA> <engB> <games> <ms> <tag>\n# A plays Pearl in odd games, Ink in even games. Output: one line per game.\nW=\"$1\"; EA=\"$2\"; EB=\"$3\"; G=\"$4\"; MS=\"$5\"; TAG=\"$6\"\nSTART=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"\nfor ((g=1; g<=G; g++)); do\n  P=\"$START\"\n  for ((k=0;k<4;k++)); do\n   "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/match_test.txt",
+   "path /tmp/tidetest/check_full_v1.txt"
+  ],
+  "text": "until grep -q \"test finished\" /tmp/tidetest/match_test.txt 2>/dev/null; do sleep 15; done; cat /tmp/tidetest/match_test.txt; echo ---; tail -3 /tmp/tidetest/check_full_v1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/check_full_v1.txt"
+  ],
+  "text": "cat /tmp/tidetest/check_full_v1.txt; echo; cd /private/tmp/castle-batch/9bc1b952-5532-459a-8475-cc8257008f9d/build-haiku-tidecourt-1/work && P=\"bceslecb/mmmmmmmm/......../......../......../......../MMMMMMMM/BCESLECB P AHah - 0\"; for i in 1 2 3 4 5 6 7 8 9 10; do L=($(./engine legal \"$P\")); P=$(./engine apply \"$P\" \"${L[$((RANDOM % ${#L[@]}))]}\"); done; echo \"$P\"; ./castle status \"$P\" | head -5"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/match.sh",
+   "path /tmp/tidetest/engine_v2",
+   "path /tmp/tidetest/engine_v1",
+   "path /tmp/tidetest/match_m1.txt",
+   "path /tmp/tidetest/match_m2.txt"
+  ],
+  "text": "(/tmp/tidetest/match.sh \"$PWD\" /tmp/tidetest/engine_v2 /tmp/tidetest/engine_v1 5 300 m1 > /tmp/tidetest/match_m1.txt 2>&1 &); (/tmp/tidetest/match.sh \"$PWD\" /tmp/tidetest/engine_v2 /tmp/tidetest/engine_v1 5 300 m2 > /tmp/tidetest/match_m2.txt 2>&1 &); echo started"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/match_m1.txt",
+   "path /tmp/tidetest/match_m2.txt"
+  ],
+  "text": "until [ $(cat /tmp/tidetest/match_m1.txt /tmp/tidetest/match_m2.txt 2>/dev/null | grep -c finished) -ge 2 ]; do sleep 20; done; cat /tmp/tidetest/match_m1.txt /tmp/tidetest/match_m2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/match_m1.txt",
+   "path /tmp/tidetest/match_m2.txt"
+  ],
+  "text": "until grep -q \"^m1 finished\" /tmp/tidetest/match_m1.txt 2>/dev/null && grep -q \"^m2 finished\" /tmp/tidetest/match_m2.txt 2>/dev/null; do sleep 20; done; cat /tmp/tidetest/match_m1.txt /tmp/tidetest/match_m2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/material.py"
+  ],
+  "text": "cd /tmp/tidetest && cat > /tmp/tidetest/material.py <<'EOF'\nimport sys\nval = {'M': 100, 'C': 300, 'E': 300, 'B': 500, 'S': 900}\nrows = sys.argv[1].split(' ')[0].split('/')\ns = 0\nfor row in rows:\n    for ch in row:\n        u = ch.upper()\n        if u in val:\n            s += val[u] if ch.isupper() else -val[u]\nprint(s)\nEOF\npython3 -I /tmp/tidetest/material.py \"b.eslecb/m.m.m.m./cm.m...m/.....mC./.."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/v3",
+   "path /tmp/tidetest/v2/engine.c",
+   "path /tmp/tidetest/v3/engine.c",
+   "path /tmp/tidetest/engine_v3",
+   "path /tmp/tidetest/match.sh",
+   "path /tmp/tidetest/engine_v2",
+   "path /tmp/tidetest/match_a1.txt",
+   "path /tmp/tidetest/match_a2.txt"
+  ],
+  "text": "mkdir -p /tmp/tidetest/v3 && cp /tmp/tidetest/v2/engine.c /tmp/tidetest/v3/engine.c && cd /tmp/tidetest/v3 && perl -pi -e 's/            val \\+= 6 \\* adv;/            val += 10 * adv + (adv >= 4 ? 20 : 0);/' engine.c && grep -n \"adv >= 4\" engine.c && cc -std=c17 -O2 -Wall -Wextra -o /tmp/tidetest/engine_v3 engine.c && cd /private/tmp/castle-batch/9bc1b952-5532-459a-8475-cc8257008f9d/build-haiku-ti"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/match_a1.txt",
+   "path /tmp/tidetest/match_a2.txt"
+  ],
+  "text": "until grep -q \"^a1 finished\" /tmp/tidetest/match_a1.txt 2>/dev/null && grep -q \"^a2 finished\" /tmp/tidetest/match_a2.txt 2>/dev/null; do sleep 20; done; cat /tmp/tidetest/match_a1.txt /tmp/tidetest/match_a2.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/v3"
+  ],
+  "text": "cd /tmp/tidetest/v3 && perl -0pi -e 's/ \\* Search: iterative deepening negamax alpha-beta with a transposition table,\\n \\* killer moves, MVV-LVA ordering, quiescence search over captures \\(full\\n \\* evasion search while in check\\)\\. Every root move gets an exact score at the\\n \\* deepest completed iteration \\(aspiration window, re-searched on failure\\)\\./ * Search: iterative deepening negamax alph"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/v3/engine.c",
+   "path /tmp/tidetest/check_full_v3.txt",
+   "path /tmp/tidetest/consist.sh",
+   "path /tmp/tidetest/crosscheck.sh"
+  ],
+  "text": "W=/private/tmp/castle-batch/9bc1b952-5532-459a-8475-cc8257008f9d/build-haiku-tidecourt-1/work && cp /tmp/tidetest/v3/engine.c $W/engine.c && cd $W && make 2>&1 | tail -2 && rm -f /tmp/tidetest/check_full_v3.txt && (./castle check > /tmp/tidetest/check_full_v3.txt 2>&1 &) && /tmp/tidetest/consist.sh \"$W\" 6 1000 && /tmp/tidetest/crosscheck.sh \"$W\" 2 \"bceslecb/mmmmmmmm/......../......../......../...."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/check_full_v3.txt"
+  ],
+  "text": "until grep -q \"passed:\" /tmp/tidetest/check_full_v3.txt 2>/dev/null; do sleep 30; done; cat /tmp/tidetest/check_full_v3.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/consist.sh",
+   "path /tmp/tidetest/check_quick_v3b.txt"
+  ],
+  "text": "W=/private/tmp/castle-batch/9bc1b952-5532-459a-8475-cc8257008f9d/build-haiku-tidecourt-1/work && cd $W && grep -n \"ms \\* 0.7\" engine.c && perl -pi -e 's/double deadline = t0 \\+ ms \\* 0\\.7;/double deadline = t0 + ms * 0.6;/' engine.c && grep -n \"ms \\* 0.6\" engine.c && make 2>&1 | tail -1 && /tmp/tidetest/consist.sh \"$W\" 4 1000 && rm -f /tmp/tidetest/check_quick_v3b.txt && ./castle check 4 200 > /tm"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/tidetest/check_final.txt"
+  ],
+  "text": "./castle check > /tmp/tidetest/check_final.txt 2>&1; cat /tmp/tidetest/check_final.txt"
+ }
+]

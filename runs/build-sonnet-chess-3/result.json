@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 111301,
+ "stop_reason": "end_turn",
+ "session_id": "640cdcfb-9f27-40b5-9371-c42bd119ee15",
+ "total_cost_usd": 0.23954240000000002,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 16740,
+  "cache_read_input_tokens": 73724,
+  "output_tokens": 16519,
+  "output_tokens_details": {
+   "thinking_tokens": 5097
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16740,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 753,
+    "cache_read_input_tokens": 24416,
+    "cache_creation_input_tokens": 598,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 598
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 16519,
+   "cacheReadInputTokens": 73724,
+   "cacheCreationInputTokens": 16740,
+   "webSearchRequests": 0,
+   "costUSD": 0.23954240000000002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5097,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16740,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`make` builds `engine`, and the full `./castle check` passes. In 20 games at 1000 ms against the random player it won all 20 with no faults. The slowest answer took 841 ms. All 60 analyses were readable, and the first line matched the move played every time (60 of 60, 45 needed). No analysis had every other move on one score.\n\nI did not test strength against any real opponent. I also did not run a proper perft or play other engines.\n\n**Search**\n- Iterative deepening with a fail-soft negamax alpha-beta and principal-variation search.\n- Transposition table of about 64 MB, killer moves and history ordering, and a check extension.\n- Null-move pruning and late-move reductions.\n- Quiescence search of captures and promotions, with delta pruning.\n- Repetition and fifty-move draws are detected inside the search. Insufficient-material draws are detected only in evaluation.\n\n**Analysis scores**\n- Every root move is searched with a full window at each depth, so every score is exact and not a bound.\n- `move` runs the same code and prints the top move, so it matches the first line of `analyze`.\n- Only completed depths are reported. A depth cut off by the clock is thrown away.\n- Mate scores are ±(32000 − ply), so forced wins land above 30000 and forced losses below −30000.\n\n**Evaluation**\n- Material and piece-square tables, blended between middlegame and endgame, with a separate king table for the endgame.\n- Bonuses for the bishop pair, passed pawns, and rooks on open files, plus a penalty for doubled pawns.\n\n**What I tested**\n- For four positions, including kiwipete, the number of moves `analyze` lists matches the referee's legal-move count. The other three were a rook-and-pawn endgame, a castling/promotion position and an en passant position.\n\n**Known weaknesses**\n- Full-window root search costs search depth. The engine probably reaches about 2–3 plies less than a normal engine would in the same time.\n- It stops starting new depths after about 40% of its time budget, so it often leaves time unused.\n- The evaluation is simple: no king-safety or mobility terms.\n- The transposition table doesn't account for repetition history, so draw scores can occasionally be wrong.\n- Scores of equal moves are ordered arbitrarily.",
+ "ttft_ms": 1338,
+ "type": "result",
+ "duration_ms": 143682,
+ "uuid": "a646f17e-0c70-4e63-93a4-70a2178d3445",
+ "ttft_stream_ms": 1199,
+ "time_to_request_ms": 49,
+ "first_content_frame_ms": 1199,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

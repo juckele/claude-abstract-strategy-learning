@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 539107,
+ "stop_reason": "end_turn",
+ "session_id": "201c547f-cb2a-4eaf-aaff-817af077bc54",
+ "total_cost_usd": 0.40143145,
+ "usage": {
+  "input_tokens": 100,
+  "cache_creation_input_tokens": 135649,
+  "cache_read_input_tokens": 4937371,
+  "output_tokens": 114923,
+  "output_tokens_details": {
+   "thinking_tokens": 79033
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 135649,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1692,
+    "cache_read_input_tokens": 140175,
+    "cache_creation_input_tokens": 622,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 622
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 100,
+   "outputTokens": 114923,
+   "cacheReadInputTokens": 4937371,
+   "cacheCreationInputTokens": 135649,
+   "webSearchRequests": 0,
+   "costUSD": 0.40143145,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 79033,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 135649,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 50,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is in `/tmp/...work/` as `engine.c` and `Makefile`. `make` builds `engine`, and the final build passes `./castle check` with no numbers: 20 of 20 games finished cleanly, 60 of 60 analyses were readable, and 60 of 60 first lines matched the move played (45 needed). The slowest answer was 739 ms against a 1000 ms limit.\n\n**How it works**\n\n- **Search:** iterative-deepening negamax alpha-beta with a transposition table, killer moves, MVV-LVA ordering, and quiescence over captures. The search does a full evasion search when the side to move is in check. A check extension is capped at ply 16.\n- **Analyze:** every legal move is searched to the same depth, using an aspiration window that falls back to a full re-search on failure. Each score is therefore exact at that depth. `move` runs the same analysis and prints the top line, so the two agree.\n- **Budget:** the node budget is 1500 nodes per millisecond, which makes depth depend only on the position. A wall-clock backstop at 0.6× the given time stops the search on a slow machine. In that case `move` and `analyze` can disagree (one of 60 did in an earlier run).\n- **Evaluation:** material (Minnow 100, Crab and Eel 300, Barge 500, Siren 900), a bonus for advanced Minnows, and a penalty for squares next to our Leviathan that the enemy attacks. Forced wins score `31000 - ply` and forced losses the negative of that.\n\n**What I tested**\n\n- Legal move lists, resulting positions, and terminal status against `./castle` over about 9,000 random plies, plus targeted positions for en passant, promotion with and without capture, and sheltering. No mismatches after the fixes; the two remaining differences were malformed positions I wrote.\n- Referee probes to pin down the draw rules. The fifty-turn draw triggers at counter 100. The insufficient-material draw is inferred from probes: no Barge, Siren or Minnow on the board and at most one creature other than a Leviathan.\n- A small engine-vs-engine match between my versions. The games mostly hit the 300-ply cap, so that comparison is weak evidence. I kept the version with the stronger Minnow advancement term because it was ahead on material in those games.\n\n**Known weaknesses**\n\n- The evaluation is simple. There's no mobility term, and the king-danger term is crude.\n- Repetition draws are not detected, because the engine sees only the current position.\n- The sheltering rule is implemented by checking the passed and landing cells with the Leviathan's origin cleared. I inferred that convention and did not confirm it against the referee in a case that depends on it.\n- Scores are exact for the search depth reached (about 5–6 plies at 1000 ms), not for the true game value.\n- Strength against other engines is unmeasured beyond the referee's random player.",
+ "ttft_ms": 1251,
+ "type": "result",
+ "duration_ms": 1627495,
+ "uuid": "0ee9da07-4501-475d-8f09-9b4f486f2be8",
+ "ttft_stream_ms": 1005,
+ "time_to_request_ms": 156,
+ "first_content_frame_ms": 1005,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# castle: asks the referee. Positions and moves use the notation in TASK.md.
+#
+#   castle legal  "<position>"           list the legal moves
+#   castle apply  "<position>" <move>    the position after a move
+#   castle status "<position>"           whether the game is over and who won
+#   castle board  "<position>"           a diagram of the position
+#   castle check  [games] [ms]           test ./engine: games against a random player (20 at 1000 ms a move
+#                                        unless you say otherwise), then its analysis of positions from them
+url="http://127.0.0.1:30245"
+case "${1:-}" in
+  legal|status|board) curl -sS --data-urlencode "position=${2:-}" "$url/$1" ;;
+  apply) curl -sS --data-urlencode "position=${2:-}" --data-urlencode "move=${3:-}" "$url/apply" ;;
+  check) curl -sS --max-time 3600 --data-urlencode "engine=$PWD/engine" --data-urlencode "games=${2:-20}" --data-urlencode "ms=${3:-1000}" "$url/check" ;;
+  *) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

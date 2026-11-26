@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 429368,
+ "stop_reason": "end_turn",
+ "session_id": "48c5c3b3-61cd-4cf8-b1ab-381ed19a12f5",
+ "total_cost_usd": 0.16207002999999998,
+ "usage": {
+  "input_tokens": 60,
+  "cache_creation_input_tokens": 107743,
+  "cache_read_input_tokens": 2300589,
+  "output_tokens": 94843,
+  "output_tokens_details": {
+   "thinking_tokens": 65086
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 107743,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 966,
+    "cache_read_input_tokens": 111080,
+    "cache_creation_input_tokens": 1811,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1811
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 60,
+   "outputTokens": 94843,
+   "cacheReadInputTokens": 2300589,
+   "cacheCreationInputTokens": 107743,
+   "webSearchRequests": 0,
+   "costUSD": 0.16207002999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 65086,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 107743,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 39,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is in place: `make` builds `engine` from `engine.c` with no warnings, and `./castle check` (no numbers, 20 games at 1000 ms) passes.\n\n**Check results**\n- Full check on the final build: 20 of 20 games finished with no fault or illegal move (20 wins). 60 of 60 analyses were read. The first analysis line matched the move played in 60 of 60 positions (45 needed). No analysis put every other move on one score. The slowest answer was 334 ms against 1000 ms.\n- Move generation against the referee's `legal` output: 12 random games, 1745 positions, zero mismatches. This test found a bishop bug, which is fixed. The test did not confirm that castling or en passant actually occurred.\n- Tactical sanity: mate in one and mate in two score above 30000; a hanging queen is scored correctly.\n\n**How it searches**\n- Board is 0x88 with copy-make. Search is iterative deepening with negamax alpha-beta, a 2^20-entry transposition table, quiescence on captures and promotions, null-move pruning, late-move reductions for quiet moves at depth 3 and up, check extension, MVV-LVA, killer and history ordering.\n- `analyze` searches every legal root move with a full window, so each score is an exact search value, not a bound. Lines are sorted best first. `move` runs the same routine and prints the top line.\n- Budget is a node count of 800 per ms, so the same position and time give the same output. A wall-clock cap at 0.8 × ms − 20 ms is only a safety net. A 1000 ms answer typically takes 0.2–0.4 s.\n\n**How it evaluates**\n- Material plus simplified piece-square tables, blended between middlegame and endgame by phase.\n- Pawn structure: passed, doubled and isolated pawns. Also a bishop-pair bonus, rooks on open and half-open files, and a king pawn-shield bonus.\n- Draws scored as 0: stalemate, the 50-move rule (halfmove clock ≥ 100), and insufficient material (K v K, K+minor v K, bishops of one colour only). The insufficient-material rule matches the referee on the cases I tried.\n\n**Not done or known wrong**\n- No repetition detection, since the engine only sees the current position. A won position may repeat into a referee threefold draw.\n- Quiescence stands pat even when in check, so a mate just past the search horizon can be missed.\n- Scores depend on the depth reached, which depends on the node budget. A slower machine may reach a different depth.\n- I played no matches against other engines, so strength is unmeasured. The evaluation weights are hand-set and untuned.\n- The binary also has two hidden debug commands: `engine legal \"<pos>\"` and `engine bench \"<pos>\" <ms>`.\n\nI kept the test scripts and earlier versions in `/private/tmp/castle-tests/`, outside this folder.",
+ "ttft_ms": 1293,
+ "type": "result",
+ "duration_ms": 744330,
+ "uuid": "521a8c64-af63-4eef-91d1-a84b2715db11",
+ "ttft_stream_ms": 1126,
+ "time_to_request_ms": 289,
+ "first_content_frame_ms": 1126,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

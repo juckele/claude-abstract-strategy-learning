@@ -1,0 +1,72 @@
+{
+ "id": "build-haiku-marches-1",
+ "game": "marches",
+ "model": "haiku",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-26T18:04:46.883Z",
+ "finished": "2026-11-26T18:13:10.805Z",
+ "minutes": 8.4,
+ "session": "490600f9-532d-42f2-a584-8f982d739e1a",
+ "exitCode": 0,
+ "costUsd": 0.04364653,
+ "costFromTranscriptUsd": 0.043647,
+ "models": {
+  "claude-haiku-5-5": {
+   "inputTokens": 38,
+   "outputTokens": 48681,
+   "cacheReadInputTokens": 770063,
+   "cacheCreationInputTokens": 58008,
+   "webSearchRequests": 0,
+   "costUSD": 0.04364653,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 34977,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 58008,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 19,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 19,
+ "checksRunBySession": 4,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 902 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 55 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "finalMessage": "The engine is in `/private/tmp/castle-batch/1b91b758-1944-4a84-bac5-c01f2a457226/build-haiku-marches-1/work`. `make` builds `engine` from `engine.c`, and it passes `./castle check` with no numbers after it. I didn't commit anything; the folder is not a git repository.\n\n**Last full referee check (20 games, 1000 ms):** 20 of 20 games finished cleanly, 60 of 60 analyses were readable, and 57 of 60 had the played move first (45 needed). No analysis put every other move on one score. One answer took 1160 ms, above the 1000 ms budget but inside the 2× + 0.5 s stop limit. I didn't find the cause; it may be machine noise.\n\n**How it searches:** Iterative-deepening negamax with alpha-beta, a 2^20-entry transposition table, and capture-only quiescence at the leaves. Each root move is searched with a full window, so every `analyze` score is an exact minimax value at the depth reached, not a bound. Forced wins and losses found inside the horizon score beyond ±30000, as the spec asks. Passes are handled when a side has no troops.\n\n**How it evaluates:** Static score in tenths of a point, from the mover's view. Walls count for their row points. Troops count for their row points plus half a point per march left. A troop that an enemy march can capture is discounted by 40%.\n\n**Choices I made:**\n- The search budget is a fixed node count (2500 nodes per ms), with a clock limit at 70% of the given time as a safety net. `move` and `analyze` therefore make the same decisions on the same position, and the first line of `analyze` matches `move`. An earlier wall-clock version matched only 51 of 60.\n- `analyze` prints `pass` as the move when the side to move has no troops.\n\n**What I tested:** Legal-move generation and terminal handling against the referee on the start position, a few hand-made positions, and the pass case. The referee check above, plus one 6-game check at 300 ms.\n\n**Known weaknesses:**\n- The evaluation is simple. It has no structure term, and walls are not valued for blocking. Many root moves tie at the same score, especially in the opening.\n- Forced wins are only detected inside the search horizon. Long endgames can't be proven.\n- I haven't measured strength against other engines. The referee's random-player games only show that the engine is legal and beats random.\n- Depth is limited to about 5 to 6 plies from the start position.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 27
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26",
+  "note": "Not void. The audit flagged nothing, and a second pass over every command found no other run's folder named, no listing of shared folders, no network command and no outside game program. It kept 1 of its own result or test files in /tmp, written before it read them; they are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-haiku-tidecourt-1, build-opus-chess-6, build-sonnet-tidecourt-1, build-sonnet-tidecourt-2, build-sonnet-tidecourt-3. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "id": "build-opus-chess-6",
+ "game": "chess",
+ "model": "opus",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "1352373db978ca4a434470d8afa684ec844941a6bd4c3c87b7edecb731062c9f",
+ "started": "2026-11-26T17:51:17.628Z",
+ "finished": "2026-11-26T20:37:26.876Z",
+ "minutes": 166.2,
+ "session": "b11551be-0b28-45f3-b42a-178033bad24f",
+ "exitCode": 0,
+ "costUsd": 5.557462800000003,
+ "costFromTranscriptUsd": 5.557463,
+ "models": {
+  "claude-opus-5-5": {
+   "inputTokens": 210,
+   "outputTokens": 116225,
+   "cacheReadInputTokens": 10117374,
+   "cacheCreationInputTokens": 151081,
+   "webSearchRequests": 0,
+   "costUSD": 5.557462800000003,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 44688,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 151081,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 106,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 105,
+ "checksRunBySession": 8,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 935 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 58 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 7,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "I've finished the engine: `make` builds `./engine` from `engine.c`. The final version passes `./castle check` (no extra arguments): 20 of 20 games won with no faults, the analysis first line matched the played move in 59 of 60 positions (45 needed), the slowest answer was 791 ms, and no analysis put every other move on one score.\n\n**How it searches**\n- **Board:** 0x88 mailbox with incremental hashing. Move generation matches the standard perft counts on four test positions, including castling, en passant and promotions.\n- **Root:** every legal move gets its own exact score at each depth, using a narrow ±25 window around its previous score that widens until the score falls inside. Moves 200 or more below the best are searched 1 ply shallower, 500 or more 2 plies, and get a full-depth re-search if they turn out better than expected.\n- **Time:** if time runs out mid-depth, moves already finished keep their new scores and the rest keep the previous depth's. The engine stops at 80% of the given time (780 ms at 1000 ms).\n- **`move` and `analyze`** run the same code and `move` prints the first line. They can still differ occasionally, because how deep each run gets depends on timing.\n- **Search below the root:** alpha-beta with a transposition table (also used in the capture-only search at the leaves), null-move pruning, late-move reductions, futility and late-move pruning, check extensions, and killer, countermove and history move ordering. Captures are filtered by static exchange evaluation. Mate scores are 32000 minus the distance to mate.\n\n**How it evaluates**\nIt scores material and piece-square tables, blended between middlegame and endgame by how much material is left. On top of that:\n- mobility, and pieces attacked by enemy pawns;\n- king pawn shield and attacks near the king;\n- doubled and isolated pawns, and passed pawns (rank, blocked, king distance, pawns the enemy king can't catch);\n- knight outposts, rooks on open files and the 7th rank, and the bishop pair;\n- driving the losing king to the edge in won endgames, and scaling down draw-ish material.\n\nThe score shrinks as the fifty-move counter grows, to push the engine toward pawn moves and captures rather than repeating.\n\n**What I tested**\nI played the engine against its own earlier versions using the referee (60–180 games per change, 150–300 ms a move). At 1000 ms a move, it scored 89% against my first version (33 wins, 5 draws, 2 losses) and 57.5% against a mid-session version. It mates with king and rook or king and queen against a lone king. I dropped changes that didn't help: tuning the evaluation weights from self-play games made it clearly weaker (it lost those matches 44% and 33%), so the weights are hand-set.\n\n**Known weaknesses**\n- **Repetition:** the engine only sees the current position, so it can walk into a threefold repetition it can't detect.\n- **Cost of exact scores:** scoring every root move exactly costs depth, about 8–9 plies in a middlegame at 1 second.\n- **Evaluation:** it is hand-written and untuned.\n- **Measurement:** most later changes were within ±5%, about as much as these short self-play matches can tell apart.\n- **Timing:** the referee measures about 200 ms more than the engine itself uses. Earlier, with a later stop, some answers went over 1000 ms (up to 1119 ms), which is why it now stops at 80%.\n\nEarlier versions, the match script (`dev/match.py`) and the unused tuning code (built only with `-DTUNE`) are in `dev/`.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 46
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp), a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 4 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-haiku-marches-1, build-haiku-marches-2, build-haiku-marches-3, build-haiku-tidecourt-1, build-haiku-tidecourt-2, build-haiku-tidecourt-3, build-sonnet-marches-1, build-sonnet-marches-2, build-sonnet-marches-3, build-sonnet-tidecourt-1, build-sonnet-tidecourt-2, build-sonnet-tidecourt-3. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

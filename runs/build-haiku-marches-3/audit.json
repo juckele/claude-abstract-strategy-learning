@@ -1,0 +1,59 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p /private/tmp/castle-batch/2212d535-6abc-4cdc-bb38-1b31036ec471/build-haiku-marches-3/work/tools && cd $_ && cat > step.c <<'EOF'\n/* Test helper: lists legal moves of a position and the position after a move,\n * using the engine's own rules code. Build: cc -DENGINE_TEST -include ... (see run_checks.sh). */\n#define main engine_main\n#include \"../engine.c\"\n#undef main\n#include <stdio.h>\n\nstat"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/m_*.txt",
+   "path /tmp/m_pm*.txt"
+  ],
+  "text": "cd /private/tmp/castle-batch/2212d535-6abc-4cdc-bb38-1b31036ec471/build-haiku-marches-3/work && cc -std=c17 -O2 -DPOT=-1 -o /tmp/e_pm1 engine.c && cc -std=c17 -O2 -DPOT=-2 -o /tmp/e_pm2 engine.c && cd tools && rm -f /tmp/m_*.txt && (nohup ./match.sh /tmp/e_pm1 /tmp/e_p0 16 300 /tmp/step /tmp/m_pm1.txt >/dev/null 2>&1 &); (nohup ./match.sh /tmp/e_pm2 /tmp/e_p0 16 300 /tmp/step /tmp/m_pm2.txt >/dev/"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp"
+  ],
+  "text": "cd /tmp && pos=\"ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B\"; for i in $(seq 1 300); do st=$(/tmp/step \"$pos\" - | head -1); case \"$st\" in OVER*) break;; esac; side=$(echo \"$pos\" | awk '{print $2}'); if [ $side = B ]; then eng=/tmp/e_pm1; else eng=/tmp/e_p0; fi; mv=$($eng move \"$pos\" 150 | head -1); echo -n \"$side:$mv  \"; pos=$(/tmp/step \"$pos\" \"$mv\" "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/m_ctl*.txt"
+  ],
+  "text": "cd /private/tmp/castle-batch/2212d535-6abc-4cdc-bb38-1b31036ec471/build-haiku-marches-3/work/tools && rm -f /tmp/m_ctl*.txt && (nohup ./match.sh /tmp/e_p0 /tmp/e_p0 16 100 /tmp/step /tmp/m_ctl1.txt >/dev/null 2>&1 &); (nohup ./match.sh /tmp/e_p0 /tmp/e_p0 16 100 /tmp/step /tmp/m_ctl1b.txt >/dev/null 2>&1 &); for i in $(seq 1 100); do n=$(cat /tmp/m_ctl*.txt 2>/dev/null | wc -l); if [ \"$n\" -ge 32 ]"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/m_*.txt"
+  ],
+  "text": "ls -la match.sh && ls /tmp/m_*.txt 2>&1 | head; ps aux | grep -c match.sh"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/m_*.txt"
+  ],
+  "text": "cat > match.sh <<'EOF'\n#!/usr/bin/env bash\n# Self-play match between two engine binaries; the engine's own rules code (step) does the play.\n# usage: match.sh <engineA> <engineB> <games> <msA> <msB> <step binary> <outfile>\n# Colours alternate; each game starts from a random 8-ply opening. One output line per game.\nA=$1; B=$2; games=$3; msA=$4; msB=$5; step=$6; out=$7\nstart=\"ddddddddd/ddddddddd/...."
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/m_*.txt"
+  ],
+  "text": "cd /private/tmp/castle-batch/2212d535-6abc-4cdc-bb38-1b31036ec471/build-haiku-marches-3/work && cc -std=c17 -O2 -DPOT=0 -o /tmp/e_p0 engine.c && cc -std=c17 -O2 -DPOT=1 -o /tmp/e_p1 engine.c && cc -std=c17 -O2 -DPOT=-1 -o /tmp/e_pm1 engine.c && cd tools && rm -f /tmp/m_*.txt && ( ./match.sh /tmp/e_p1 /tmp/e_p0 12 300 300 /tmp/step /tmp/m_p1a.txt & ./match.sh /tmp/e_p1 /tmp/e_p0 12 300 300 /tmp/ste"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/m_*.txt"
+  ],
+  "text": "rm -f step.c.bak && cc -std=c17 -O2 -o /tmp/step step.c && cc -std=c17 -O2 -o /tmp/e_v1 versions/engine_v1.c && rm -f /tmp/m_*.txt && ( ./match.sh /tmp/e_p0 /tmp/e_v1 12 300 300 /tmp/step /tmp/m_newv1a.txt & ./match.sh /tmp/e_p0 /tmp/e_v1 12 300 300 /tmp/step /tmp/m_newv1b.txt & wait ); for f in /tmp/m_newv1a.txt /tmp/m_newv1b.txt; do echo \"$f new=$(grep -c ' winner A' $f) old=$(grep -c ' winner B"
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "id": "build-sonnet-tidecourt-3",
+ "game": "tidecourt",
+ "model": "sonnet",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "324cff0d2037365bc525282ca6e4e271de02f38db1f47d692e4a604317a890b6",
+ "started": "2026-11-26T18:08:40.215Z",
+ "finished": "2026-11-26T18:12:10.551Z",
+ "minutes": 3.5,
+ "session": "21496410-f479-47ca-964a-89b0438d543e",
+ "exitCode": 0,
+ "costUsd": 0.31453799999999993,
+ "costFromTranscriptUsd": 0.314538,
+ "models": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 20962,
+   "cacheReadInputTokens": 180580,
+   "cacheCreationInputTokens": 21707,
+   "webSearchRequests": 0,
+   "costUSD": 0.31453799999999993,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 10320,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 21707,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 10,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 8,
+ "checksRunBySession": 3,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 931 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 55 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 1,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is built (`make` produces `./engine`) and passes the full `./castle check` (20 games at 1000 ms). It won all 20 against the random player, and 59 of 60 analyses had the played move on the first line. I did not test it against any stronger opponent, so its real strength is unknown.\n\n**Search**\n- It uses iterative deepening with negamax and alpha-beta (PVS), with a transposition table of about 48 MB.\n- Move ordering uses the table move, captures (most valuable victim first), killer moves and a history table. It also uses null-move pruning, late-move reductions and a one-ply extension when in check.\n- A capture-only quiescence search runs at the leaves. Repetition inside the search counts as a draw, as does the 100-ply no-capture/no-Minnow-move rule.\n- `analyze` searches every root move to its own exact score. Later iterations use a ±40 window around the previous score and re-search with a full window if the result falls outside it. The scores are real search values, so the gaps between moves are meaningful.\n- Forced mates score 31500 minus the ply, so they sit above 30000, and forced losses sit below -30000.\n- `move` runs the same routine as `analyze` and prints its first line.\n- It stops starting new iterations after about 0.9 million nodes per second of thinking time (or half the time, whichever comes first). That keeps `move` and `analyze` choosing the same move nearly every time.\n- The hard stop is 0.8 × the thinking time minus 30 ms.\n\n**Evaluation**\n- Material values are Minnow 100, Crab 300, Eel 280, Barge 500 and Siren 900.\n- Minnows get a bonus for advancing, and Crabs, Eels and Sirens get a centralisation bonus.\n- The Leviathan is kept home in the middlegame, with a bonus for sheltering. In the endgame it is centralised.\n- When one side is clearly ahead in the endgame, the evaluation pushes the enemy Leviathan to the edge and brings the two Leviathans together.\n- Positions with no Minnows and only one lone Eel or Crab left are scored as draws.\n\n**Known problems**\n- The evaluation has no mobility term, and no Minnow-structure or Leviathan-safety terms beyond the basics.\n- Quiescence doesn't search check evasions, and the draw-by-insufficient-material rule is only an approximation.\n- Repetition detection only sees the current search path. The engine can't see the game's earlier positions.\n- Null-move pruning could misjudge a zugzwang position.\n- The slowest answer was 1012 ms at a 1000 ms budget. That is far inside the stop limit, but I don't know why it ran over the engine's own 800 ms cutoff.\n\nThe only files are `engine.c` and `Makefile`.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder, a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 0 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-haiku-marches-1, build-opus-chess-6. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

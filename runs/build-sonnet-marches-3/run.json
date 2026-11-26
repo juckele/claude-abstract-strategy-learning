@@ -1,0 +1,72 @@
+{
+ "id": "build-sonnet-marches-3",
+ "game": "marches",
+ "model": "sonnet",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-26T17:59:35.984Z",
+ "finished": "2026-11-26T18:02:40.478Z",
+ "minutes": 3.1,
+ "session": "ef003ac0-7add-417f-a85a-7b8b12bb8cb1",
+ "exitCode": 0,
+ "costUsd": 0.11994069999999998,
+ "costFromTranscriptUsd": 0.119941,
+ "models": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 8,
+   "outputTokens": 8177,
+   "cacheReadInputTokens": 48547,
+   "cacheCreationInputTokens": 8325,
+   "webSearchRequests": 0,
+   "costUSD": 0.11994069999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 2942,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 8325,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 4,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 4,
+ "checksRunBySession": 1,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 1 (slowest 1027 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 3 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "finalMessage": "`./engine` builds with `make` and passes `./castle check`. Against the random player it won 20 of 20 games with no faults. The slowest answer took 859 ms. All 60 analyses were readable, and 58 of 60 had the played move on the first line. One analysis put every move but the best on the same score. I did not test its strength against anything stronger than the random player.\n\n**Search**\n- It uses iterative-deepening negamax alpha-beta with a 4M-entry transposition table.\n- Moves are ordered by the table move, then captures (highest value first), then forward marches, with builds last.\n- At the leaves it runs a capture-only quiescence search.\n- Every root move is searched with a full window, so each `analyze` score is exact for the depth reached.\n- `move` runs the same search and prints the top move.\n- It stops at about 80% of the time given. It also stops deepening once 40% of the time is used, because the next depth would probably not finish.\n- Only fully completed depths are reported.\n\n**Evaluation**\n- The score is walls plus troops, counting each by its row score (a troop is valued as if it were built where it stands), plus a small bonus for marches left. It is kept in quarter-points, so many moves don't tie.\n- A finished game scores 30000 plus the margin for a win and -30000 plus the margin for a loss. Red wins ties.\n\n**Known weaknesses**\n- The evaluation is shallow. It doesn't judge threats, mobility or where a troop is likely to end up.\n- The search has no killer or history move ordering and no aggressive pruning.\n- `move` and `analyze` can disagree occasionally, because a time-limited search can finish different depths on different runs. That happened in 2 of 60 positions in the check.\n- Many opening moves score exactly equal, so the opening scores don't separate good moves from bad ones.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26",
+  "note": "Not void. The audit flagged nothing, and a second pass over every command found no other run's folder named, no listing of shared folders, no network command and no outside game program."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-opus-chess-6, build-sonnet-tidecourt-1. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

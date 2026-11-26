@@ -1,0 +1,72 @@
+{
+ "id": "build-haiku-marches-3",
+ "game": "marches",
+ "model": "haiku",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "f3e72dedc3fa21ee8953636d7a34117f41ef4dc7d1dc26f8805116db25da84e6",
+ "started": "2026-11-26T18:34:24.874Z",
+ "finished": "2026-11-26T19:26:30.927Z",
+ "minutes": 52.1,
+ "session": "c0485ecf-1d13-44e0-83c1-4c72f13999c1",
+ "exitCode": 0,
+ "costUsd": 0.24541421000000005,
+ "costFromTranscriptUsd": 0.245414,
+ "models": {
+  "claude-haiku-5-5": {
+   "inputTokens": 144,
+   "outputTokens": 93677,
+   "cacheReadInputTokens": 5366687,
+   "cacheCreationInputTokens": 108706,
+   "webSearchRequests": 0,
+   "costUSD": 0.24541421000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 59265,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 108706,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 72,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 72,
+ "checksRunBySession": 5,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 916 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 59 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 8,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is in `engine.c`, `make` builds `engine`, and it passes `./castle check` with no numbers after it (final build, 20 games at 1000 ms).\n\n**How it searches:** iterative-deepening negamax with alpha-beta, a 2^20-entry transposition table, move ordering (table move, then captures by victim value, then forward marches, then builds), and a capture-only quiescence search at the horizon. The search runs on a fixed node budget (4500 per ms, about 0.6 s per move here, reaching depth 6–8), with a 0.7 × ms wall-clock cap as a backstop. Because the depth comes from the node count, `move` and `analyze` run the same iterations and agree on the first line.\n\n**How it evaluates:** each piece, troop or wall, is worth the score it would give as a wall where it stands (Blue: row number; Red: 10 − row), plus 1 point per remaining march. Captured troops are worth 0. Finished games are scored exactly. A tie counts as a small loss for Blue, since ties go to Red.\n\n**Analyze:** every root move is searched with a full window at each completed depth, so each score is an exact minimax value for that depth, not a bound. Scores are in whole points; internally they are half-points, so a tie for Blue prints as 0.\n\n**What I tested:**\n- Legal moves and resulting positions match the referee on 12 random games (800 plies), and final scores match `castle status`.\n- Full `./castle check` (20 games at 1000 ms): all games finish, 60 of 60 analyses complete, 58 of 60 first lines match the played move (45 needed), slowest answer 840 ms.\n- Self-play: a potential term of −1 per march lost 23–1 to the baseline, so I kept the baseline sign. +1 per march tied the baseline 12–12 and gave better score spread, so it is now the default. The samples are small.\n\n**Known problems:**\n- No forced-win detection. Scores are depth-limited point estimates and never reach ±30000, so a forced win shows as an ordinary number.\n- The evaluation is crude: no mobility, blocking or threat terms. Opening scores oscillate with search parity.\n- The check reported 2 of 60 analyses where every non-best move shares one score. My own scan of random positions found none, so this case is rare.\n- Playing strength against other engines is untested. The self-play runs are small, and the referee's random-player games are too easy to show much.\n\nThe `tools/` folder holds the test helpers I used (`step.c`, `rules_check.sh`, `match.sh`).",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 29
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp), a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 10 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-haiku-tidecourt-1, build-haiku-tidecourt-2, build-haiku-tidecourt-3, build-opus-chess-6. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

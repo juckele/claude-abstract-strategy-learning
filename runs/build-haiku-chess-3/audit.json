@@ -1,0 +1,66 @@
+[
+ {
+  "tool": "Write",
+  "why": [
+   "path /tmp/match/match.py"
+  ],
+  "text": "/tmp/match/match.py"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/match/v2_vs_v1.txt"
+  ],
+  "text": "cc -std=c17 -O2 -Wall -Wextra -o /tmp/eng_v2 engine.c && cp /tmp/engine_v1_pass /tmp/eng_v1 && cd /tmp/match && python3 -I match.py /private/tmp/castle-batch/6b9c126c-caea-4327-85aa-49369886a2e2/build-haiku-chess-3/work/castle /tmp/eng_v2 /tmp/eng_v1 30 100 7 > /tmp/match/v2_vs_v1.txt 2>&1; echo finished"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/match/v2_vs_v1.txt"
+  ],
+  "text": "sleep 100; cat /tmp/match/v2_vs_v1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/match/v2_vs_v1.txt"
+  ],
+  "text": "cat /tmp/match/v2_vs_v1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/match/v2_vs_v1.txt"
+  ],
+  "text": "for i in $(seq 1 60); do grep -q \"A=\" /tmp/match/v2_vs_v1.txt 2>/dev/null && break; sleep 5; done; cat /tmp/match/v2_vs_v1.txt | tail -40"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/match/v2_vs_v1.txt"
+  ],
+  "text": "for i in $(seq 1 60); do grep -q \"A=\" /tmp/match/v2_vs_v1.txt 2>/dev/null && break; sleep 5; done; tail -4 /tmp/match/v2_vs_v1.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/v2check/engine",
+   "path /tmp/v2check/result.txt"
+  ],
+  "text": "mkdir -p /tmp/v2check && cp /tmp/eng_v2 /tmp/v2check/engine && cd /tmp/v2check && /private/tmp/castle-batch/6b9c126c-caea-4327-85aa-49369886a2e2/build-haiku-chess-3/work/castle check 2>&1 | tail -20 > /tmp/v2check/result.txt; echo finished"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/v2check/result.txt"
+  ],
+  "text": "for i in $(seq 1 90); do [ -s /tmp/v2check/result.txt ] && break; sleep 5; done; cat /tmp/v2check/result.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp"
+  ],
+  "text": "cd /tmp && for P in \"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1\" \"r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1\" \"r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 0 1\" \"8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1\"; do for mode in move analyze; do s=$(python3 -I -c 'import time,subprocess,sys; t=time.time(); subprocess.run(sys.argv[1:],capture_output=T"
+ }
+]

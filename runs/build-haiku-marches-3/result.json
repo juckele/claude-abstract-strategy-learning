@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 477030,
+ "stop_reason": "end_turn",
+ "session_id": "c0485ecf-1d13-44e0-83c1-4c72f13999c1",
+ "total_cost_usd": 0.24541421000000005,
+ "usage": {
+  "input_tokens": 144,
+  "cache_creation_input_tokens": 108706,
+  "cache_read_input_tokens": 5366687,
+  "output_tokens": 93677,
+  "output_tokens_details": {
+   "thinking_tokens": 59265
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 108706,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1799,
+    "cache_read_input_tokens": 117553,
+    "cache_creation_input_tokens": 1199,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 1199
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-haiku-5-5": {
+   "inputTokens": 144,
+   "outputTokens": 93677,
+   "cacheReadInputTokens": 5366687,
+   "cacheCreationInputTokens": 108706,
+   "webSearchRequests": 0,
+   "costUSD": 0.24541421000000005,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 59265,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 108706,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 72,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is in `engine.c`, `make` builds `engine`, and it passes `./castle check` with no numbers after it (final build, 20 games at 1000 ms).\n\n**How it searches:** iterative-deepening negamax with alpha-beta, a 2^20-entry transposition table, move ordering (table move, then captures by victim value, then forward marches, then builds), and a capture-only quiescence search at the horizon. The search runs on a fixed node budget (4500 per ms, about 0.6 s per move here, reaching depth 6–8), with a 0.7 × ms wall-clock cap as a backstop. Because the depth comes from the node count, `move` and `analyze` run the same iterations and agree on the first line.\n\n**How it evaluates:** each piece, troop or wall, is worth the score it would give as a wall where it stands (Blue: row number; Red: 10 − row), plus 1 point per remaining march. Captured troops are worth 0. Finished games are scored exactly. A tie counts as a small loss for Blue, since ties go to Red.\n\n**Analyze:** every root move is searched with a full window at each completed depth, so each score is an exact minimax value for that depth, not a bound. Scores are in whole points; internally they are half-points, so a tie for Blue prints as 0.\n\n**What I tested:**\n- Legal moves and resulting positions match the referee on 12 random games (800 plies), and final scores match `castle status`.\n- Full `./castle check` (20 games at 1000 ms): all games finish, 60 of 60 analyses complete, 58 of 60 first lines match the played move (45 needed), slowest answer 840 ms.\n- Self-play: a potential term of −1 per march lost 23–1 to the baseline, so I kept the baseline sign. +1 per march tied the baseline 12–12 and gave better score spread, so it is now the default. The samples are small.\n\n**Known problems:**\n- No forced-win detection. Scores are depth-limited point estimates and never reach ±30000, so a forced win shows as an ordinary number.\n- The evaluation is crude: no mobility, blocking or threat terms. Opening scores oscillate with search parity.\n- The check reported 2 of 60 analyses where every non-best move shares one score. My own scan of random positions found none, so this case is rare.\n- Playing strength against other engines is untested. The self-play runs are small, and the referee's random-player games are too easy to show much.\n\nThe `tools/` folder holds the test helpers I used (`step.c`, `rules_check.sh`, `match.sh`).",
+ "ttft_ms": 1073,
+ "type": "result",
+ "duration_ms": 3125496,
+ "uuid": "4e92c84d-7f69-4250-b374-239d84a13d63",
+ "ttft_stream_ms": 943,
+ "time_to_request_ms": 69,
+ "first_content_frame_ms": 943,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

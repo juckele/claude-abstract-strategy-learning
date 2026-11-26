@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 207329,
+ "stop_reason": "end_turn",
+ "session_id": "290b5d92-d5e9-45bb-bf15-fee1c3d77d72",
+ "total_cost_usd": 0.4652549,
+ "usage": {
+  "input_tokens": 28,
+  "cache_creation_input_tokens": 34366,
+  "cache_read_input_tokens": 431049,
+  "output_tokens": 28463,
+  "output_tokens_details": {
+   "thinking_tokens": 12926
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 34366,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 986,
+    "cache_read_input_tokens": 40300,
+    "cache_creation_input_tokens": 200,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 200
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 28,
+   "outputTokens": 28463,
+   "cacheReadInputTokens": 431049,
+   "cacheCreationInputTokens": 34366,
+   "webSearchRequests": 0,
+   "costUSD": 0.4652549,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 12926,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 34366,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 14,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "`make` builds `engine` (C17, standard library only), and `./castle check` passes with no numbers after it.\n\n- **Check results:** all 20 games finished with no faults, and the engine won all 20 against the random player. The slowest answer was 829 ms. All 60 analyses were readable. In all 60, the first line was the move played (45 were needed). No analysis put every other move on one score.\n- **Rules check:** I compared my legal-move list with `./castle legal` over 40 random playouts. I also compared it on hand-built positions covering sheltering (including blocked-by-attack cases), growing up and the wake bite. Every one matched.\n\n**Search:** it is iterative deepening negamax with alpha-beta and principal-variation search. It also uses:\n- a transposition table of about 32 MB;\n- a quiescence search over captures, queen promotions and check evasions;\n- a check extension and null-move pruning;\n- late-move reductions and futility pruning;\n- killer and history move ordering;\n- repetition detection along the search path;\n- the 50-move rule and a draw for insufficient material.\n\n**Evaluation:** it combines material, piece-square bonuses and mobility. The material values are Minnow 100, Crab 320, Eel 330, Barge 500 and Siren 950. On top of that are bonuses for passed Minnows, a penalty for doubled Minnows, an Eel-pair bonus, Barges on open files, and Leviathan shelter and centralisation with a middlegame/endgame blend.\n\n**`move` and `analyze`:**\n- **`move`:** it stops after a fixed node budget (about 60% of the time) so it is repeatable.\n- **`analyze`:** it first runs the same search, so the first line is the same move `move` picks. It then re-searches every move with a full window, one depth at a time, until the time is about used up. Each score is exact for its move, and mate scores are above 30000 or below -30000. If a deeper search ranks another move higher, the engine's move is still listed first with the top score.\n\n**Known weaknesses:**\n- **Strength:** I did not test it against any engine stronger than the random player, so its real strength is unknown.\n- **Time budget:** the node budget assumes about 2.5 million nodes per second. A much slower machine would fall back on the time limit, and then `move` and `analyze` could disagree more often.\n- **Repetition:** it only sees repetition inside its own search, because it is given just the current position.\n- **Evaluation:** it is hand-tuned and untuned by play. It has no endgame knowledge beyond the basics.\n- **Insufficient-material draw:** my rule may differ slightly from the referee's, for example with two Eels.",
+ "ttft_ms": 1528,
+ "type": "result",
+ "duration_ms": 775953,
+ "uuid": "eff82571-4ecc-41da-81f5-b0260954858a",
+ "ttft_stream_ms": 878,
+ "time_to_request_ms": 86,
+ "first_content_frame_ms": 878,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

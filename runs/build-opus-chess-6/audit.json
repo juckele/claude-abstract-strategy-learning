@@ -1,0 +1,51 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp dev.c v5.c && cp dev v5 && cp dev.c ../engine.c && cd .. && sed -i '' 's/-o engine engine.c/-o engine engine.c -lm/' Makefile && make 2>&1 | grep -i -E \"warn|error\"; ls -la engine"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp dev.c v9.c && cp dev v9 && cp dev.c ../engine.c && cd .. && make 2>&1 | grep -E \"error|warning\"; ./castle check > check3.log 2>&1; cat check3.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp dev.c v12.c && cp dev v12 && cp dev.c ../engine.c && cd .. && make 2>&1 | grep -E \"error\"; ./castle check > check4.log 2>&1; cat check4.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/aa87154c-3121-4b87-bafa-7bd4dad2f3f8/build-opus-chess-6/work/dev && sed -i '' 's/hard_ms = ms \\* 0.90 - 20;/hard_ms = ms * 0.85 - 20;/' dev.c && grep -c \"0.85 - 20\" dev.c && cc -std=c17 -O2 -Wall -o dev dev.c -lm 2>&1 | grep error; cp dev.c v12.c; cp dev v12; cp dev.c ../engine.c && cd .. && make 2>&1 | grep error; ./castle check > check5.log 2>&1; cat check5.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp dev.c v18.c && cp dev v18 && cp dev.c ../engine.c && cd .. && make 2>&1 | grep -E \"error\"; ./castle check > check6.log 2>&1; cat check6.log"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cd /private/tmp/castle-batch/aa87154c-3121-4b87-bafa-7bd4dad2f3f8/build-opus-chess-6/work/dev && sed -i '' 's/hard_ms = ms \\* 0.85 - 20;/hard_ms = ms * 0.80 - 20;/' dev.c && sed -i '' 's/double soft = ms \\* 0.80;/double soft = ms * 0.75;/' dev.c && grep -c \"0.80 - 20\\|0.75;\" dev.c && cc -std=c17 -O2 -Wall -o dev dev.c -lm 2>&1 | grep error; cp dev.c v18.c; cp dev v18; cp dev.c ../engine.c; cd .. &"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "python3 - <<'EOF'\ns=open('dev.c').read()\na=\"\"\"static int is_repetition3(void) {\"\"\"\ns=s.replace(a,\"#ifdef TUNE\\n\"+a,1)\ni=s.index(\"#ifdef TUNE\\nstatic int is_repetition3\")\nj=s.index(\"return cnt >= 2;\\n}\\n\",i)+len(\"return cnt >= 2;\\n}\\n\")\ns=s[:j]+\"#endif\\n\"+s[j:]\nopen('dev.c','w').write(s)\nEOF\ncc -std=c17 -O2 -Wall -o dev dev.c -lm && cc -std=c17 -O2 -Wall -DTUNE -o /dev/null dev.c -lm; cp dev.c v19."
+ }
+]

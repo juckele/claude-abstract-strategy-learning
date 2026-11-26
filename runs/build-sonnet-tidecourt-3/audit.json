@@ -1,0 +1,9 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "network"
+  ],
+  "text": "cat > Makefile <<'EOF'\nengine: engine.c\n\tcc -std=c17 -O2 -o engine engine.c\nEOF\ncat > engine.c <<'EOF'\n#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <stdint.h>\n#include <time.h>\n#include <ctype.h>\n\ntypedef struct { int8_t b[64]; int8_t side; uint8_t rights; int8_t ep; int8_t ksq[2]; int clock; uint64_t hash; } Pos;\nenum { M=1,C,E,B,S,L };\n#define MATE 31500\n#define MATEB 3100"
+ }
+]

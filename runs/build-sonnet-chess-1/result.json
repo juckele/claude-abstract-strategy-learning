@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 139451,
+ "stop_reason": "end_turn",
+ "session_id": "68abf6ae-c2f8-4722-a621-177dd31e3bd2",
+ "total_cost_usd": 0.3253634,
+ "usage": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 24488,
+  "cache_read_input_tokens": 261734,
+  "output_tokens": 20119,
+  "output_tokens_details": {
+   "thinking_tokens": 6476
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 24488,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 848,
+    "cache_read_input_tokens": 28832,
+    "cache_creation_input_tokens": 804,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 804
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 24,
+   "outputTokens": 20119,
+   "cacheReadInputTokens": 261734,
+   "cacheCreationInputTokens": 24488,
+   "webSearchRequests": 0,
+   "costUSD": 0.3253634,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 6476,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 24488,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 12,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I've built the engine in `engine.c`, and `make` produces `./engine`. A full `./castle check` (20 games at 1000 ms) passed:\n\n- **Games:** all 20 finished without a fault, and the engine won all of them against the random player.\n- **Timing:** the slowest answer took 775 ms.\n- **Analysis:** all 60 analyses listed every legal move once, best first. The first line matched the move played in all 60 (the check needs 45). None put every non-best move on one score.\n\nMove generation is correct: perft matches the known counts, 4,865,609 at depth 5 from the start position and 4,085,603 at depth 4 from the \"Kiwipete\" test position.\n\n**Search**\n- Iterative-deepening alpha-beta (negamax) with a transposition table and principal-variation search.\n- Null-move pruning, late-move reductions, killer and history move ordering, a check extension and a simple futility cut.\n- Quiescence search on captures.\n- Draws by repetition within the search line and by the fifty-move counter; insufficient-material positions score 0.\n\n**Root moves**\n- Every root move is searched with a full window, so each `analyze` score is exact, not a bound.\n- `move` uses the same search, so its pick is always `analyze`'s first line.\n- Mate scores are reported above 30000 or below -30000, and nearer mates score higher.\n\n**Evaluation**\n- Material, piece-square tables, and a king table that blends from middlegame to endgame by remaining material.\n- Bonuses for passed pawns, the bishop pair and rooks on open files.\n- Penalties for doubled and isolated pawns.\n- A mop-up term that pushes the enemy king to the edge when ahead, to help finish mates.\n\n**Time and determinism**\n- Stopping is driven mainly by a node budget of 3000 nodes per ms, with a time cap of about 0.8 times the allowed time as a backstop. That makes `move` and `analyze` return the same first line almost every time.\n- On a machine much slower than this one the time cap will decide when to stop, and then `move` and `analyze` could disagree more often.\n\n**Known weaknesses**\n- Full-window root searches cost depth, so the engine is weaker than a normal PVS root.\n- The evaluation is basic: no mobility, king-safety or pawn-structure terms beyond the ones above.\n- It can't see game history, so repetition is only detected within its own search.\n- I only tested it against the random player. I didn't measure its strength against a real engine, and I didn't test the noise-weakened versions or the score-versus-outcome check.",
+ "ttft_ms": 1258,
+ "type": "result",
+ "duration_ms": 177066,
+ "uuid": "85675d1f-0658-4f94-bc93-c0825cfd7259",
+ "ttft_stream_ms": 810,
+ "time_to_request_ms": 71,
+ "first_content_frame_ms": 810,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

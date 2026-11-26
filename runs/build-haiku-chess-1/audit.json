@@ -1,0 +1,44 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p /private/tmp/castle-batch/a88ad589-e91c-4392-bae7-9f77b8d98b67/build-haiku-chess-1/work/tests && cat > /private/tmp/castle-batch/a88ad589-e91c-4392-bae7-9f77b8d98b67/build-haiku-chess-1/work/tests/movegen_check.py <<'EOF'\n# Compares ./engine legal with ./castle legal on random games played by the referee.\nimport random, subprocess, sys, os\nW = os.path.abspath(os.path.join(os.path.dirname("
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cat > tests/slowfind.py <<'EOF'\n# Plays random games through the referee and times ./engine analyze on each position.\nimport random, subprocess, sys, time, os\nW = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))\ndef run(args):\n    return subprocess.run(args, cwd=W, capture_output=True, text=True).stdout\ndef legal_ref(fen):\n    out = run(['./castle', 'legal', fen]).strip()\n    if ':' "
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "cp engine tests/versions/v2_engine && cat > tests/match.py <<'EOF'\n# Plays engine A against engine B through the referee. Usage: match.py A B games ms seed\nimport random, subprocess, sys, os\nW = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))\ndef ref(args):\n    return subprocess.run(['./castle'] + args, cwd=W, capture_output=True, text=True).stdout\ndef legal_ref(fen):\n    out = ref("
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "curl"
+  ],
+  "text": "pgrep -fl \"castle|/engine|curl\" | grep -v pgrep | head; echo; cat /private/tmp/match_v1_v2.out; date"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "curl"
+  ],
+  "text": "ps -o pid,etime,time,stat,command -p $(pgrep -f \"tests/match.py\" | head -1) 2>/dev/null | cut -c1-150; echo; pgrep -fl \"engine move|castle legal|castle apply|castle status|curl\" | cut -c1-120"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "curl"
+  ],
+  "text": "ps -o pid,etime,stat,command -ax | grep -E \"match.py|castle|v1_engine|v2_engine|curl|/engine\" | grep -v grep | cut -c1-160"
+ }
+]

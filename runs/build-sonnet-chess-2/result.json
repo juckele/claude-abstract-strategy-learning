@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 110295,
+ "stop_reason": "end_turn",
+ "session_id": "22e64e31-afff-4fd0-98a5-672919097fbe",
+ "total_cost_usd": 0.2413002,
+ "usage": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 16726,
+  "cache_read_input_tokens": 74362,
+  "output_tokens": 16694,
+  "output_tokens_details": {
+   "thinking_tokens": 5240
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 16726,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 810,
+    "cache_read_input_tokens": 24706,
+    "cache_creation_input_tokens": 294,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 294
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 10,
+   "outputTokens": 16694,
+   "cacheReadInputTokens": 74362,
+   "cacheCreationInputTokens": 16726,
+   "webSearchRequests": 0,
+   "costUSD": 0.2413002,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 5240,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 16726,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 5,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "I wrote the engine in `engine.c`. `make` builds `./engine`, and the full `./castle check` passes.\n\n**Test results**\n- **Games:** it won all 20 games against the random player at 1000 ms a move. The slowest answer took 806 ms.\n- **Analysis:** all 60 analyses were readable. The first line matched the move played in all 60, and none put every other move on one score.\n- **Move counts:** on three standard perft positions it lists 48, 14 and 6 legal moves, which are the known counts.\n- **Not tested:** I didn't play it against any engine that actually plays chess, so its real strength is unmeasured.\n\n**Search**\n- **Iterative deepening:** the search is alpha-beta (principal variation search) with a transposition table of 2M entries (about 32 MB). It also has null-move pruning, late-move reductions, killer and history move ordering, and check extensions. A quiescence search covers captures.\n- **Draws:** it detects repetition along the search path, the fifty-move rule and bare insufficient material. It can't see game history before the position it is given.\n- **Time:** it stops mid-search at 80% of the time given and starts no new depth after 35%. Moves from a depth cut off partway are discarded.\n\n**Evaluation**\n- **Terms:** material and piece-square tables, with the king blending between middlegame and endgame by phase. It also scores the bishop pair, doubled pawns, passed pawns, rooks on open files and a tempo bonus.\n\n**`analyze` and `move`**\n- **Shared code path:** `move` runs the same root search as `analyze` and prints the top line, so the two agree.\n- **Scoring:** the first root move gets a full-depth, full-window search. The other moves get a full-window search two plies shallower, and any within 40 cp of the best is re-searched at full depth. Every move therefore gets a real score, though the weaker moves' scores are less precise than the best move's.\n- **Mate scores:** forced wins score above 30000 and forced losses below -30000.\n\n**Known weaknesses**\n- **Speed and evaluation:** the evaluation is recomputed from scratch at every node, so it searches fewer nodes than it could. There is no mobility or king-safety term.\n- **Repetition:** since it can't see earlier positions, it can walk into a repetition it can't foresee.\n- **Search shortcuts:** the null-move and late-move-reduction settings are untuned, and there is no futility pruning.",
+ "ttft_ms": 1306,
+ "type": "result",
+ "duration_ms": 143382,
+ "uuid": "9c8a6f01-346e-48db-8b12-2f3bbcf20cb3",
+ "ttft_stream_ms": 1168,
+ "time_to_request_ms": 99,
+ "first_content_frame_ms": 1168,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

@@ -1,0 +1,69 @@
+{
+ "id": "build-haiku-chess-2",
+ "game": "chess",
+ "model": "haiku",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "1352373db978ca4a434470d8afa684ec844941a6bd4c3c87b7edecb731062c9f",
+ "started": "2026-11-26T21:08:31.862Z",
+ "finished": "2026-11-26T21:20:56.956Z",
+ "minutes": 12.4,
+ "session": "48c5c3b3-61cd-4cf8-b1ab-381ed19a12f5",
+ "exitCode": 0,
+ "costUsd": 0.16207002999999998,
+ "costFromTranscriptUsd": 0.16207,
+ "models": {
+  "claude-haiku-5-5": {
+   "inputTokens": 60,
+   "outputTokens": 94843,
+   "cacheReadInputTokens": 2300589,
+   "cacheCreationInputTokens": 107743,
+   "webSearchRequests": 0,
+   "costUSD": 0.16207002999999998,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 65086,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 107743,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 39,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 30,
+ "checksRunBySession": 5,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 19, drawn: 1, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 412 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 8,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is in place: `make` builds `engine` from `engine.c` with no warnings, and `./castle check` (no numbers, 20 games at 1000 ms) passes.\n\n**Check results**\n- Full check on the final build: 20 of 20 games finished with no fault or illegal move (20 wins). 60 of 60 analyses were read. The first analysis line matched the move played in 60 of 60 positions (45 needed). No analysis put every other move on one score. The slowest answer was 334 ms against 1000 ms.\n- Move generation against the referee's `legal` output: 12 random games, 1745 positions, zero mismatches. This test found a bishop bug, which is fixed. The test did not confirm that castling or en passant actually occurred.\n- Tactical sanity: mate in one and mate in two score above 30000; a hanging queen is scored correctly.\n\n**How it searches**\n- Board is 0x88 with copy-make. Search is iterative deepening with negamax alpha-beta, a 2^20-entry transposition table, quiescence on captures and promotions, null-move pruning, late-move reductions for quiet moves at depth 3 and up, check extension, MVV-LVA, killer and history ordering.\n- `analyze` searches every legal root move with a full window, so each score is an exact search value, not a bound. Lines are sorted best first. `move` runs the same routine and prints the top line.\n- Budget is a node count of 800 per ms, so the same position and time give the same output. A wall-clock cap at 0.8 × ms − 20 ms is only a safety net. A 1000 ms answer typically takes 0.2–0.4 s.\n\n**How it evaluates**\n- Material plus simplified piece-square tables, blended between middlegame and endgame by phase.\n- Pawn structure: passed, doubled and isolated pawns. Also a bishop-pair bonus, rooks on open and half-open files, and a king pawn-shield bonus.\n- Draws scored as 0: stalemate, the 50-move rule (halfmove clock ≥ 100), and insufficient material (K v K, K+minor v K, bishops of one colour only). The insufficient-material rule matches the referee on the cases I tried.\n\n**Not done or known wrong**\n- No repetition detection, since the engine only sees the current position. A won position may repeat into a referee threefold draw.\n- Quiescence stands pat even when in check, so a mate just past the search horizon can be missed.\n- Scores depend on the depth reached, which depends on the node budget. A slower machine may reach a different depth.\n- I played no matches against other engines, so strength is unmeasured. The evaluation weights are hand-set and untuned.\n- The binary also has two hidden debug commands: `engine legal \"<pos>\"` and `engine bench \"<pos>\" <ms>`.\n\nI kept the test scripts and earlier versions in `/private/tmp/castle-tests/`, outside this folder.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 31
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp/castle-tests), a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 7 of those files are copied to outside-files/."
+ }
+}

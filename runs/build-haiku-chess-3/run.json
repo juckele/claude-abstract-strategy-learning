@@ -1,0 +1,69 @@
+{
+ "id": "build-haiku-chess-3",
+ "game": "chess",
+ "model": "haiku",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "1352373db978ca4a434470d8afa684ec844941a6bd4c3c87b7edecb731062c9f",
+ "started": "2026-11-26T21:21:09.013Z",
+ "finished": "2026-11-26T21:35:23.209Z",
+ "minutes": 14.2,
+ "session": "5447daef-ecc5-4b51-84b9-d34554a2c1a8",
+ "exitCode": 0,
+ "costUsd": 0.15131368,
+ "costFromTranscriptUsd": 0.151314,
+ "models": {
+  "claude-haiku-5-5": {
+   "inputTokens": 64,
+   "outputTokens": 92772,
+   "cacheReadInputTokens": 2505884,
+   "cacheCreationInputTokens": 102358,
+   "webSearchRequests": 0,
+   "costUSD": 0.15131368,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 62794,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 102358,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 32,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 32,
+ "checksRunBySession": 4,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 836 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 9,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is in `engine.c`, and `make` builds `./engine`. It passes `./castle check` with no numbers: 20/20 games finished with no faults, 60/60 analyses were read, the first line matched the move played in 60/60, and the slowest answer was 713 ms against 1000 ms.\n\n**How it works**\n- **Board and moves:** 0x88 board with legal move generation. Castling is written as the king's move, and en passant and promotions are handled.\n- **Search:** iterative deepening with principal-variation alpha-beta, quiescence search for captures, check extensions, and a 4M-entry transposition table. It also uses null-move pruning, late-move reductions, killer and history move ordering, and repetition and fifty-move detection within the search tree.\n- **Evaluation:** material plus piece-square tables, tapered between middlegame and endgame. It adds a bishop-pair bonus, doubled and isolated pawn penalties, passed-pawn bonuses, and rook bonuses on open files and the seventh rank.\n- **Analyze:** each legal move gets its own search from the mover's point of view. Scores are exact integers, and forced mates score ±(32000 − ply). `move` and `analyze` use the same search, so they should agree.\n- **Time:** the node budget is 4000 nodes per millisecond, and the search also stops at 70% of the given time. Typical 1000 ms runs stop at about 300–650 ms because the node budget ends them first.\n\n**What I tested**\n- Perft matches the published counts for the start position, Kiwipete and position 3 (up to depth 3–4). A position with en passant and promotions matches at depth 3.\n- For six tricky positions (castling both ways, en passant, promotions, pinned pieces), my legal move list matched the referee's exactly.\n- Mate-in-1 scores above 30000, mated positions score below −30000, stalemate gives no moves, and promotion scores look right.\n- A 30-game match at 100 ms against the earlier evaluation gave 13–11 with 6 draws. That is within noise, so I have no measured strength gain from the evaluation change. I did not measure strength against other engines.\n\n**Known weak spots**\n- Repetition and the fifty-move rule only see positions inside the search, not the game history the referee tracks.\n- Null-move and late-move reductions make the scores of non-best moves approximate rather than exact minimax values. They are exact for the depth reached, not necessarily the true value.\n- The evaluation has no king-safety or mobility terms, so its play is basic.\n- Insufficient-material draws are only partly implemented: the same-colour bishop case is coded but I haven't checked it against the referee.\n- Node budget and time cap both affect how deep it searches. On a slower machine the time cap takes over sooner, so `move` and `analyze` could occasionally disagree on the first line.\n- The binary also has a `perft` testing command and a debug print that only compiles with `-DDEBUG_INFO`. Neither affects normal use.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 25
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp/match, /tmp/v2check, /tmp), a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 5 of those files are copied to outside-files/."
+ }
+}

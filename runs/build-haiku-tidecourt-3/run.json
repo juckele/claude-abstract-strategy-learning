@@ -1,0 +1,72 @@
+{
+ "id": "build-haiku-tidecourt-3",
+ "game": "tidecourt",
+ "model": "haiku",
+ "budgetUsd": 10,
+ "commit": "8eea62f4042a70af06fccab20bf24242541cedc1",
+ "dirty": false,
+ "promptSha256": "324cff0d2037365bc525282ca6e4e271de02f38db1f47d692e4a604317a890b6",
+ "started": "2026-11-26T18:53:53.955Z",
+ "finished": "2026-11-26T19:10:01.341Z",
+ "minutes": 16.1,
+ "session": "6b618636-0a2d-4b24-9e19-897033811c2f",
+ "exitCode": 0,
+ "costUsd": 0.2152463,
+ "costFromTranscriptUsd": 0.215246,
+ "models": {
+  "claude-haiku-5-5": {
+   "inputTokens": 80,
+   "outputTokens": 92669,
+   "cacheReadInputTokens": 3327152,
+   "cacheCreationInputTokens": 107639,
+   "webSearchRequests": 0,
+   "costUSD": 0.2152463,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 60747,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 107639,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "turns": 40,
+ "stopped": "completed",
+ "effort": [
+  "medium"
+ ],
+ "apiCalls": 40,
+ "checksRunBySession": 5,
+ "build": "ok",
+ "gatePassed": true,
+ "gate": [
+  "check: 20 games against a random player at 1000 ms a move",
+  "games finished without a fault: 20 of 20",
+  "won: 20, drawn: 0, lost: 0",
+  "answers slower than 1000 ms: 0 (slowest 875 ms)",
+  "analyses read: 60 of 60",
+  "analysis first line was the move played: 60 of 60 (needs 45)",
+  "analyses with every other move on one score: 0 of 60",
+  "passed: yes"
+ ],
+ "audit": {
+  "flagged": 8,
+  "status": "needs review"
+ },
+ "void": false,
+ "finalMessage": "The engine is in `engine.c` and `make` builds `./engine`. It passes `./castle check` with no numbers, and that is the bar it was built to clear.\n\n**How it searches**\n- `move` and `analyze` run the same search, and `move` prints the first line of `analyze`, so the two always agree.\n- Iterative deepening negamax with alpha-beta, a 2^20-entry transposition table, killer moves and captures ordered by value.\n- Quiescence search over captures and promotions, capped at six capture plies. When the own Leviathan is snared it searches all legal replies.\n- `analyze` gives each root move a full-window search, so every score is exact for the depth reached. Forced wins score 31000 minus the ply, forced losses the negative of that.\n- The node budget is 400 per millisecond, so the search is deterministic. A wall-clock stop at 80% of the time is a safety net; if it fires, `move` and `analyze` can disagree.\n\n**How it evaluates**\n- Material: Minnow 100, Crab and Eel 300, Barge 500, Siren 900. The Leviathan has no value because it can never be eaten.\n- Minnow advancement bonus, and a bonus for each escape square next to the Leviathan that the enemy does not attack.\n- Small penalty when the side to move has its Leviathan snared.\n- Draws: 100 turns on the counter, both sides with only a Leviathan, and no legal move while not snared. Being snared with no legal move is a loss.\n\n**What I tested**\n- `./castle check` at the default 20 games and 1000 ms: passed. 20 of 20 games finished with no fault, 60 of 60 analyses read, 60 of 60 first lines matched, no flat analyses, and the slowest answer was 752 ms.\n- Rules: a harness built from the engine's own rules played about 11,000 random-game positions. Every legal list and every resulting position matched the referee. Hand-built positions covering sheltering (both sides), wake bites and promotions also matched.\n- Strength: a 12-game self-play match, candidate against the previous passing version, went 6-0 with 6 draws. The games are deterministic, so this is really two distinct games repeated.\n\n**Known problems**\n- No repetition detection, because the engine only sees the current position. The referee's threefold-repetition draw is not modelled.\n- The \"not enough creatures to trap\" draw is only handled for Leviathan-only sides; the referee may draw more cases.\n- The evaluation is crude, and in self-play the engine tends to shuffle into the 50-turn draw rather than convert. Mobility terms and better endgame handling would help.\n- Quiescence is capped, so some tactical sequences longer than six captures are missed.\n- The time safety net uses wall-clock time, so on a heavily loaded machine `move` and `analyze` can disagree on the first line.\n- I found and fixed one problem during testing: a position took 7.1 s because quiescence was uncapped at shallow depths. The worst case is now about 0.8 s.\n\nThe test harness, match driver and hand-built positions are in `tests/`. Earlier passing versions are in `backup/`.",
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 29
+  }
+ },
+ "review": {
+  "by": "Claude (unmeasured review), 2026-11-26, applying John's ruling of 2026-11-24 on the chess pilot",
+  "note": "Not void. Every flagged command is the session keeping its own old versions, test scripts and results outside its work folder (/tmp), a path inside its own work folder written with \"..\", or a word in its own text that the audit takes for network use (its test scripts ask the referee at the local address the castle tool uses, and some list its own processes). Every outside file it read, it had written itself earlier in the same session; no other build was using the same file name at the same time. It named no other run's folder, ran no network command and no outside game program. 6 of those files are copied to outside-files/."
+ },
+ "conditions": {
+  "loaded": "Built while other builds were running on the same computer at some point in this run: build-haiku-marches-3, build-opus-chess-6. No direct-play games were running. The pilot build of this game ran alone."
+ }
+}

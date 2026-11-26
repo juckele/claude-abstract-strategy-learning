@@ -1,0 +1,102 @@
+{
+ "duration_api_ms": 154952,
+ "stop_reason": "end_turn",
+ "session_id": "21496410-f479-47ca-964a-89b0438d543e",
+ "total_cost_usd": 0.31453799999999993,
+ "usage": {
+  "input_tokens": 16,
+  "cache_creation_input_tokens": 21707,
+  "cache_read_input_tokens": 180580,
+  "output_tokens": 20962,
+  "output_tokens_details": {
+   "thinking_tokens": 10320
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 21707,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 1029,
+    "cache_read_input_tokens": 31299,
+    "cache_creation_input_tokens": 417,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 417
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "modelUsage": {
+  "claude-sonnet-5-5": {
+   "inputTokens": 16,
+   "outputTokens": 20962,
+   "cacheReadInputTokens": 180580,
+   "cacheCreationInputTokens": 21707,
+   "webSearchRequests": 0,
+   "costUSD": 0.31453799999999993,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 10320,
+   "cacheCreationEphemeral5mInputTokens": 0,
+   "cacheCreationEphemeral1hInputTokens": 21707,
+   "canonicalModel": "claude-sonnet-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ },
+ "permission_denials": [],
+ "terminal_reason": "completed",
+ "fast_mode_state": "off",
+ "fast_mode_disabled_reason": "sdk_opt_in_required",
+ "subagent_stats": {
+  "spawned": 0,
+  "requested": {
+   "background": 0,
+   "foreground": 0,
+   "unset": 0
+  },
+  "started_in_background": 0,
+  "max_depth": 0,
+  "spawned_by_subagents": 0,
+  "completed": 0,
+  "failed": 0,
+  "killed": {
+   "parent": 0,
+   "user": 0,
+   "system": 0
+  },
+  "refused": {
+   "depth_limit": 0,
+   "concurrency_limit": 0,
+   "budget": 0
+  },
+  "by_type": {}
+ },
+ "safety_stops": 0,
+ "is_error": false,
+ "num_turns": 10,
+ "subtype": "success",
+ "api_error_status": null,
+ "result": "The engine is built (`make` produces `./engine`) and passes the full `./castle check` (20 games at 1000 ms). It won all 20 against the random player, and 59 of 60 analyses had the played move on the first line. I did not test it against any stronger opponent, so its real strength is unknown.\n\n**Search**\n- It uses iterative deepening with negamax and alpha-beta (PVS), with a transposition table of about 48 MB.\n- Move ordering uses the table move, captures (most valuable victim first), killer moves and a history table. It also uses null-move pruning, late-move reductions and a one-ply extension when in check.\n- A capture-only quiescence search runs at the leaves. Repetition inside the search counts as a draw, as does the 100-ply no-capture/no-Minnow-move rule.\n- `analyze` searches every root move to its own exact score. Later iterations use a ±40 window around the previous score and re-search with a full window if the result falls outside it. The scores are real search values, so the gaps between moves are meaningful.\n- Forced mates score 31500 minus the ply, so they sit above 30000, and forced losses sit below -30000.\n- `move` runs the same routine as `analyze` and prints its first line.\n- It stops starting new iterations after about 0.9 million nodes per second of thinking time (or half the time, whichever comes first). That keeps `move` and `analyze` choosing the same move nearly every time.\n- The hard stop is 0.8 × the thinking time minus 30 ms.\n\n**Evaluation**\n- Material values are Minnow 100, Crab 300, Eel 280, Barge 500 and Siren 900.\n- Minnows get a bonus for advancing, and Crabs, Eels and Sirens get a centralisation bonus.\n- The Leviathan is kept home in the middlegame, with a bonus for sheltering. In the endgame it is centralised.\n- When one side is clearly ahead in the endgame, the evaluation pushes the enemy Leviathan to the edge and brings the two Leviathans together.\n- Positions with no Minnows and only one lone Eel or Crab left are scored as draws.\n\n**Known problems**\n- The evaluation has no mobility term, and no Minnow-structure or Leviathan-safety terms beyond the basics.\n- Quiescence doesn't search check evasions, and the draw-by-insufficient-material rule is only an approximation.\n- Repetition detection only sees the current search path. The engine can't see the game's earlier positions.\n- Null-move pruning could misjudge a zugzwang position.\n- The slowest answer was 1012 ms at a 1000 ms budget. That is far inside the stop limit, but I don't know why it ran over the engine's own 800 ms cutoff.\n\nThe only files are `engine.c` and `Makefile`.",
+ "ttft_ms": 1331,
+ "type": "result",
+ "duration_ms": 209763,
+ "uuid": "7418d3d7-8156-498d-989d-b6466d7f45a4",
+ "ttft_stream_ms": 989,
+ "time_to_request_ms": 151,
+ "first_content_frame_ms": 989,
+ "queued_turn_count": 0,
+ "result_index": 0,
+ "credential_expires_at": "2026-12-12T11:10:55.240Z"
+}

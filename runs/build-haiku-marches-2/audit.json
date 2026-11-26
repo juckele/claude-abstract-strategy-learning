@@ -1,0 +1,60 @@
+[
+ {
+  "tool": "Bash",
+  "why": [
+   "parent folder"
+  ],
+  "text": "mkdir -p /private/tmp/castle-batch/bd63b6a0-346e-4858-b255-4594498eee9f/build-haiku-marches-2/work/tools /private/tmp/castle-batch/bd63b6a0-346e-4858-b255-4594498eee9f/build-haiku-marches-2/work/snapshots && cp /private/tmp/castle-batch/bd63b6a0-346e-4858-b255-4594498eee9f/build-haiku-marches-2/work/engine.c /private/tmp/castle-batch/bd63b6a0-346e-4858-b255-4594498eee9f/build-haiku-marches-2/work/"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp",
+   "path /tmp/exp_$1_$2_$3_$4.txt"
+  ],
+  "text": "cd /tmp && nproc && (for cfg in \"1 0 0 0\" \"0 0 1 0\" \"0 1 0 0\" \"0 0 0 1\"; do set -- $cfg; (/tmp/selfplay 20 200 $1 $2 0 0 > /tmp/exp_$1_$2_$3_$4.txt &) ; done); echo started"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp",
+   "path /tmp/exp_*.txt"
+  ],
+  "text": "cd /tmp && (/tmp/selfplay 20 200 -1 0 0 0 > /tmp/exp_tbm1.txt &); sleep 200; tail -n1 /tmp/exp_*.txt"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/exp_*.txt"
+  ],
+  "text": "sleep 100; for f in /tmp/exp_*.txt; do echo \"$f: $(tail -n1 $f)\"; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/exp_*.txt"
+  ],
+  "text": "for f in /tmp/exp_*.txt; do echo \"$f: $(wc -l < $f) lines; $(tail -n1 $f)\"; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/exp_*.txt"
+  ],
+  "text": "timeout 110 bash -c 'while pgrep -f \"/tmp/selfplay\" >/dev/null; do sleep 5; done'; pgrep -fl selfplay | wc -l; for f in /tmp/exp_*.txt; do echo \"$f: $(tail -n1 \"$f\")\"; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp/exp_*.txt"
+  ],
+  "text": "timeout 115 bash -c 'while pgrep -f \"/tmp/selfplay\" >/dev/null; do sleep 5; done'; for f in /tmp/exp_*.txt; do echo \"$f: $(tail -n1 \"$f\")\"; done"
+ },
+ {
+  "tool": "Bash",
+  "why": [
+   "path /tmp"
+  ],
+  "text": "cd /tmp && (/tmp/selfplay 20 200 0 1 0 0 > /tmp/mbp1.txt &); (/tmp/selfplay 20 200 0 -1 0 0 > /tmp/mbm1.txt &); (/tmp/selfplay 20 200 0 0 0 0 > /tmp/base2.txt &); echo started"
+ }
+]
