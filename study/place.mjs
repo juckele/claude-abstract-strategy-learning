@@ -11,6 +11,9 @@
 //
 //   node study/place.mjs [--game marches] [--samples 400] [--boot 400] [--by model|model,view|model,list|...]
 //   node study/place.mjs --who opponent --by opponent     places the opponents (see grade.mjs --opponent)
+//   node study/place.mjs --judge grades-deep.json         judges by a second grading (grade.mjs --file): what the
+//       weakened engine would play still comes from the usual grading, which is the search the rungs really
+//       run, but what each move gave up, the model's and the rung's alike, is read from the second one
 //
 // Prints a table and writes analysis/placement-<game>.json. The mix is reported as engine share E and as the
 // ratio of random to engine, (100 - E) / E, whose log is the natural axis. The range given is a 90% interval
@@ -35,8 +38,22 @@ for (const id of readdirSync(filedFolder())) {
   const run = JSON.parse(readFileSync(join(dir, 'run.json'), 'utf8'));
   if (run.game !== game.name || run.trial || run.dirty || run.void) continue;
   const grades = JSON.parse(readFileSync(join(dir, file), 'utf8'));
-  games.push({ id, model: run.model, view: run.view, list: run.list ? 'list' : 'nolist', opponent: run.opponent, grader: grades.grader.engine,
-    moves: grades.moves.filter(m => !m.error && m.scores) });
+  let moves = grades.moves.filter(m => !m.error && m.scores), judgedBy = grades.grader;
+  // lossOf[i]: what the i-th move of the usual grading gave up. By the usual grading itself, or by the judge's.
+  for (const m of moves) m.lossOf = m.scores.map(s => Math.min(m.scores[0] - s, margin));
+  if (arg.judge) {
+    if (!existsSync(join(dir, arg.judge))) continue;
+    const second = JSON.parse(readFileSync(join(dir, arg.judge), 'utf8'));
+    judgedBy = second.grader;
+    const byPly = new Map(second.moves.filter(m => !m.error && m.lineMoves).map(m => [m.ply, m]));
+    moves = moves.filter(m => m.lineMoves && byPly.has(m.ply));
+    for (const m of moves) {
+      const j = byPly.get(m.ply), score = new Map(j.lineMoves.map((mv, i) => [mv, j.scores[i]]));
+      m.lossOf = m.lineMoves.map(mv => Math.min(j.scores[0] - score.get(mv), margin));
+      m.cappedLoss = j.cappedLoss; m.rank = j.rank;
+    }
+  }
+  games.push({ id, model: run.model, view: run.view, list: run.list ? 'list' : 'nolist', opponent: run.opponent, grader: `${judgedBy.engine} at ${judgedBy.timeMs} ms`, moves });
 }
 if (!games.length) { console.error('no graded games; run study/grade.mjs first'); process.exit(1); }
 
@@ -45,7 +62,7 @@ const GRID = Array.from({ length: 61 }, (_, i) => -2 + i * 0.1);
 // What a weakened engine loses on average in one position, for every mix on the grid. The same random
 // numbers are used for every mix, so the curve over the grid is smooth and rising.
 const rng = mulberry32(12345);
-function expectedLosses(scores) {
+function expectedLosses(scores, lossOf) {
   const top = scores[0], capped = scores.map(s => Math.min(top - s, margin)), n = scores.length;
   const total = new Float64Array(GRID.length);
   const u = new Float64Array(n);
@@ -55,7 +72,7 @@ function expectedLosses(scores) {
       const noise = scale * 10 ** GRID[g];
       let best = -Infinity, pick = 0;
       for (let i = 0; i < n; i++) { const t = noise * u[i] - capped[i]; if (t > best) { best = t; pick = i; } }
-      total[g] += capped[pick];
+      total[g] += lossOf[pick];
     }
   }
   return total.map(t => t / samples);
@@ -64,10 +81,9 @@ for (const g of games) {
   g.lost = 0; g.curve = new Float64Array(GRID.length); g.randomLoss = 0;
   for (const m of g.moves) {
     g.lost += m.cappedLoss;
-    const e = expectedLosses(m.scores);
+    const e = expectedLosses(m.scores, m.lossOf);
     for (let i = 0; i < GRID.length; i++) g.curve[i] += e[i];
-    const top = m.scores[0];
-    g.randomLoss += m.scores.reduce((s, x) => s + Math.min(top - x, margin), 0) / m.scores.length;
+    g.randomLoss += m.lossOf.reduce((s, x) => s + x, 0) / m.lossOf.length;
   }
 }
 
@@ -105,5 +121,5 @@ for (const r of rows) {
     + `${(r.bestMoveShare * 100).toFixed(0)}%`.padStart(11) + `  ${fmtShare(r.engineShare)}% engine (1 to ${r.randomPartsPerEnginePart}); 90% range ${fmtShare(r.engineShare90[0])}% to ${fmtShare(r.engineShare90[1])}%${r.atEdgeOfGrid ? '  (off the scale tried)' : ''}`);
 }
 mkdirSync(join(root, 'analysis'), { recursive: true });
-writeFileSync(join(root, 'analysis', `placement-${game.name}${arg.who === 'opponent' ? '-opponents' : ''}${keys.join('-') === 'model' ? '' : '-by-' + keys.join('-')}.json`),
+writeFileSync(join(root, 'analysis', `placement-${game.name}${arg.who === 'opponent' ? '-opponents' : ''}${arg.judge ? '-judged-by-' + arg.judge.replace(/\.json$/, '') : ''}${keys.join('-') === 'model' ? '' : '-by-' + keys.join('-')}.json`),
   JSON.stringify({ game: game.name, by: keys, samples, bootstraps: boots, noiseScale: scale, margin, rows }, null, 1) + '\n');

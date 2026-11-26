@@ -20,4 +20,8 @@ for item in "$@"; do
   if ! node "$here/spent.mjs" --below "$limit"; then echo "=== stopped before $item: spending has reached \$$limit"; exit 0; fi
   CASTLE_RUNS="$base/$(uuidgen | tr 'A-Z' 'a-z')" node "$here/run-build.mjs" --game "$game" --model "$model" --id "build-$model-$game-$n" --budget 10
   echo "=== finished $game $item (exit $?)"
+  # A build the API refused or cut off (the account's usage limit, say) ends the chain: every build after it
+  # would fail the same way and use up its id.
+  filed="${CASTLE_FILED:-$here/../runs}/build-$model-$game-$n/run.json"
+  if [ -f "$filed" ] && grep -q '"stopped": "api_error"' "$filed"; then echo "=== stopped the chain: the API refused or cut off $item"; exit 1; fi
 done

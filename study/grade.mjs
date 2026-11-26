@@ -13,6 +13,9 @@
 // grades-opponent.json: a check on the method, since a rung graded this way should land on its own share. --random grades moves made by the random player in match logs, to give the bottom of the scale;
 // the result goes to <folder>/random-grades.json.
 //
+// --file <name> writes the grading under another name, such as grades-deep.json for a grading made with more
+// time (--time-ms 5000). place.mjs --judge <name> then judges by that grading.
+//
 // A loss is capped at the game's margin (60 points in Marches), the same cap the weakened players use, so one
 // move that throws away a won game doesn't swamp the mean.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -39,7 +42,7 @@ async function grade(game, analyst, before, move) {
   // scores: the engine's score for every legal move, best first. place.mjs uses them to work out what a
   // weakened engine would have lost in this same position.
   return { legalMoves: legal.length, rank: at + 1, best: lines[0].move, bestScore: lines[0].score, score: lines[at].score, loss, cappedLoss: Math.min(loss, game.mix.margin),
-    scores: lines.map(l => l.score) };
+    scores: lines.map(l => l.score), lineMoves: lines.map(l => l.move) };
 }
 async function pool(items, work) {
   const out = new Array(items.length);
@@ -80,7 +83,7 @@ if (arg.random) {
   const dirs = arg.runs.length ? arg.runs.map(d => resolve(d)) : readdirSync(filedFolder()).map(d => join(filedFolder(), d));
   for (const dir of dirs) {
     if (!existsSync(join(dir, 'game.json')) || !existsSync(join(dir, 'run.json'))) continue;
-    const file = arg.opponent ? 'grades-opponent.json' : 'grades.json';
+    const file = arg.file || (arg.opponent ? 'grades-opponent.json' : 'grades.json');
     if (existsSync(join(dir, file)) && !arg.again) continue;
     const run = JSON.parse(readFileSync(join(dir, 'run.json'), 'utf8')), log = JSON.parse(readFileSync(join(dir, 'game.json'), 'utf8'));
     if (run.kind !== 'direct-play') continue;
