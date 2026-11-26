@@ -14,6 +14,10 @@
 //   node study/place.mjs --judge grades-deep.json         judges by a second grading (grade.mjs --file): what the
 //       weakened engine would play still comes from the usual grading, which is the search the rungs really
 //       run, but what each move gave up, the model's and the rung's alike, is read from the second one
+//   node study/place.mjs --decided skip                   leaves out positions where the grader's best move is
+//       a forced win or a forced loss (a score beyond 30000). There the grader's scores are on two scales at
+//       once: a move it has proved winning scores above 30000 and a move it only judges to be winning scores
+//       in points, so the gap between them says nothing about how much worse the second move is.
 //
 // Prints a table and writes analysis/placement-<game>.json. The mix is reported as engine share E and as the
 // ratio of random to engine, (100 - E) / E, whose log is the natural axis. The range given is a 90% interval
@@ -32,6 +36,7 @@ const { scale, margin } = game.mix;
 
 // Every graded game of this game, with what its run says about it.
 const games = [];
+let skipped = 0, kept = 0;
 for (const id of readdirSync(filedFolder())) {
   const dir = join(filedFolder(), id);
   if (!existsSync(join(dir, file))) continue;
@@ -40,7 +45,7 @@ for (const id of readdirSync(filedFolder())) {
   const grades = JSON.parse(readFileSync(join(dir, file), 'utf8'));
   let moves = grades.moves.filter(m => !m.error && m.scores), judgedBy = grades.grader;
   // lossOf[i]: what the i-th move of the usual grading gave up. By the usual grading itself, or by the judge's.
-  for (const m of moves) m.lossOf = m.scores.map(s => Math.min(m.scores[0] - s, margin));
+  for (const m of moves) { m.lossOf = m.scores.map(s => Math.min(m.scores[0] - s, margin)); m.graderTop = m.scores[0]; }
   if (arg.judge) {
     if (!existsSync(join(dir, arg.judge))) continue;
     const second = JSON.parse(readFileSync(join(dir, arg.judge), 'utf8'));
@@ -50,9 +55,10 @@ for (const id of readdirSync(filedFolder())) {
     for (const m of moves) {
       const j = byPly.get(m.ply), score = new Map(j.lineMoves.map((mv, i) => [mv, j.scores[i]]));
       m.lossOf = m.lineMoves.map(mv => Math.min(j.scores[0] - score.get(mv), margin));
-      m.cappedLoss = j.cappedLoss; m.rank = j.rank;
+      m.cappedLoss = j.cappedLoss; m.rank = j.rank; m.graderTop = j.scores[0];
     }
   }
+  if (arg.decided === 'skip') { const all = moves.length; moves = moves.filter(m => Math.abs(m.graderTop) <= 30000); skipped += all - moves.length; kept += moves.length; }
   games.push({ id, model: run.model, view: run.view, list: run.list ? 'list' : 'nolist', opponent: run.opponent, grader: `${judgedBy.engine} at ${judgedBy.timeMs} ms`, moves });
 }
 if (!games.length) { console.error('no graded games; run study/grade.mjs first'); process.exit(1); }
@@ -114,12 +120,13 @@ for (const [name, set] of [...groups].sort()) {
     // A higher ratio is a weaker player, so the low end of the ratio is the high end of the share.
     engineShare90: [+share(hi).toFixed(2), +share(lo).toFixed(2)], atEdgeOfGrid: x <= GRID[0] || x >= GRID.at(-1) });
 }
-console.log(`${game.name}: graded by ${[...new Set(games.map(g => g.grader))].join(', ')}; ${games.length} games`);
+console.log(`${game.name}: graded by ${[...new Set(games.map(g => g.grader))].join(', ')}; ${games.length} games` +
+  (arg.decided === 'skip' ? `; ${skipped} positions the grader had solved left out, ${kept} kept` : ''));
 console.log('group'.padEnd(26) + 'games moves  lost/move  random would lose  best move  plays like');
 for (const r of rows) {
   console.log(r.group.padEnd(26) + String(r.games).padStart(5) + String(r.moves).padStart(6) + String(r.pointsLostAMove).padStart(11) + String(r.randomMoverWouldLose).padStart(19)
     + `${(r.bestMoveShare * 100).toFixed(0)}%`.padStart(11) + `  ${fmtShare(r.engineShare)}% engine (1 to ${r.randomPartsPerEnginePart}); 90% range ${fmtShare(r.engineShare90[0])}% to ${fmtShare(r.engineShare90[1])}%${r.atEdgeOfGrid ? '  (off the scale tried)' : ''}`);
 }
 mkdirSync(join(root, 'analysis'), { recursive: true });
-writeFileSync(join(root, 'analysis', `placement-${game.name}${arg.who === 'opponent' ? '-opponents' : ''}${arg.judge ? '-judged-by-' + arg.judge.replace(/\.json$/, '') : ''}${keys.join('-') === 'model' ? '' : '-by-' + keys.join('-')}.json`),
-  JSON.stringify({ game: game.name, by: keys, samples, bootstraps: boots, noiseScale: scale, margin, rows }, null, 1) + '\n');
+writeFileSync(join(root, 'analysis', `placement-${game.name}${arg.who === 'opponent' ? '-opponents' : ''}${arg.judge ? '-judged-by-' + arg.judge.replace(/\.json$/, '') : ''}${keys.join('-') === 'model' ? '' : '-by-' + keys.join('-')}${arg.decided === 'skip' ? '-undecided' : ''}.json`),
+  JSON.stringify({ game: game.name, by: keys, decidedPositions: arg.decided === 'skip' ? { skipped, kept } : 'kept', samples, bootstraps: boots, noiseScale: scale, margin, rows }, null, 1) + '\n');

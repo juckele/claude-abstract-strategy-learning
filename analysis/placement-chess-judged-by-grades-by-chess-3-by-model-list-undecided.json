@@ -1,0 +1,65 @@
+{
+ "game": "chess",
+ "by": [
+  "model",
+  "list"
+ ],
+ "decidedPositions": {
+  "skipped": 262,
+  "kept": 1195
+ },
+ "samples": 400,
+ "bootstraps": 400,
+ "noiseScale": 150,
+ "margin": 1000,
+ "rows": [
+  {
+   "group": "haiku / nolist",
+   "games": 8,
+   "moves": 334,
+   "pointsLostAMove": 128.57,
+   "randomMoverWouldLose": 292.49,
+   "bestMoveShare": 0.293,
+   "logRatio": 1.1,
+   "randomPartsPerEnginePart": 12.6,
+   "engineShare": 7.36,
+   "engineShare90": [
+    5.52,
+    10.31
+   ],
+   "atEdgeOfGrid": false
+  },
+  {
+   "group": "opus / nolist",
+   "games": 16,
+   "moves": 606,
+   "pointsLostAMove": 73.64,
+   "randomMoverWouldLose": 279.36,
+   "bestMoveShare": 0.398,
+   "logRatio": 0.64,
+   "randomPartsPerEnginePart": 4.4,
+   "engineShare": 18.59,
+   "engineShare90": [
+    15.8,
+    22.44
+   ],
+   "atEdgeOfGrid": false
+  },
+  {
+   "group": "sonnet / nolist",
+   "games": 8,
+   "moves": 255,
+   "pointsLostAMove": 104.05,
+   "randomMoverWouldLose": 298.15,
+   "bestMoveShare": 0.314,
+   "logRatio": 0.72,
+   "randomPartsPerEnginePart": 5.2,
+   "engineShare": 16.11,
+   "engineShare90": [
+    9.44,
+    37.02
+   ],
+   "atEdgeOfGrid": false
+  }
+ ]
+}

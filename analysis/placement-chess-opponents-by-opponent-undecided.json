@@ -1,0 +1,80 @@
+{
+ "game": "chess",
+ "by": [
+  "opponent"
+ ],
+ "decidedPositions": {
+  "skipped": 252,
+  "kept": 1203
+ },
+ "samples": 400,
+ "bootstraps": 400,
+ "noiseScale": 150,
+ "margin": 1000,
+ "rows": [
+  {
+   "group": "mix:15:cmd:build/pilot-opus-chess-1/engine",
+   "games": 12,
+   "moves": 443,
+   "pointsLostAMove": 78.82,
+   "randomMoverWouldLose": 339.57,
+   "bestMoveShare": 0.316,
+   "logRatio": 0.87,
+   "randomPartsPerEnginePart": 7.4,
+   "engineShare": 11.92,
+   "engineShare90": [
+    10.41,
+    13.72
+   ],
+   "atEdgeOfGrid": false
+  },
+  {
+   "group": "mix:30:cmd:build/pilot-opus-chess-1/engine",
+   "games": 4,
+   "moves": 169,
+   "pointsLostAMove": 23.24,
+   "randomMoverWouldLose": 290.39,
+   "bestMoveShare": 0.467,
+   "logRatio": 0.25,
+   "randomPartsPerEnginePart": 1.8,
+   "engineShare": 36.07,
+   "engineShare90": [
+    34.05,
+    38.08
+   ],
+   "atEdgeOfGrid": false
+  },
+  {
+   "group": "mix:50:cmd:build/pilot-opus-chess-1/engine",
+   "games": 4,
+   "moves": 147,
+   "pointsLostAMove": 16.43,
+   "randomMoverWouldLose": 327.61,
+   "bestMoveShare": 0.469,
+   "logRatio": 0.14,
+   "randomPartsPerEnginePart": 1.4,
+   "engineShare": 41.76,
+   "engineShare90": [
+    37.48,
+    46.09
+   ],
+   "atEdgeOfGrid": false
+  },
+  {
+   "group": "mix:5:cmd:build/pilot-opus-chess-1/engine",
+   "games": 12,
+   "moves": 444,
+   "pointsLostAMove": 136.91,
+   "randomMoverWouldLose": 338.36,
+   "bestMoveShare": 0.218,
+   "logRatio": 1.18,
+   "randomPartsPerEnginePart": 15.3,
+   "engineShare": 6.15,
+   "engineShare90": [
+    5.21,
+    7.08
+   ],
+   "atEdgeOfGrid": false
+  }
+ ]
+}
