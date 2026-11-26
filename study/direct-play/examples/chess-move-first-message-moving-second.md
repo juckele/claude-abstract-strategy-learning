@@ -26,8 +26,7 @@ adds the letter of the new piece in lower case: `e7e8q`. Castling is written as 
 
 ## Draws
 
-The referee ends the game as a draw on stalemate, threefold repetition, the fifty-move rule or insufficient
-material. Your engine is given only the current position, so it can't see earlier positions of the game.
+The game is a draw on stalemate, threefold repetition, the fifty-move rule or insufficient material.
 
 ## The game starts
 

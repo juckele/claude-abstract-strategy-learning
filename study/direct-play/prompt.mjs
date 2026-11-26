@@ -16,7 +16,7 @@
 //   node study/direct-play/prompt.mjs <game> <position|move> <list|nolist> illegal "<position>" [the answer]
 //
 // prints the message. The game text is the same text the engine-building runs get (see
-// ../engine-build/build-prompts.sh).
+// ../engine-build/build-prompts.sh), except the note on draws, which there is written for an engine.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -25,8 +25,8 @@ import { gameNamed } from '../../referee/games/index.js';
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..', '..');
 const GAME_TEXT = {
   marches: ['game/rules.md'],
-  chess: ['game/chess.md', 'study/engine-build/draws-chess.md'],
-  tidecourt: ['novelty/descriptions/control-chess.md', 'game/tidecourt-notation.md', 'study/engine-build/draws-tidecourt.md'],
+  chess: ['game/chess.md', 'study/direct-play/draws-chess.md'],
+  tidecourt: ['novelty/descriptions/control-chess.md', 'game/tidecourt-notation.md', 'study/direct-play/draws-tidecourt.md'],
 };
 export const VIEWS = ['position', 'move'];
 const EACH_TURN = {

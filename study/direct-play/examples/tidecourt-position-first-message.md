@@ -107,8 +107,7 @@ A position can also be drawn as a board, with row 8 at the top and the same char
 
 ## Draws
 
-The referee ends the game as a draw in the cases the rules list. Your engine is given only the current
-position, so it can't see earlier positions of the game.
+The game is a draw in the cases the rules list.
 
 ## The game starts
 

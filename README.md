@@ -32,6 +32,10 @@ has not started.
     made from**, and by several once more builds are in.
   - Listing the legal moves does not help: every model places lower with the list (Opus 5.4% against 11%)
     and spends less on each move.
+- **Direct play at chess and Tidecourt (started 2026-11-26).** The same conversation as for Marches, against
+  weakened versions of the pilot chess and Tidecourt engines, to compare a model's own play at a game it knows,
+  the same game under other names, and a game nobody knows. These games are played while builds load the
+  computer, so they are placed by the grading of their moves, not by their results.
 - **Not done:** the rest of the batch of builds (stopped once by the account's usage limit and restarted),
   rating the built engines against each other, charts, and the post.
 - **Spent on measured runs:** $98.17 of the $200 budget by the end of 2026-11-25, of which $6.99 went on three
@@ -102,7 +106,7 @@ Having an LLM write a tool pays off in two separate ways:
 - Cheating voids a run: using the web, another game-playing program, or files outside the run's folder. Every
   transcript is checked for it. A void run is kept on file and its cost counts as spent, but its engine and
   its numbers are not used, and the run is repeated.
-- Budget for measured runs: under $200 at list price. Up to $500 only if the extra data is clearly worth it.
+- Budget for measured runs: under $200 at list price to begin with; raised to $300 on 2026-11-25 (John).
 
 ## Recording for the post and the video
 
