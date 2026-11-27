@@ -1,0 +1,53 @@
+{
+ "id": "play-sonnet-chess-vs15-position-first-2",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "chess",
+ "model": "sonnet",
+ "side": "w",
+ "sideName": "White",
+ "opponent": "mix:15:cmd:build/pilot-opus-chess-1/engine",
+ "view": "position",
+ "list": false,
+ "seed": 805,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 6,
+ "commit": "3111e7303a744fa424fb3fd0520d54e79bbeb610",
+ "dirty": false,
+ "firstMessageSha256": "aca9dd8e9855fb7d529f5e1481e4a3ec64a26e8ea3977f78eabca62416c0206c",
+ "started": "2026-11-27T04:08:37.930Z",
+ "finished": "2026-11-27T04:29:04.646Z",
+ "minutes": 20.4,
+ "session": "a8434706-9670-41d2-9d73-8839d8ed045e",
+ "outcome": "loss",
+ "result": {
+  "winner": "b",
+  "reason": "checkmate"
+ },
+ "stopped": null,
+ "plies": 110,
+ "modelMoves": 55,
+ "calls": 55,
+ "illegalAnswers": 0,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 0,
+ "costUsd": 3.11917,
+ "costFromTranscriptUsd": 3.11917,
+ "costPerMoveUsd": 0.056712,
+ "apiCalls": 58,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ }
+}

@@ -8,7 +8,7 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-26, 23:15 EST): every build is done, the direct-play games are graded by four judges a game, and
+Status (2026-11-27, 00:45 EST): every build is done, the direct-play games are graded by four judges a game, and
 the built engines have played each other and the ladders. The headline: an engine that Sonnet or Haiku wrote
 for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's own play is graded at about 18%.
 
@@ -28,11 +28,12 @@ for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's
   Sonnet writes the engine once and stops (4 to 14 calls). Haiku and Opus test versions against each other.
   An Opus build took from 38 minutes (the Tidecourt pilot) to six hours.
   Every Opus build after the pilot ran beside two other builds and cost more than the pilot of its game.
-- **Direct play.** 192 games in one conversation each: 128 of Marches, 32 of chess and 32 of Tidecourt, against
+- **Direct play.** 224 games in one conversation each: 128 of Marches, 48 of chess and 48 of Tidecourt, against
   weakened versions ("rungs") of the pilot Opus engine of the game. Half show the position each turn and half
   only the last move; that makes no consistent difference. Records are in `runs/play-*` and
-  `runs/pilot-play-*`. The chess and Tidecourt games were played while builds loaded the computer, so the
-  rungs searched less than on a quiet computer and the results of those games are not used.
+  `runs/pilot-play-*`. The first 32 games each of chess and Tidecourt were played while builds loaded the
+  computer, so the rungs searched less than on a quiet computer and the results of those games are not used.
+  The last 16 of each (a second game of every cell for Sonnet and Haiku) were played on a quiet computer.
 - **Models are placed by the grading of their moves, not by results** (`study/grade.mjs`, `study/place.mjs`,
   tables in `analysis/`, `node study/judges.mjs by-model-list -undecided` for the table below). An engine
   analyses every position a model faced, and the model's average loss against the engine's best move is set
@@ -49,14 +50,17 @@ for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's
 
   | Game | Opus | Sonnet | Haiku |
   |---|---|---|---|
-  | Chess | 17.6% (16.0 to 18.6) | 14.8% (14.1 to 16.1) | 6.9% (6.4 to 7.4) |
-  | Tidecourt | 18.2% (17.5 to 19.4) | 9.3% (7.9 to 10.9) | 8.5% (7.3 to 10.2) |
+  | Chess | 17.6% (16.0 to 18.6) | 16.3% (15.1 to 18.1) | 7.0% (6.8 to 7.3) |
+  | Tidecourt | 18.2% (17.6 to 19.4) | 10.4% (9.8 to 11.3) | 7.7% (7.2 to 8.7) |
   | Marches | 11.1% (9.1 to 12.4) | 7.3% (6.8 to 7.6) | 4.3% (3.9 to 4.8) |
 
-  The range is between judges. Each judge's own 90% interval is wider where games are few: Sonnet at chess
-  (8 games) is 9% to 37% by one judge. Given the list of legal moves at Marches every model places lower:
+  The range is between judges. Each judge's own 90% interval is wider: Sonnet at chess (16 games) is 13% to
+  26% by one judge, so Opus and Sonnet are not told apart at chess. At Tidecourt they are: Sonnet's widest
+  interval is 9% to 14% and Opus's narrowest 14% to 22%. Chess and Tidecourt rest on 16 games a model, Marches
+  on 32 to 36. The one clear effect of the view is Haiku at chess: 10.6% told only the last move and 5.0%
+  shown the position (8 games each). Given the list of legal moves at Marches every model places lower:
   Opus 6.2%, Sonnet 3.9%, Haiku 2.6%. The rungs' own moves, graded the same way, land near their own shares
-  (chess 50, 30, 15, 5 come out 42, 36, 12, 6.2). Each game's ladder is made from its own pilot engine, so a
+  (chess 50, 30, 15, 5 come out 42, 36, 13, 5.8). Each game's ladder is made from its own pilot engine, so a
   share at one game is not the same strength as that share at another.
 - **Sonnet's and Haiku's engines against the ladder** (`matches/batch/<game>-rungs/`). Each engine played the
   pilot Opus engine at full strength and at the 50% and 30% rungs (12 games each) and the 15% rung (4 games).
@@ -82,11 +86,10 @@ for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's
   direct-play game running. Other programs were still busy at times: the load average was 4.5 to 7 (4 is the
   matches alone) for the last quarter of the Tidecourt league, the whole Marches league and about half of the
   second round of ladder games. Both engines in a game are slowed alike.
-- **Not done:** charts, the playable page, and the post. Open questions: whether to play more games where a
-  placement rests on eight (Sonnet and Haiku at chess and Tidecourt), and three fixes to the task text that
-  wait for review.
-- **Spent on measured runs:** $197.64 of the $300 budget. Direct play: Marches $76.70, Tidecourt $28.15,
-  chess $18.43. Builds, the three void ones included: chess $30.04, Marches $25.49, Tidecourt $18.82. The
+- **Not done:** charts, the playable page, and the post. Open: three fixes to the task text that wait for
+  review.
+- **Spent on measured runs:** $216.14 of the $300 budget. Direct play: Marches $76.70, Tidecourt $37.24,
+  chess $27.84. Builds, the three void ones included: chess $30.04, Marches $25.49, Tidecourt $18.82. The
   matches and the grading cost nothing.
 
 ## The claim under test

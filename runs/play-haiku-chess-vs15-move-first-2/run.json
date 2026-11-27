@@ -1,0 +1,53 @@
+{
+ "id": "play-haiku-chess-vs15-move-first-2",
+ "kind": "direct-play",
+ "trial": false,
+ "game": "chess",
+ "model": "haiku",
+ "side": "w",
+ "sideName": "White",
+ "opponent": "mix:15:cmd:build/pilot-opus-chess-1/engine",
+ "view": "move",
+ "list": false,
+ "seed": 827,
+ "timeMs": 1000,
+ "openingPlies": 0,
+ "budgetUsd": 6,
+ "commit": "3111e7303a744fa424fb3fd0520d54e79bbeb610",
+ "dirty": false,
+ "firstMessageSha256": "c6c0375cf79441d2ec9fd2ba0559d5cc1e6cb25576396fb91fe21b4f3eaebb13",
+ "started": "2026-11-27T04:29:04.878Z",
+ "finished": "2026-11-27T04:35:46.508Z",
+ "minutes": 6.7,
+ "session": "972cd275-f03d-42b8-92ca-716c8429c3e8",
+ "outcome": "win",
+ "result": {
+  "winner": "w",
+  "reason": "checkmate"
+ },
+ "stopped": null,
+ "plies": 101,
+ "modelMoves": 51,
+ "calls": 53,
+ "illegalAnswers": 2,
+ "repliesWithNoMoveLine": 0,
+ "movesWithAnIllegalAnswer": 2,
+ "costUsd": 0.062359,
+ "costFromTranscriptUsd": 0.062359,
+ "costPerMoveUsd": 0.001223,
+ "apiCalls": 53,
+ "effort": [
+  "medium"
+ ],
+ "audit": {
+  "flagged": 0,
+  "status": "clean"
+ },
+ "void": false,
+ "redacted": {
+  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "replacements": {
+   "transcript.jsonl": 3
+  }
+ }
+}
