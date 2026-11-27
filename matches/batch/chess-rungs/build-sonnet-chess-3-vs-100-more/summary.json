@@ -1,0 +1,97 @@
+{
+ "game": "chess",
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "pairs": 4,
+ "seed": 3,
+ "jobs": 4,
+ "minutes": 1.8,
+ "matches": [
+  {
+   "name": "match",
+   "a": "cmd:build/build-sonnet-chess-3/engine",
+   "b": "mix:100:cmd:build/pilot-opus-chess-1/engine",
+   "games": 8,
+   "aWins": 0,
+   "draws": 0,
+   "bWins": 8,
+   "aScore": 0,
+   "meanPlies": 86,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 100,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 93,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 84,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 123,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "003a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 88,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "003b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 101,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "004a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 60,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "004b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 39,
+     "margin": null,
+     "fault": null
+    }
+   ]
+  }
+ ]
+}

@@ -37,9 +37,20 @@ for (const game of ['chess', 'tidecourt', 'marches']) {
     }
     const shares = [...new Set(Object.values(cells).flatMap(c => Object.keys(c)))].sort((a, b) => b - a);
     console.log(`against the Opus pilot's engine at each share: score (wins-draws-losses)`);
-    console.log(`  ${''.padEnd(26)} ${shares.map(s => `vs ${s}%`.padStart(16)).join('')}`);
+    // The share at which the build would come out even: between the two neighbouring rungs whose scores are
+    // either side of a half (the strongest such pair), a straight line in the logarithm of the share.
+    const even = c => {
+      const pts = shares.filter(s => c[s]).map(s => [Number(s), c[s].aScore]);
+      if (pts[0][1] >= 0.5) return `${pts[0][0]}% or more`;
+      for (let i = 1; i < pts.length; i++) {
+        const [hi, lo] = [pts[i - 1], pts[i]];
+        if (lo[1] >= 0.5) return `about ${Math.round(Math.exp(Math.log(hi[0]) + (0.5 - hi[1]) / (lo[1] - hi[1]) * (Math.log(lo[0]) - Math.log(hi[0]))))}%`;
+      }
+      return `under ${pts.at(-1)[0]}%`;
+    };
+    console.log(`  ${''.padEnd(26)} ${shares.map(s => `vs ${s}%`.padStart(16)).join('')}   even at`);
     for (const id of Object.keys(cells).sort()) {
-      console.log(`  ${id.padEnd(26)} ${shares.map(s => { const c = cells[id][s]; return c ? `${pct(c.aScore)} (${c.aWins}-${c.draws}-${c.bWins})${c.faults.length ? '!' : ' '}`.padStart(16) : ''.padStart(16); }).join('')}`);
+      console.log(`  ${id.padEnd(26)} ${shares.map(s => { const c = cells[id][s]; return c ? `${pct(c.aScore)} (${c.aWins}-${c.draws}-${c.bWins})${c.faults.length ? '!' : ' '}`.padStart(16) : ''.padStart(16); }).join('')}   ${even(cells[id])}`);
     }
     const faults = Object.entries(cells).flatMap(([id, c]) => Object.entries(c).flatMap(([s, x]) => x.faults.map(f => `${id} vs ${s}: game ${f.id}, ${f.by === 'a' ? 'the build' : 'the rung'}: ${f.reason}`)));
     if (faults.length) console.log(`  faults (!):\n    ${faults.join('\n    ')}`);
