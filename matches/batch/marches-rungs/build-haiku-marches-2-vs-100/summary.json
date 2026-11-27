@@ -1,0 +1,62 @@
+{
+ "game": "marches",
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "pairs": 2,
+ "seed": 1,
+ "jobs": 4,
+ "minutes": 0.8,
+ "matches": [
+  {
+   "name": "match",
+   "a": "cmd:build/build-haiku-marches-2/engine",
+   "b": "mix:100:cmd:build/pilot-opus-marches-1/engine",
+   "games": 4,
+   "aWins": 1,
+   "draws": 0,
+   "bWins": 3,
+   "aScore": 0.25,
+   "aMeanMargin": -25.5,
+   "meanPlies": 80,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "score",
+     "plies": 76,
+     "margin": 10,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "score",
+     "plies": 83,
+     "margin": -48,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "score",
+     "plies": 84,
+     "margin": -47,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "score",
+     "plies": 77,
+     "margin": -17,
+     "fault": null
+    }
+   ]
+  }
+ ]
+}

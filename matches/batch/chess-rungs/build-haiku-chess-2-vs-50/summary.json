@@ -1,0 +1,61 @@
+{
+ "game": "chess",
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "pairs": 2,
+ "seed": 1,
+ "jobs": 4,
+ "minutes": 1.2,
+ "matches": [
+  {
+   "name": "match",
+   "a": "cmd:build/build-haiku-chess-2/engine",
+   "b": "mix:50:cmd:build/pilot-opus-chess-1/engine",
+   "games": 4,
+   "aWins": 0,
+   "draws": 0,
+   "bWins": 4,
+   "aScore": 0,
+   "meanPlies": 206,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 144,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 389,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 220,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 71,
+     "margin": null,
+     "fault": null
+    }
+   ]
+  }
+ ]
+}

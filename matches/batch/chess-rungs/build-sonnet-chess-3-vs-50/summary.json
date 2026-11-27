@@ -1,0 +1,61 @@
+{
+ "game": "chess",
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "pairs": 2,
+ "seed": 1,
+ "jobs": 4,
+ "minutes": 1.6,
+ "matches": [
+  {
+   "name": "match",
+   "a": "cmd:build/build-sonnet-chess-3/engine",
+   "b": "mix:50:cmd:build/pilot-opus-chess-1/engine",
+   "games": 4,
+   "aWins": 1,
+   "draws": 2,
+   "bWins": 1,
+   "aScore": 0.5,
+   "meanPlies": 156,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 175,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "threefold repetition",
+     "plies": 95,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "threefold repetition",
+     "plies": 131,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "b",
+     "reason": "checkmate",
+     "plies": 223,
+     "margin": null,
+     "fault": null
+    }
+   ]
+  }
+ ]
+}

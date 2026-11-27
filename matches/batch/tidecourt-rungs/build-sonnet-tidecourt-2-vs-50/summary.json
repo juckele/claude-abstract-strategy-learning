@@ -1,0 +1,61 @@
+{
+ "game": "tidecourt",
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "pairs": 2,
+ "seed": 1,
+ "jobs": 4,
+ "minutes": 1.5,
+ "matches": [
+  {
+   "name": "match",
+   "a": "cmd:build/build-sonnet-tidecourt-2/engine",
+   "b": "mix:50:cmd:build/pilot-opus-tidecourt-1/engine",
+   "games": 4,
+   "aWins": 3,
+   "draws": 1,
+   "bWins": 0,
+   "aScore": 0.875,
+   "meanPlies": 123,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "the Leviathan is snared and has no legal move",
+     "plies": 177,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "the Leviathan is snared and has no legal move",
+     "plies": 106,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "the position came up three times",
+     "plies": 89,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "the Leviathan is snared and has no legal move",
+     "plies": 118,
+     "margin": null,
+     "fault": null
+    }
+   ]
+  }
+ ]
+}
