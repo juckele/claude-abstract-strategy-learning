@@ -8,8 +8,8 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-27, 00:45 EST): every build is done, the direct-play games are graded by four judges a game, and
-the built engines have played each other and the ladders. The headline: an engine that Sonnet or Haiku wrote
+Status (2026-11-27, 14:12 EST): every build is done, the direct-play games are graded by four judges a game, the
+built engines have played each other and the ladders, and the rungs have played each other for a strength scale. The headline: an engine that Sonnet or Haiku wrote
 for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's own play is graded at about 18%.
 
 - **Done:** the game is Marches (`game/rules.md`), it passed the novelty check (`novelty/README.md`), and the
@@ -86,8 +86,32 @@ for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's
   direct-play game running. Other programs were still busy at times: the load average was 4.5 to 7 (4 is the
   matches alone) for the last quarter of the Tidecourt league, the whole Marches league and about half of the
   second round of ladder games. Both engines in a game are slowed alike.
-- **Not done:** charts, the playable page, and the post. Open: three fixes to the task text that wait for
-  review.
+- **The rungs against each other** (`matches/batch/<game>-scale/`, 2026-11-27). For each game the pilot's
+  engine at 100, 70, 50, 40, 30, 20, 15, 10, 7, 5, 3 and 2% played its neighbour (`chain`) and the rung two
+  steps away (`skip-a`, `skip-b`), 16 games a pairing, 336 games a game, no faults. The load average when each
+  set began was 1.5 to 10, and 21 when the last Tidecourt set (`skip-b`) began, so other programs were busy
+  then.
+- **A strength scale** (`node study/charts.mjs`, `analysis/strength.json`). One Bradley-Terry fit per game
+  over all 736 games between engines (the rungs, Sonnet's and Haiku's engines against four rungs, the Opus
+  league), in Elo-style points with the pilot's engine at zero and nothing outside to anchor it. A model
+  playing the game itself is placed by turning its graded share into points along the line through the
+  rungs. Points, with 5th to 95th percentile:
+
+  | | Opus engines | Sonnet engines | Haiku engines | Opus playing | Sonnet playing | Haiku playing |
+  |---|---|---|---|---|---|---|
+  | Chess | -148 to +238 | -379 to -351 | -547 to -351 | -1071 (-1443 to -867) | -1116 (-1515 to -777) | -1862 (-2213 to -1635) |
+  | Tidecourt | -47 to +259 | -458 to -130 | -608 to -567 | -1046 (-1337 to -783) | -1575 (-1889 to -1147) | -1806 (-2208 to -1399) |
+  | Marches | -74 to 0 | -545 to -338 | -403 to -251 | -999 (-1320 to -768) | -1137 (-1384 to -915) | -1265 (-1598 to -1057) |
+
+  At each game the weakest engine is 438 to 524 points above the strongest model, and the lowest end of any
+  engine's interval is 75 to 132 points above the highest end of any model's. At Marches the fit put the 3%
+  rung 80 points below the 2% rung (the 2% rung won that match 10 to 6), so the line treats the two as one
+  level. At chess and Tidecourt most pairings two steps apart were 16 to 0, so the bottom of those ladders
+  rests on the neighbouring pairings and on the one drawn game added to each pairing.
+- **Charts** (`analysis/charts/`): for each game the ladder with the models and engines on it, and cost
+  against strength; the judges side by side; the three boards.
+- **Not done:** the post and the video. The playable Marches page is built in the site's repo. Open: three
+  fixes to the task text that wait for review.
 - **Spent on measured runs:** $216.14 of the $300 budget. Direct play: Marches $76.70, Tidecourt $37.24,
   chess $27.84. Builds, the three void ones included: chess $30.04, Marches $25.49, Tidecourt $18.82. The
   matches and the grading cost nothing.
@@ -201,6 +225,8 @@ Having an LLM write a tool pays off in two separate ways:
   what each build cost, how Sonnet's and Haiku's engines did against the ladder and the leagues of the Opus
   engines. The second sets each judge's placement of the models side by side. The third shows how far each
   judge disagrees with the ladder's engine.
+- `study/charts.mjs`: unmeasured, read only. Fits the strength scale from every match between engines and
+  writes `analysis/strength.json` and the charts in `analysis/charts/`.
 - `build/` (not in git): engines compiled from `runs/<id>/engine-source/` for those matches.
 - `novelty/`: the test of whether Marches already exists: the prompt, four well-known games described under
   invented themes as controls, the script, and each run's answer and cost.

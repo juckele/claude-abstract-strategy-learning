@@ -1,0 +1,1196 @@
+{
+ "chess": {
+  "rungs": [
+   {
+    "share": 100,
+    "points": 0,
+    "low": 0,
+    "high": 0,
+    "games": 168,
+    "line": 0
+   },
+   {
+    "share": 70,
+    "points": -108,
+    "low": -185,
+    "high": -32,
+    "games": 48,
+    "line": -108
+   },
+   {
+    "share": 50,
+    "points": -387,
+    "low": -459,
+    "high": -327,
+    "games": 136,
+    "line": -387
+   },
+   {
+    "share": 40,
+    "points": -503,
+    "low": -601,
+    "high": -436,
+    "games": 64,
+    "line": -503
+   },
+   {
+    "share": 30,
+    "points": -743,
+    "low": -821,
+    "high": -685,
+    "games": 136,
+    "line": -743
+   },
+   {
+    "share": 20,
+    "points": -998,
+    "low": -1107,
+    "high": -936,
+    "games": 64,
+    "line": -998
+   },
+   {
+    "share": 15,
+    "points": -1161,
+    "low": -1281,
+    "high": -1075,
+    "games": 88,
+    "line": -1161
+   },
+   {
+    "share": 10,
+    "points": -1670,
+    "low": -1783,
+    "high": -1601,
+    "games": 64,
+    "line": -1670
+   },
+   {
+    "share": 7,
+    "points": -1864,
+    "low": -2022,
+    "high": -1747,
+    "games": 64,
+    "line": -1864
+   },
+   {
+    "share": 5,
+    "points": -2019,
+    "low": -2213,
+    "high": -1901,
+    "games": 64,
+    "line": -2019
+   },
+   {
+    "share": 3,
+    "points": -2262,
+    "low": -2458,
+    "high": -2124,
+    "games": 48,
+    "line": -2262
+   },
+   {
+    "share": 2,
+    "points": -2417,
+    "low": -2649,
+    "high": -2245,
+    "games": 32,
+    "line": -2417
+   }
+  ],
+  "builds": [
+   {
+    "id": "pilot-opus-chess-1",
+    "model": "opus",
+    "costUsd": 3.4884673999999998,
+    "minutes": 152.2,
+    "points": 0,
+    "low": 0,
+    "high": 0,
+    "games": 168
+   },
+   {
+    "id": "build-opus-chess-3",
+    "model": "opus",
+    "costUsd": 4.331008599999999,
+    "minutes": 112.1,
+    "points": 121,
+    "low": 33,
+    "high": 205,
+    "games": 64
+   },
+   {
+    "id": "build-opus-chess-4",
+    "model": "opus",
+    "costUsd": 5.4764012000000015,
+    "minutes": 359.8,
+    "points": -148,
+    "low": -229,
+    "high": -78,
+    "games": 64
+   },
+   {
+    "id": "build-opus-chess-6",
+    "model": "opus",
+    "costUsd": 5.557462800000003,
+    "minutes": 166.2,
+    "points": 42,
+    "low": -41,
+    "high": 111,
+    "games": 64
+   },
+   {
+    "id": "build-opus-chess-5",
+    "model": "opus",
+    "costUsd": 5.681627,
+    "minutes": 138.4,
+    "points": 238,
+    "low": 160,
+    "high": 330,
+    "games": 64
+   },
+   {
+    "id": "build-sonnet-chess-3",
+    "model": "sonnet",
+    "costUsd": 0.23954240000000002,
+    "minutes": 2.4,
+    "points": -379,
+    "low": -470,
+    "high": -302,
+    "games": 40
+   },
+   {
+    "id": "build-sonnet-chess-2",
+    "model": "sonnet",
+    "costUsd": 0.2413002,
+    "minutes": 2.4,
+    "points": -365,
+    "low": -452,
+    "high": -291,
+    "games": 40
+   },
+   {
+    "id": "build-sonnet-chess-1",
+    "model": "sonnet",
+    "costUsd": 0.3253634,
+    "minutes": 3,
+    "points": -351,
+    "low": -437,
+    "high": -278,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-chess-3",
+    "model": "haiku",
+    "costUsd": 0.15131368,
+    "minutes": 14.2,
+    "points": -351,
+    "low": -450,
+    "high": -268,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-chess-2",
+    "model": "haiku",
+    "costUsd": 0.16207002999999998,
+    "minutes": 12.4,
+    "points": -533,
+    "low": -631,
+    "high": -468,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-chess-1",
+    "model": "haiku",
+    "costUsd": 0.3513647199999999,
+    "minutes": 21.3,
+    "points": -547,
+    "low": -645,
+    "high": -469,
+    "games": 40
+   }
+  ],
+  "models": {
+   "haiku": {
+    "model": "haiku",
+    "list": false,
+    "games": 16,
+    "moves": 625,
+    "share": 7.027419807956478,
+    "low": 4.99,
+    "high": 9.42,
+    "ladder": {
+     "share": 6.18,
+     "low": 4.7,
+     "high": 8.2
+    },
+    "judges": [
+     {
+      "judge": "build-opus-chess-3",
+      "share": 7.3,
+      "low": 5.67,
+      "high": 9.38
+     },
+     {
+      "judge": "build-opus-chess-4",
+      "share": 6.95,
+      "low": 5.32,
+      "high": 8.94
+     },
+     {
+      "judge": "build-opus-chess-5",
+      "share": 6.78,
+      "low": 4.99,
+      "high": 9.02
+     },
+     {
+      "judge": "build-opus-chess-6",
+      "share": 7.09,
+      "low": 5.15,
+      "high": 9.42
+     }
+    ],
+    "costAGame": 0.06390612500000001,
+    "gamesCosted": 16,
+    "points": -1862,
+    "belowLadder": false,
+    "pointsLow": -2213,
+    "pointsHigh": -1635
+   },
+   "opus": {
+    "model": "opus",
+    "list": false,
+    "games": 16,
+    "moves": 617,
+    "share": 17.58951841962415,
+    "low": 13.15,
+    "high": 22.4,
+    "ladder": {
+     "share": 12.02,
+     "low": 10.73,
+     "high": 13.97
+    },
+    "judges": [
+     {
+      "judge": "build-opus-chess-3",
+      "share": 18.58,
+      "low": 16.01,
+      "high": 22.4
+     },
+     {
+      "judge": "build-opus-chess-4",
+      "share": 18.34,
+      "low": 15.92,
+      "high": 21.63
+     },
+     {
+      "judge": "build-opus-chess-5",
+      "share": 17.59,
+      "low": 13.85,
+      "high": 22.01
+     },
+     {
+      "judge": "build-opus-chess-6",
+      "share": 15.97,
+      "low": 13.15,
+      "high": 20.18
+     }
+    ],
+    "costAGame": 0.7839519375000001,
+    "gamesCosted": 16,
+    "points": -1071,
+    "belowLadder": false,
+    "pointsLow": -1443,
+    "pointsHigh": -867
+   },
+   "sonnet": {
+    "model": "sonnet",
+    "list": false,
+    "games": 16,
+    "moves": 535,
+    "share": 16.251002932563505,
+    "low": 12.41,
+    "high": 26.12,
+    "ladder": {
+     "share": 10.14,
+     "low": 8.75,
+     "high": 11.64
+    },
+    "judges": [
+     {
+      "judge": "build-opus-chess-3",
+      "share": 16.88,
+      "low": 12.5,
+      "high": 24.9
+     },
+     {
+      "judge": "build-opus-chess-4",
+      "share": 18.05,
+      "low": 13.15,
+      "high": 26.12
+     },
+     {
+      "judge": "build-opus-chess-5",
+      "share": 15.19,
+      "low": 12.53,
+      "high": 18.79
+     },
+     {
+      "judge": "build-opus-chess-6",
+      "share": 15.07,
+      "low": 12.41,
+      "high": 19.98
+     }
+    ],
+    "costAGame": 0.8924604375000001,
+    "gamesCosted": 16,
+    "points": -1116,
+    "belowLadder": false,
+    "pointsLow": -1515,
+    "pointsHigh": -777
+   }
+  }
+ },
+ "tidecourt": {
+  "rungs": [
+   {
+    "share": 100,
+    "points": 0,
+    "low": 0,
+    "high": 0,
+    "games": 168,
+    "line": 0
+   },
+   {
+    "share": 70,
+    "points": -119,
+    "low": -185,
+    "high": -54,
+    "games": 48,
+    "line": -119
+   },
+   {
+    "share": 50,
+    "points": -393,
+    "low": -453,
+    "high": -342,
+    "games": 136,
+    "line": -393
+   },
+   {
+    "share": 40,
+    "points": -647,
+    "low": -742,
+    "high": -582,
+    "games": 64,
+    "line": -647
+   },
+   {
+    "share": 30,
+    "points": -722,
+    "low": -796,
+    "high": -671,
+    "games": 136,
+    "line": -722
+   },
+   {
+    "share": 20,
+    "points": -1018,
+    "low": -1121,
+    "high": -953,
+    "games": 64,
+    "line": -1018
+   },
+   {
+    "share": 15,
+    "points": -1104,
+    "low": -1221,
+    "high": -1027,
+    "games": 88,
+    "line": -1104
+   },
+   {
+    "share": 10,
+    "points": -1626,
+    "low": -1734,
+    "high": -1560,
+    "games": 64,
+    "line": -1626
+   },
+   {
+    "share": 7,
+    "points": -1874,
+    "low": -2031,
+    "high": -1782,
+    "games": 64,
+    "line": -1874
+   },
+   {
+    "share": 5,
+    "points": -2106,
+    "low": -2286,
+    "high": -2017,
+    "games": 64,
+    "line": -2106
+   },
+   {
+    "share": 3,
+    "points": -2366,
+    "low": -2567,
+    "high": -2263,
+    "games": 48,
+    "line": -2366
+   },
+   {
+    "share": 2,
+    "points": -2597,
+    "low": -2834,
+    "high": -2474,
+    "games": 32,
+    "line": -2597
+   }
+  ],
+  "builds": [
+   {
+    "id": "pilot-opus-tidecourt-1",
+    "model": "opus",
+    "costUsd": 1.4403708000000002,
+    "minutes": 37.9,
+    "points": 0,
+    "low": 0,
+    "high": 0,
+    "games": 168
+   },
+   {
+    "id": "build-opus-tidecourt-2",
+    "model": "opus",
+    "costUsd": 2.7809718,
+    "minutes": 133,
+    "points": 146,
+    "low": 76,
+    "high": 212,
+    "games": 64
+   },
+   {
+    "id": "build-opus-tidecourt-6",
+    "model": "opus",
+    "costUsd": 3.164631200000001,
+    "minutes": 204.5,
+    "points": -5,
+    "low": -87,
+    "high": 69,
+    "games": 64
+   },
+   {
+    "id": "build-opus-tidecourt-4",
+    "model": "opus",
+    "costUsd": 3.414327,
+    "minutes": 118.2,
+    "points": -47,
+    "low": -122,
+    "high": 14,
+    "games": 64
+   },
+   {
+    "id": "build-opus-tidecourt-5",
+    "model": "opus",
+    "costUsd": 4.739010200000003,
+    "minutes": 345,
+    "points": 259,
+    "low": 194,
+    "high": 344,
+    "games": 64
+   },
+   {
+    "id": "build-sonnet-tidecourt-2",
+    "model": "sonnet",
+    "costUsd": 0.24246979999999999,
+    "minutes": 2.5,
+    "points": -236,
+    "low": -322,
+    "high": -151,
+    "games": 40
+   },
+   {
+    "id": "build-sonnet-tidecourt-3",
+    "model": "sonnet",
+    "costUsd": 0.31453799999999993,
+    "minutes": 3.5,
+    "points": -458,
+    "low": -536,
+    "high": -387,
+    "games": 40
+   },
+   {
+    "id": "build-sonnet-tidecourt-1",
+    "model": "sonnet",
+    "costUsd": 0.4652549,
+    "minutes": 12.9,
+    "points": -130,
+    "low": -203,
+    "high": -55,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-tidecourt-3",
+    "model": "haiku",
+    "costUsd": 0.2152463,
+    "minutes": 16.1,
+    "points": -608,
+    "low": -708,
+    "high": -537,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-tidecourt-2",
+    "model": "haiku",
+    "costUsd": 0.274164,
+    "minutes": 12.8,
+    "points": -580,
+    "low": -693,
+    "high": -491,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-tidecourt-1",
+    "model": "haiku",
+    "costUsd": 0.40143145,
+    "minutes": 27.1,
+    "points": -567,
+    "low": -663,
+    "high": -504,
+    "games": 40
+   }
+  ],
+  "models": {
+   "haiku": {
+    "model": "haiku",
+    "list": false,
+    "games": 16,
+    "moves": 541,
+    "share": 7.724687239448845,
+    "low": 5.5,
+    "high": 11.31,
+    "ladder": {
+     "share": 6.44,
+     "low": 5.07,
+     "high": 8.03
+    },
+    "judges": [
+     {
+      "judge": "build-opus-tidecourt-2",
+      "share": 7.27,
+      "low": 5.5,
+      "high": 9.53
+     },
+     {
+      "judge": "build-opus-tidecourt-4",
+      "share": 7.21,
+      "low": 5.57,
+      "high": 9.24
+     },
+     {
+      "judge": "build-opus-tidecourt-5",
+      "share": 8.72,
+      "low": 6.65,
+      "high": 11.31
+     },
+     {
+      "judge": "build-opus-tidecourt-6",
+      "share": 7.79,
+      "low": 6.06,
+      "high": 10.12
+     }
+    ],
+    "costAGame": 0.21854350000000003,
+    "gamesCosted": 16,
+    "points": -1806,
+    "belowLadder": false,
+    "pointsLow": -2208,
+    "pointsHigh": -1399
+   },
+   "opus": {
+    "model": "opus",
+    "list": false,
+    "games": 16,
+    "moves": 590,
+    "share": 18.189692300843966,
+    "low": 13.68,
+    "high": 25.88,
+    "ladder": {
+     "share": 16.09,
+     "low": 12.91,
+     "high": 19.45
+    },
+    "judges": [
+     {
+      "judge": "build-opus-tidecourt-2",
+      "share": 17.57,
+      "low": 13.77,
+      "high": 21.92
+     },
+     {
+      "judge": "build-opus-tidecourt-4",
+      "share": 17.98,
+      "low": 14.02,
+      "high": 22.57
+     },
+     {
+      "judge": "build-opus-tidecourt-5",
+      "share": 17.89,
+      "low": 13.68,
+      "high": 22.88
+     },
+     {
+      "judge": "build-opus-tidecourt-6",
+      "share": 19.37,
+      "low": 14.54,
+      "high": 25.88
+     }
+    ],
+    "costAGame": 1.293660875,
+    "gamesCosted": 16,
+    "points": -1046,
+    "belowLadder": false,
+    "pointsLow": -1337,
+    "pointsHigh": -783
+   },
+   "sonnet": {
+    "model": "sonnet",
+    "list": false,
+    "games": 16,
+    "moves": 530,
+    "share": 10.401547342847776,
+    "low": 8.17,
+    "high": 13.71,
+    "ladder": {
+     "share": 8.96,
+     "low": 7.68,
+     "high": 10.41
+    },
+    "judges": [
+     {
+      "judge": "build-opus-tidecourt-2",
+      "share": 10.38,
+      "low": 8.93,
+      "high": 12.5
+     },
+     {
+      "judge": "build-opus-tidecourt-4",
+      "share": 9.77,
+      "low": 8.17,
+      "high": 11.7
+     },
+     {
+      "judge": "build-opus-tidecourt-5",
+      "share": 11.25,
+      "low": 9.26,
+      "high": 13.71
+     },
+     {
+      "judge": "build-opus-tidecourt-6",
+      "share": 10.26,
+      "low": 8.84,
+      "high": 12.11
+     }
+    ],
+    "costAGame": 0.8151465625000001,
+    "gamesCosted": 16,
+    "points": -1575,
+    "belowLadder": false,
+    "pointsLow": -1889,
+    "pointsHigh": -1147
+   }
+  }
+ },
+ "marches": {
+  "rungs": [
+   {
+    "share": 100,
+    "points": 0,
+    "low": 0,
+    "high": 0,
+    "games": 168,
+    "line": 0
+   },
+   {
+    "share": 70,
+    "points": -94,
+    "low": -198,
+    "high": -9,
+    "games": 48,
+    "line": -94
+   },
+   {
+    "share": 50,
+    "points": -284,
+    "low": -362,
+    "high": -227,
+    "games": 136,
+    "line": -284
+   },
+   {
+    "share": 40,
+    "points": -398,
+    "low": -513,
+    "high": -298,
+    "games": 64,
+    "line": -398
+   },
+   {
+    "share": 30,
+    "points": -502,
+    "low": -594,
+    "high": -430,
+    "games": 136,
+    "line": -502
+   },
+   {
+    "share": 20,
+    "points": -724,
+    "low": -863,
+    "high": -632,
+    "games": 64,
+    "line": -724
+   },
+   {
+    "share": 15,
+    "points": -840,
+    "low": -979,
+    "high": -754,
+    "games": 88,
+    "line": -840
+   },
+   {
+    "share": 10,
+    "points": -1054,
+    "low": -1216,
+    "high": -914,
+    "games": 64,
+    "line": -1054
+   },
+   {
+    "share": 7,
+    "points": -1148,
+    "low": -1337,
+    "high": -1019,
+    "games": 64,
+    "line": -1148
+   },
+   {
+    "share": 5,
+    "points": -1218,
+    "low": -1411,
+    "high": -1072,
+    "games": 64,
+    "line": -1218
+   },
+   {
+    "share": 3,
+    "points": -1422,
+    "low": -1650,
+    "high": -1279,
+    "games": 48,
+    "line": -1382
+   },
+   {
+    "share": 2,
+    "points": -1342,
+    "low": -1585,
+    "high": -1188,
+    "games": 32,
+    "line": -1382
+   }
+  ],
+  "builds": [
+   {
+    "id": "pilot-opus-marches-1",
+    "model": "opus",
+    "costUsd": 2.5597364000000002,
+    "minutes": 75.9,
+    "points": 0,
+    "low": 0,
+    "high": 0,
+    "games": 168
+   },
+   {
+    "id": "build-opus-marches-2",
+    "model": "opus",
+    "costUsd": 4.210851600000002,
+    "minutes": 97.2,
+    "points": -50,
+    "low": -135,
+    "high": 34,
+    "games": 64
+   },
+   {
+    "id": "build-opus-marches-4",
+    "model": "opus",
+    "costUsd": 4.635264999999999,
+    "minutes": 160.4,
+    "points": -50,
+    "low": -144,
+    "high": 33,
+    "games": 64
+   },
+   {
+    "id": "build-opus-marches-6",
+    "model": "opus",
+    "costUsd": 5.4631208,
+    "minutes": 285.1,
+    "points": -74,
+    "low": -154,
+    "high": 17,
+    "games": 64
+   },
+   {
+    "id": "build-opus-marches-5",
+    "model": "opus",
+    "costUsd": 6.302088400000001,
+    "minutes": 328.7,
+    "points": -33,
+    "low": -117,
+    "high": 59,
+    "games": 64
+   },
+   {
+    "id": "build-sonnet-marches-2",
+    "model": "sonnet",
+    "costUsd": 0.1083842,
+    "minutes": 2.4,
+    "points": -545,
+    "low": -679,
+    "high": -452,
+    "games": 40
+   },
+   {
+    "id": "build-sonnet-marches-3",
+    "model": "sonnet",
+    "costUsd": 0.11994069999999998,
+    "minutes": 3.1,
+    "points": -338,
+    "low": -452,
+    "high": -249,
+    "games": 40
+   },
+   {
+    "id": "build-sonnet-marches-1",
+    "model": "sonnet",
+    "costUsd": 0.1493603,
+    "minutes": 2.5,
+    "points": -495,
+    "low": -599,
+    "high": -409,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-marches-1",
+    "model": "haiku",
+    "costUsd": 0.04364653,
+    "minutes": 8.4,
+    "points": -316,
+    "low": -429,
+    "high": -212,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-marches-2",
+    "model": "haiku",
+    "costUsd": 0.06261242000000002,
+    "minutes": 17,
+    "points": -251,
+    "low": -363,
+    "high": -147,
+    "games": 40
+   },
+   {
+    "id": "build-haiku-marches-3",
+    "model": "haiku",
+    "costUsd": 0.24541421000000005,
+    "minutes": 52.1,
+    "points": -403,
+    "low": -499,
+    "high": -324,
+    "games": 40
+   }
+  ],
+  "models": {
+   "haiku+list": {
+    "model": "haiku",
+    "list": true,
+    "games": 8,
+    "moves": 176,
+    "share": 2.561423277794322,
+    "low": 0.78,
+    "high": 4.25,
+    "ladder": {
+     "share": 2.23,
+     "low": 1.04,
+     "high": 3.76
+    },
+    "judges": [
+     {
+      "judge": "build-opus-marches-2",
+      "share": 3.16,
+      "low": 2.19,
+      "high": 4.13
+     },
+     {
+      "judge": "build-opus-marches-4",
+      "share": 2.6,
+      "low": 1.55,
+      "high": 3.85
+     },
+     {
+      "judge": "build-opus-marches-5",
+      "share": 2.96,
+      "low": 1.75,
+      "high": 4.25
+     },
+     {
+      "judge": "build-opus-marches-6",
+      "share": 1.77,
+      "low": 0.78,
+      "high": 3.03
+     }
+    ],
+    "costAGame": 0.09853937500000001,
+    "gamesCosted": 8,
+    "points": -1382,
+    "belowLadder": true,
+    "pointsLow": -1607,
+    "pointsHigh": -1130
+   },
+   "haiku": {
+    "model": "haiku",
+    "list": false,
+    "games": 36,
+    "moves": 733,
+    "share": 4.315207962723123,
+    "low": 3.04,
+    "high": 5.81,
+    "ladder": {
+     "share": 3.82,
+     "low": 3.23,
+     "high": 4.46
+    },
+    "judges": [
+     {
+      "judge": "build-opus-marches-2",
+      "share": 4.48,
+      "low": 3.79,
+      "high": 5.19
+     },
+     {
+      "judge": "build-opus-marches-4",
+      "share": 4.83,
+      "low": 4.02,
+      "high": 5.81
+     },
+     {
+      "judge": "build-opus-marches-5",
+      "share": 4.13,
+      "low": 3.43,
+      "high": 4.93
+     },
+     {
+      "judge": "build-opus-marches-6",
+      "share": 3.88,
+      "low": 3.04,
+      "high": 4.7
+     }
+    ],
+    "costAGame": 0.054169421052631575,
+    "gamesCosted": 38,
+    "points": -1265,
+    "belowLadder": false,
+    "pointsLow": -1598,
+    "pointsHigh": -1057
+   },
+   "opus+list": {
+    "model": "opus",
+    "list": true,
+    "games": 8,
+    "moves": 165,
+    "share": 6.23678369231455,
+    "low": 1.67,
+    "high": 11.08,
+    "ladder": {
+     "share": 5.34,
+     "low": 3.4,
+     "high": 7.81
+    },
+    "judges": [
+     {
+      "judge": "build-opus-marches-2",
+      "share": 6.57,
+      "low": 3.81,
+      "high": 10.59
+     },
+     {
+      "judge": "build-opus-marches-4",
+      "share": 6.69,
+      "low": 4.23,
+      "high": 10.45
+     },
+     {
+      "judge": "build-opus-marches-5",
+      "share": 6.83,
+      "low": 3.78,
+      "high": 11.08
+     },
+     {
+      "judge": "build-opus-marches-6",
+      "share": 5.04,
+      "low": 1.67,
+      "high": 10.72
+     }
+    ],
+    "costAGame": 0.8947755000000001,
+    "gamesCosted": 8,
+    "points": -1172,
+    "belowLadder": true,
+    "pointsLow": -1607,
+    "pointsHigh": -885
+   },
+   "opus": {
+    "model": "opus",
+    "list": false,
+    "games": 32,
+    "moves": 692,
+    "share": 11.104832022950308,
+    "low": 7.26,
+    "high": 14.66,
+    "ladder": {
+     "share": 8.01,
+     "low": 6.65,
+     "high": 9.42
+    },
+    "judges": [
+     {
+      "judge": "build-opus-marches-2",
+      "share": 11.49,
+      "low": 9.37,
+      "high": 13.63
+     },
+     {
+      "judge": "build-opus-marches-4",
+      "share": 11.7,
+      "low": 9.55,
+      "high": 14.11
+     },
+     {
+      "judge": "build-opus-marches-5",
+      "share": 9.13,
+      "low": 7.26,
+      "high": 10.97
+     },
+     {
+      "judge": "build-opus-marches-6",
+      "share": 12.39,
+      "low": 10.19,
+      "high": 14.66
+     }
+    ],
+    "costAGame": 1.34783790625,
+    "gamesCosted": 32,
+    "points": -999,
+    "belowLadder": false,
+    "pointsLow": -1320,
+    "pointsHigh": -768
+   },
+   "sonnet+list": {
+    "model": "sonnet",
+    "list": true,
+    "games": 8,
+    "moves": 174,
+    "share": 3.8625449420094284,
+    "low": 0.25,
+    "high": 6.92,
+    "ladder": {
+     "share": 3.45,
+     "low": 1.78,
+     "high": 5.8
+    },
+    "judges": [
+     {
+      "judge": "build-opus-marches-2",
+      "share": 4.48,
+      "low": 2.37,
+      "high": 6.92
+     },
+     {
+      "judge": "build-opus-marches-4",
+      "share": 4.31,
+      "low": 2.31,
+      "high": 6.45
+     },
+     {
+      "judge": "build-opus-marches-5",
+      "share": 3.58,
+      "low": 1.82,
+      "high": 5.44
+     },
+     {
+      "judge": "build-opus-marches-6",
+      "share": 3.22,
+      "low": 0.25,
+      "high": 6.39
+     }
+    ],
+    "costAGame": 0.345564625,
+    "gamesCosted": 8,
+    "points": -1301,
+    "belowLadder": true,
+    "pointsLow": -1607,
+    "pointsHigh": -1024
+   },
+   "sonnet": {
+    "model": "sonnet",
+    "list": false,
+    "games": 36,
+    "moves": 728,
+    "share": 7.2908252826928015,
+    "low": 5.54,
+    "high": 9.97,
+    "ladder": {
+     "share": 5.17,
+     "low": 4.46,
+     "high": 6.09
+    },
+    "judges": [
+     {
+      "judge": "build-opus-marches-2",
+      "share": 7.34,
+      "low": 6.11,
+      "high": 8.95
+     },
+     {
+      "judge": "build-opus-marches-4",
+      "share": 7.45,
+      "low": 6.14,
+      "high": 9.33
+     },
+     {
+      "judge": "build-opus-marches-5",
+      "share": 6.79,
+      "low": 5.54,
+      "high": 8.34
+     },
+     {
+      "judge": "build-opus-marches-6",
+      "share": 7.61,
+      "low": 5.72,
+      "high": 9.97
+     }
+    ],
+    "costAGame": 0.5798491666666666,
+    "gamesCosted": 36,
+    "points": -1137,
+    "belowLadder": false,
+    "pointsLow": -1384,
+    "pointsHigh": -915
+   }
+  }
+ }
+}
