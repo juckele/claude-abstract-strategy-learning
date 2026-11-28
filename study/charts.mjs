@@ -173,6 +173,15 @@ const svg = (w, h, label, body) => `<svg class="cz" xmlns="http://www.w3.org/200
 const text = (x, y, s, cls = '', anchor = 'start') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ''}>${esc(s)}</text>`;
 const diamond = (x, y, r, cls, tip) => `<path class="${cls}" d="M${x.toFixed(1)} ${(y - r).toFixed(1)}L${(x + r).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y + r).toFixed(1)}L${(x - r).toFixed(1)} ${y.toFixed(1)}Z"><title>${esc(tip)}</title></path>`;
 const dot = (x, y, r, cls, tip) => `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"><title>${esc(tip)}</title></circle>`;
+// A model's marker: a circle for Opus, a square for Sonnet, a triangle for Haiku, so that colour is never the only
+// thing that tells the models apart. Filled (class eng) is an engine the model wrote; hollow (class play) is the
+// model playing the game itself.
+function mark(model, x, y, r, cls, tip) {
+  const t = `<title>${esc(tip)}</title>`, f = v => v.toFixed(1);
+  if (model === 'sonnet') { const h = r * 0.9; return `<rect class="${cls}" x="${f(x - h)}" y="${f(y - h)}" width="${f(2 * h)}" height="${f(2 * h)}">${t}</rect>`; }
+  if (model === 'haiku') { const k = r * 1.4; return `<path class="${cls}" d="M${f(x)} ${f(y - k)}L${f(x + k * 0.866)} ${f(y + k / 2)}L${f(x - k * 0.866)} ${f(y + k / 2)}Z">${t}</path>`; }
+  return `<circle class="${cls}" cx="${f(x)}" cy="${f(y)}" r="${r}">${t}</circle>`;
+}
 const line = (x1, y1, x2, y2, cls) => `<line class="${cls}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
 const usd = x => x < 1 ? `$${x.toFixed(2)}` : x < 100 ? `$${x.toFixed(2)}` : `$${Math.round(x)}`;
 const pc = x => `${x < 10 ? x.toFixed(1) : Math.round(x)}%`;
@@ -210,11 +219,11 @@ function ladder(game) {
   o += `<rect class="mask" x="${L + 8}" y="${T + 4}" width="262" height="68"/>`;
   MODELS.filter(m => d.models[m]).forEach((m, i) => {
     const p = d.models[m];
-    o += `<g class="${m}">${diamond(L + 22, T + 18 + i * 20, 6, 'play', '')}</g>` + text(L + 34, T + 22.5 + i * 20, `${NAME[m]} playing: like a ${pc(p.share)} engine`, 'l');
+    o += `<g class="${m}">${mark(m, L + 22, T + 18 + i * 20, 5.5, 'play', '')}</g>` + text(L + 34, T + 22.5 + i * 20, `${NAME[m]} playing: like a ${pc(p.share)} engine`, 'l');
   });
   for (const m of MODELS) {
     const p = d.models[m]; if (!p) continue;
-    o += `<g class="${m}">${line(x(p.low), y(p.points), x(p.high), y(p.points), 'bar')}${line(x(p.share), y(p.pointsLow), x(p.share), y(p.pointsHigh), 'thin')}${diamond(x(p.share), y(p.points), 7, 'play', `${NAME[m]} playing ${TITLE[game]} itself: like a ${pc(p.share)} engine (${pc(p.low)} to ${pc(p.high)}), ${signed(p.points)} points, ${p.games} games`)}</g>`;
+    o += `<g class="${m}">${line(x(p.low), y(p.points), x(p.high), y(p.points), 'bar')}${line(x(p.share), y(p.pointsLow), x(p.share), y(p.pointsHigh), 'thin')}${mark(m, x(p.share), y(p.points), 6.5, 'play', `${NAME[m]} playing ${TITLE[game]} itself: like a ${pc(p.share)} engine (${pc(p.low)} to ${pc(p.high)}), ${signed(p.points)} points, ${p.games} games`)}</g>`;
   }
   // The engines, one column per builder.
   const col = { opus: 548, sonnet: 606, haiku: 652 };
@@ -224,34 +233,32 @@ function ladder(game) {
     o += text(col[m], B + 20, NAME[m], 'l', 'middle');
     list.forEach((b, i) => {
       const cx = col[m] + (i - (list.length - 1) / 2) * 9;
-      o += `<g class="${m}">${line(cx, y(b.low), cx, y(b.high), 'thin')}${dot(cx, y(b.points), 4.5, 'eng', `${b.id}: ${signed(b.points)} points (${signed(b.low)} to ${signed(b.high)}), built for ${usd(b.costUsd)}`)}</g>`;
+      o += `<g class="${m}">${line(cx, y(b.low), cx, y(b.high), 'thin')}${mark(m, cx, y(b.points), 4.5, 'eng', `${b.id}: ${signed(b.points)} points (${signed(b.low)} to ${signed(b.high)}), built for ${usd(b.costUsd)}`)}</g>`;
     });
   }
   o += line(520, T, 520, B, 'grid');
   return svg(W, H, `${TITLE[game]}: strength of the weakened engine at each share, of each model playing the game itself, and of each engine a model wrote`, o);
 }
 
-// 2. Cost against strength: an engine is paid for once; a model playing is paid for every game.
+// 2. Cost against strength: an engine is paid for once; a model playing is paid for every game, and the chart
+// shows one game.
 function cost(game) {
   const d = data[game], W = 680, H = 424, L = 56, R = 664, T = 68, B = 372;
-  const X0 = Math.log(0.03), X1 = Math.log(200), { Y0, Y1, ticks } = COST_Y;
+  const X0 = Math.log(0.03), X1 = Math.log(12), { Y0, Y1, ticks } = COST_Y;
   const x = c => L + (Math.log(c) - X0) / (X1 - X0) * (R - L), y = v => B - (v - Y0) / (Y1 - Y0) * (B - T);
   let o = text(0, 18, `${TITLE[game]}: what it costs and how well it plays`, 't');
   let lx = 0;
-  for (const m of MODELS) { o += `<g class="${m}">${dot(lx + 6, 36, 5, 'eng', '')}</g>` + text(lx + 16, 40.5, NAME[m], 'l'); lx += 30 + NAME[m].length * 7.6; }
-  o += dot(lx + 20, 36, 5, 'key', '') + text(lx + 30, 40.5, 'an engine it wrote, paid once', 'l') + diamond(lx + 238, 36, 6, 'keyd', '') + text(lx + 249, 40.5, 'playing 1, 10 and 100 games itself', 'l');
+  for (const m of MODELS) { o += `<g class="${m}">${mark(m, lx + 6, 36, 5, 'eng', '')}</g>` + text(lx + 16, 40.5, NAME[m], 'l'); lx += 30 + NAME[m].length * 7.6; }
+  o += dot(lx + 14, 36, 5, 'key', '') + text(lx + 24, 40.5, 'filled: an engine it wrote, paid once', 'l') + dot(lx + 260, 36, 5, 'keyd', '') + text(lx + 270, 40.5, 'hollow: playing one game itself', 'l');
   for (const v of ticks) o += line(L, y(v), R, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
-  for (const c of [0.1, 1, 10, 100]) o += line(x(c), B, x(c), B + 5, 'axis') + text(x(c), B + 20, c < 1 ? '$0.10' : `$${c}`, '', 'middle');
+  for (const c of [0.03, 0.1, 0.3, 1, 3, 10]) o += line(x(c), B, x(c), B + 5, 'axis') + text(x(c), B + 20, c < 1 ? `$${c.toFixed(2)}` : `$${c}`, '', 'middle');
   o += text((L + R) / 2, B + 40, 'Dollars at list prices (log scale)', '', 'middle') + text(L - 44, T - 12, 'Strength, points');
-  const ns = [1, 10, 100], playing = MODELS.map(m => d.models[m]).filter(Boolean);
-  for (const p of playing) {
+  for (const b of d.builds) o += `<g class="${b.model}">${line(x(b.costUsd), y(b.low), x(b.costUsd), y(b.high), 'thin')}${mark(b.model, x(b.costUsd), y(b.points), 5, 'eng', `Engine written by ${NAME[b.model]} (${b.id}): ${usd(b.costUsd)} once, ${signed(b.points)} points (${signed(b.low)} to ${signed(b.high)})`)}</g>`;
+  for (const p of MODELS.map(m => d.models[m]).filter(Boolean)) {
     const m = p.model;
-    o += `<g class="${m}">${line(x(p.costAGame), y(p.pointsLow), x(p.costAGame), y(p.pointsHigh), 'thin')}${line(x(p.costAGame), y(p.points), x(p.costAGame * 100), y(p.points), 'bar')}${ns.map(n => diamond(x(p.costAGame * n), y(p.points), n === 1 ? 7 : 5, 'play', `${NAME[m]} playing ${n} game${n > 1 ? 's' : ''} itself: ${usd(p.costAGame * n)}, ${signed(p.points)} points (${signed(p.pointsLow)} to ${signed(p.pointsHigh)})`)).join('')}</g>`;
+    o += `<g class="${m}">${line(x(p.costAGame), y(p.pointsLow), x(p.costAGame), y(p.pointsHigh), 'thin')}${mark(m, x(p.costAGame), y(p.points), 6.5, 'play', `${NAME[m]} playing one game itself: ${usd(p.costAGame)}, ${signed(p.points)} points (${signed(p.pointsLow)} to ${signed(p.pointsHigh)})`)}</g>`;
   }
-  const lowest = playing.reduce((a, b) => b.points < a.points ? b : a);
-  for (const n of ns) o += text(x(lowest.costAGame * n), y(lowest.pointsLow) + 18, `${n} game${n > 1 ? 's' : ''}`, 'halo', 'middle');
-  for (const b of d.builds) o += `<g class="${b.model}">${line(x(b.costUsd), y(b.low), x(b.costUsd), y(b.high), 'thin')}${dot(x(b.costUsd), y(b.points), 5, 'eng', `Engine written by ${NAME[b.model]} (${b.id}): ${usd(b.costUsd)} once, ${signed(b.points)} points (${signed(b.low)} to ${signed(b.high)})`)}</g>`;
-  return svg(W, H, `${TITLE[game]}: cost in dollars against strength, for each engine a model wrote (paid once) and each model playing 1, 10 and 100 games itself`, o);
+  return svg(W, H, `${TITLE[game]}: cost in dollars against strength, for each engine a model wrote (paid once) and each model playing one game itself`, o);
 }
 
 // 3. The judges: each model's share by the ladder's own engine and by each engine built separately.
