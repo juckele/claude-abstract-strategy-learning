@@ -1,0 +1,331 @@
+{
+ "game": "chess",
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "pairs": 8,
+ "seed": 501,
+ "jobs": 4,
+ "minutes": 11.1,
+ "matches": [
+  {
+   "name": "share-003-vs-001",
+   "share": 3,
+   "lowerShare": 1,
+   "a": "mix:3:cmd:build/pilot-opus-chess-1/engine",
+   "b": "mix:1:cmd:build/pilot-opus-chess-1/engine",
+   "games": 16,
+   "aWins": 10,
+   "draws": 6,
+   "bWins": 0,
+   "aScore": 0.813,
+   "meanPlies": 225,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 107,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 576,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "stalemate",
+     "plies": 139,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "insufficient material",
+     "plies": 389,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "003a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 251,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "003b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "insufficient material",
+     "plies": 249,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "004a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 123,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "004b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 36,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "005a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "fifty-move rule",
+     "plies": 460,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "005b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 80,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "006a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "fifty-move rule",
+     "plies": 297,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "006b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 200,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "007a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 39,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "007b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 108,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "008a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 75,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "008b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "fifty-move rule",
+     "plies": 466,
+     "margin": null,
+     "fault": null
+    }
+   ]
+  },
+  {
+   "name": "share-001-vs-000",
+   "share": 1,
+   "lowerShare": 0,
+   "a": "mix:1:cmd:build/pilot-opus-chess-1/engine",
+   "b": "mix:0:cmd:build/pilot-opus-chess-1/engine",
+   "games": 16,
+   "aWins": 8,
+   "draws": 8,
+   "bWins": 0,
+   "aScore": 0.75,
+   "meanPlies": 250,
+   "faults": [],
+   "results": [
+    {
+     "id": "001a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "insufficient material",
+     "plies": 292,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "001b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "insufficient material",
+     "plies": 327,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "fifty-move rule",
+     "plies": 536,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "002b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "fifty-move rule",
+     "plies": 433,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "003a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "fifty-move rule",
+     "plies": 301,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "003b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "insufficient material",
+     "plies": 289,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "004a",
+     "aFirst": true,
+     "outcome": "draw",
+     "reason": "threefold repetition",
+     "plies": 306,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "004b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 150,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "005a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 63,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "005b",
+     "aFirst": false,
+     "outcome": "draw",
+     "reason": "insufficient material",
+     "plies": 391,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "006a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 101,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "006b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 226,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "007a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 169,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "007b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 166,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "008a",
+     "aFirst": true,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 91,
+     "margin": null,
+     "fault": null
+    },
+    {
+     "id": "008b",
+     "aFirst": false,
+     "outcome": "a",
+     "reason": "checkmate",
+     "plies": 164,
+     "margin": null,
+     "fault": null
+    }
+   ]
+  }
+ ]
+}

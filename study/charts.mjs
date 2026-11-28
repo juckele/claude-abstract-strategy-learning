@@ -5,7 +5,8 @@
 //
 // The strength scale. Every engine-against-engine game filed under matches/batch/ goes into one fit per game
 // (Bradley-Terry: the chance a beats b is 1 / (1 + 10^((Rb - Ra) / 400)), a draw counting as half a win):
-//   <game>-scale/   the rungs of the ladder against each other (study/play.mjs --chain)
+//   <game>-scale/   the rungs of the ladder against each other (study/play.mjs --chain): chain and skip-*
+//                   for 100% down to 2%, tail-* for 1%, 0.1% and 0% (the random mover)
 //   <game>-rungs/   Sonnet's and Haiku's engines against four rungs
 //   <game>-opus/    the league of the Opus engines; the pilot's engine is the 100% rung
 // One drawn game is added to every pairing so that a clean sweep gives a finite gap. The pilot's engine is
@@ -16,8 +17,8 @@
 // computer). It is put on the scale from the grading of its moves: analysis/placement-*-undecided.json gives
 // the engine share it plays like by each independent judge, and the share is turned into points along the
 // line through the rungs. That line never falls as the share rises: where the fit puts a rung below a weaker
-// one (16 to 32 games a pairing leaves that much noise), the rungs out of order share their mean. Below the
-// weakest rung the line is flat. A model's interval takes the lowest judge's 5th percentile and the highest
+// one (16 to 32 games a pairing leaves that much noise), the rungs out of order share their mean. Above the
+// strongest rung the line is flat. A model's interval takes the lowest judge's 5th percentile and the highest
 // judge's 95th, each turned into points on every refit, and keeps the 5th and 95th percentile of those.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -47,7 +48,7 @@ function pairings(game) {
       out.push({ a: key(m.a, game), b: key(m.b, game), s: m.results.filter(r => !r.fault).map(r => r.outcome === 'a' ? 1 : r.outcome === 'b' ? 0 : 0.5) });
     }
   };
-  for (const part of ['chain', 'skip-a', 'skip-b']) take(join(batch, `${game}-scale`, part, 'summary.json'));
+  for (const part of ['chain', 'skip-a', 'skip-b', 'tail-chain', 'tail-skip-a', 'tail-skip-b']) take(join(batch, `${game}-scale`, part, 'summary.json'));
   take(join(batch, `${game}-opus`, 'summary.json'));
   const rungs = join(batch, `${game}-rungs`);
   if (existsSync(rungs)) {
@@ -115,10 +116,13 @@ function builds(game, strength) {
     .map(r => ({ id: r.id, model: /-(opus|sonnet|haiku)-/.exec(r.id)[1], costUsd: r.costUsd, minutes: r.minutes, ...on(r) }))
     .sort((a, b) => MODELS.indexOf(a.model) - MODELS.indexOf(b.model) || a.costUsd - b.costUsd);
 }
+// The 0% rung is the random mover. It has no place on a logarithmic axis, so it is drawn (and the line is
+// carried down to it) at ZERO_AT percent, past a break in the axis. No model's share comes near that stretch.
+const ZERO_AT = 0.03, lg = share => Math.log(share || ZERO_AT);
 // The line through the rungs: [log share, points] from the weakest rung up, made never to fall by giving
 // neighbouring rungs that are out of order their mean (pool adjacent violators).
 function curve(points) {
-  const blocks = Object.entries(points).filter(([k]) => k.startsWith('rung:')).map(([k, v]) => ({ xs: [Math.log(Number(k.slice(5)))], sum: v, n: 1 })).sort((a, b) => a.xs[0] - b.xs[0]);
+  const blocks = Object.entries(points).filter(([k]) => k.startsWith('rung:')).map(([k, v]) => ({ xs: [lg(Number(k.slice(5)))], sum: v, n: 1 })).sort((a, b) => a.xs[0] - b.xs[0]);
   for (let i = 1; i < blocks.length; i++) {
     if (blocks[i].sum / blocks[i].n >= blocks[i - 1].sum / blocks[i - 1].n) continue;
     blocks.splice(i - 1, 2, { xs: [...blocks[i - 1].xs, ...blocks[i].xs], sum: blocks[i - 1].sum + blocks[i].sum, n: blocks[i - 1].n + blocks[i].n });
@@ -128,7 +132,7 @@ function curve(points) {
 }
 // Points for an engine share: straight lines between rungs in the logarithm of the share, flat outside them.
 function pointsAt(share, pts) {
-  const x = Math.log(share);
+  const x = lg(share);
   if (x <= pts[0][0]) return pts[0][1];
   if (x >= pts.at(-1)[0]) return pts.at(-1)[1];
   const i = pts.findIndex(p => p[0] >= x), [a, b] = [pts[i - 1], pts[i]];
@@ -157,7 +161,7 @@ const STYLE = `<style>
 @media (prefers-color-scheme:dark){.cz{--cz-ink:#e8ede9;--cz-muted:#9aa89f;--cz-line:#26302a;--cz-bg:#111713;--cz-opus:#3987e5;--cz-sonnet:#d95926;--cz-haiku:#199e70}}
 .cz text{fill:var(--cz-muted);font-size:13px}.cz .t{fill:var(--cz-ink);font-size:15px;font-weight:600}.cz .l{fill:var(--cz-ink);font-size:13px}
 .cz .grid{stroke:var(--cz-line);stroke-width:1}.cz .axis{stroke:var(--cz-muted);stroke-width:1}.cz .zero{stroke:var(--cz-muted);stroke-width:1;stroke-dasharray:4 4}
-.cz .rung{stroke:var(--cz-muted);stroke-width:2;fill:none}.cz .rungdot{fill:var(--cz-muted);stroke:var(--cz-bg);stroke-width:2}
+.cz .rung{stroke:var(--cz-muted);stroke-width:2;fill:none}.cz .dash{stroke-dasharray:3 4}.cz .rungdot{fill:var(--cz-muted);stroke:var(--cz-bg);stroke-width:2}
 .cz .opus{--c:var(--cz-opus)}.cz .sonnet{--c:var(--cz-sonnet)}.cz .haiku{--c:var(--cz-haiku)}
 .cz .eng{fill:var(--c);stroke:var(--cz-bg);stroke-width:2}.cz .play{fill:var(--cz-bg);stroke:var(--c);stroke-width:2.5}.cz .bar{stroke:var(--c);stroke-width:2;fill:none}.cz .thin{stroke:var(--c);stroke-width:1.5;fill:none;opacity:.75}
 .cz .key{fill:var(--cz-muted);stroke:var(--cz-bg);stroke-width:2}.cz .keyd{fill:var(--cz-bg);stroke:var(--cz-muted);stroke-width:2.5}
@@ -173,24 +177,35 @@ const line = (x1, y1, x2, y2, cls) => `<line class="${cls}" x1="${x1.toFixed(1)}
 const usd = x => x < 1 ? `$${x.toFixed(2)}` : x < 100 ? `$${x.toFixed(2)}` : `$${Math.round(x)}`;
 const pc = x => `${x < 10 ? x.toFixed(1) : Math.round(x)}%`;
 
-// One y scale for every game, so the panels compare.
-const every = GAMES.flatMap(g => [...data[g].rungs.flatMap(r => [r.points]), ...data[g].builds.flatMap(b => [b.low, b.high]), ...Object.values(data[g].models).filter(m => !m.list).flatMap(m => [m.pointsLow, m.pointsHigh])]);
-const Y0 = Math.floor(Math.min(...every) / 200) * 200, Y1 = Math.ceil(Math.max(...every) / 200) * 200;
-const STEP = Y1 - Y0 > 2000 ? 400 : 200;
-const yTicks = []; for (let v = Math.ceil(Y0 / STEP) * STEP; v <= Y1; v += STEP) yTicks.push(v);
+// One y scale for every game, so the panels compare: one for the ladders, which go down to the random mover,
+// and one for the cost charts, which show only the engines and the models.
+function yScale(values) {
+  const span = Math.max(...values) - Math.min(...values), step = span > 4000 ? 1000 : span > 2000 ? 400 : 200;
+  const Y0 = Math.floor(Math.min(...values) / step) * step, Y1 = Math.ceil(Math.max(...values) / step) * step, ticks = [];
+  for (let v = Y0; v <= Y1; v += step) ticks.push(v);
+  return { Y0, Y1, ticks };
+}
+const placed = GAMES.flatMap(g => [...data[g].builds.flatMap(b => [b.low, b.high]), ...Object.values(data[g].models).filter(m => !m.list).flatMap(m => [m.pointsLow, m.pointsHigh])]);
+const LADDER_Y = yScale([...placed, ...GAMES.flatMap(g => data[g].rungs.map(r => r.points))]), COST_Y = yScale(placed);
 const signed = v => v > 0 ? `+${v}` : `${v}`.replace('-', '−');
 
 // 1. The ladder: strength against engine share, the models on the line, the built engines beside it.
 function ladder(game) {
   const d = data[game], W = 680, H = 400, L = 56, R = 498, T = 44, B = 348;
-  const x = s => L + (Math.log(s) - Math.log(2)) / (Math.log(100) - Math.log(2)) * (R - L), y = v => B - (v - Y0) / (Y1 - Y0) * (B - T);
+  const { Y0, Y1, ticks } = LADDER_Y;
+  const x = s => L + (lg(s) - lg(0)) / (Math.log(100) - lg(0)) * (R - L), y = v => B - (v - Y0) / (Y1 - Y0) * (B - T);
   let o = text(0, 18, `${TITLE[game]}: strength of the weakened engine, the models and the engines they wrote`, 't');
-  for (const v of yTicks) o += line(L, y(v), W - 8, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
-  for (const s of [2, 5, 10, 20, 50, 100]) o += line(x(s), B, x(s), B + 5, 'axis') + text(x(s), B + 20, `${s}%`, '', 'middle');
-  o += text((L + R) / 2, B + 40, 'Engine share of the weakened engine (log scale)', '', 'middle');
+  for (const v of ticks) o += line(L, y(v), W - 8, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
+  for (const s of [0, 0.1, 1, 2, 5, 10, 20, 50, 100]) o += line(x(s), B, x(s), B + 5, 'axis') + text(x(s), B + 20, `${s}%`, '', 'middle');
+  // The break in the axis between the random mover and the 0.1% rung.
+  const bx = (x(0) + x(0.1)) / 2;
+  o += `<rect class="mask" x="${(bx - 4).toFixed(1)}" y="${B - 6}" width="8" height="12"/>` + line(bx - 6, B + 5, bx - 1, B - 5, 'axis') + line(bx + 1, B + 5, bx + 6, B - 5, 'axis');
+  o += text((L + R) / 2, B + 40, 'Engine share of the weakened engine (log scale; 0% is the random mover)', '', 'middle');
   o += text(L - 44, T - 12, 'Strength, points');
-  o += `<polyline class="rung" points="${d.rungs.map(r => `${x(r.share).toFixed(1)},${y(r.line).toFixed(1)}`).join(' ')}"/>`;
-  for (const r of d.rungs) o += line(x(r.share), y(Math.max(Y0, r.low)), x(r.share), y(Math.min(Y1, r.high)), 'ownbar') + dot(x(r.share), y(r.points), 4, 'rungdot', `${r.share}% rung: ${signed(r.points)} points (${signed(r.low)} to ${signed(r.high)})`);
+  const onLog = d.rungs.filter(r => r.share > 0), zero = d.rungs.find(r => r.share === 0);
+  o += `<polyline class="rung" points="${onLog.map(r => `${x(r.share).toFixed(1)},${y(r.line).toFixed(1)}`).join(' ')}"/>`;
+  if (zero) o += line(x(onLog.at(-1).share), y(onLog.at(-1).line), x(0), y(zero.line), 'rung dash');
+  for (const r of d.rungs) o += line(x(r.share), y(Math.max(Y0, r.low)), x(r.share), y(Math.min(Y1, r.high)), 'ownbar') + dot(x(r.share), y(r.points), 4, 'rungdot', `${r.share}% rung${r.share ? '' : ' (the random mover)'}: ${signed(r.points)} points (${signed(r.low)} to ${signed(r.high)})`);
   // Each model: across, the shares the judges give it; up and down, the points those shares come to.
   o += `<rect class="mask" x="${L + 8}" y="${T + 4}" width="262" height="68"/>`;
   MODELS.filter(m => d.models[m]).forEach((m, i) => {
@@ -219,13 +234,13 @@ function ladder(game) {
 // 2. Cost against strength: an engine is paid for once; a model playing is paid for every game.
 function cost(game) {
   const d = data[game], W = 680, H = 424, L = 56, R = 664, T = 68, B = 372;
-  const X0 = Math.log(0.03), X1 = Math.log(200);
+  const X0 = Math.log(0.03), X1 = Math.log(200), { Y0, Y1, ticks } = COST_Y;
   const x = c => L + (Math.log(c) - X0) / (X1 - X0) * (R - L), y = v => B - (v - Y0) / (Y1 - Y0) * (B - T);
   let o = text(0, 18, `${TITLE[game]}: what it costs and how well it plays`, 't');
   let lx = 0;
   for (const m of MODELS) { o += `<g class="${m}">${dot(lx + 6, 36, 5, 'eng', '')}</g>` + text(lx + 16, 40.5, NAME[m], 'l'); lx += 30 + NAME[m].length * 7.6; }
   o += dot(lx + 20, 36, 5, 'key', '') + text(lx + 30, 40.5, 'an engine it wrote, paid once', 'l') + diamond(lx + 238, 36, 6, 'keyd', '') + text(lx + 249, 40.5, 'playing 1, 10 and 100 games itself', 'l');
-  for (const v of yTicks) o += line(L, y(v), R, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
+  for (const v of ticks) o += line(L, y(v), R, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
   for (const c of [0.1, 1, 10, 100]) o += line(x(c), B, x(c), B + 5, 'axis') + text(x(c), B + 20, c < 1 ? '$0.10' : `$${c}`, '', 'middle');
   o += text((L + R) / 2, B + 40, 'Dollars at list prices (log scale)', '', 'middle') + text(L - 44, T - 12, 'Strength, points');
   const ns = [1, 10, 100], playing = MODELS.map(m => d.models[m]).filter(Boolean);

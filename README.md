@@ -8,8 +8,9 @@ engine and let that play? The engine won on cost within about one game and playe
 chess is the most studied game there is, the costs were modeled instead of measured, and the sample was four
 games. This repo repeats the experiment where prior art can't help and every dollar is measured.
 
-Status (2026-11-27, 14:12 EST): every build is done, the direct-play games are graded by four judges a game, the
-built engines have played each other and the ladders, and the rungs have played each other for a strength scale. The headline: an engine that Sonnet or Haiku wrote
+Status (2026-11-28, 05:35 EST): every build is done, the direct-play games are graded by four judges a game, the
+built engines have played each other and the ladders, and the rungs, from the full engine down to the random
+mover, have played each other for a strength scale. The headline: an engine that Sonnet or Haiku wrote
 for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's own play is graded at about 18%.
 
 - **Done:** the game is Marches (`game/rules.md`), it passed the novelty check (`novelty/README.md`), and the
@@ -91,23 +92,52 @@ for $0.04 to $0.47 plays like 30% to 82% of an Opus engine, and the best model's
   steps away (`skip-a`, `skip-b`), 16 games a pairing, 336 games a game, no faults. The load average when each
   set began was 1.5 to 10, and 21 when the last Tidecourt set (`skip-b`) began, so other programs were busy
   then.
+- **The bottom of the ladder** (`matches/batch/<game>-scale/tail-*`, 2026-11-28). Three more rungs, 1%, 0.1%
+  and 0% (the 0% rung is the random mover): 2% v 1%, 1% v 0.1% and 0.1% v 0% (`tail-chain`), 3% v 1% and
+  1% v 0% (`tail-skip-a`), 2% v 0.1% (`tail-skip-b`), 16 games a pairing, 96 games a game, no faults. That
+  makes fifteen rungs and 432 games between them at each game. The load average when each set began was 2.4
+  to 7.5. Wins, draws and losses of the stronger rung:
+
+  | | Chess | Tidecourt | Marches |
+  |---|---|---|---|
+  | 3% v 1% | 10-6-0 | 13-3-0 | 12-0-4 |
+  | 2% v 1% | 9-5-2 | 9-4-3 | 9-0-7 |
+  | 2% v 0.1% | 15-1-0 | 10-5-1 | 10-0-6 |
+  | 1% v 0.1% | 8-7-1 | 8-8-0 | 9-0-7 |
+  | 1% v 0% | 8-8-0 | 9-7-0 | 13-0-3 |
+  | 0.1% v 0% | 2-13-1 | 1-13-2 | 9-0-7 |
 - **A strength scale** (`node study/charts.mjs`, `analysis/strength.json`). One Bradley-Terry fit per game
-  over all 736 games between engines (the rungs, Sonnet's and Haiku's engines against four rungs, the Opus
+  over all 832 games between engines (the rungs, Sonnet's and Haiku's engines against four rungs, the Opus
   league), in Elo-style points with the pilot's engine at zero and nothing outside to anchor it. A model
   playing the game itself is placed by turning its graded share into points along the line through the
   rungs. Points, with 5th to 95th percentile:
 
   | | Opus engines | Sonnet engines | Haiku engines | Opus playing | Sonnet playing | Haiku playing |
   |---|---|---|---|---|---|---|
-  | Chess | -148 to +238 | -379 to -351 | -547 to -351 | -1071 (-1443 to -867) | -1116 (-1515 to -777) | -1862 (-2213 to -1635) |
-  | Tidecourt | -47 to +259 | -458 to -130 | -608 to -567 | -1046 (-1337 to -783) | -1575 (-1889 to -1147) | -1806 (-2208 to -1399) |
-  | Marches | -74 to 0 | -545 to -338 | -403 to -251 | -999 (-1320 to -768) | -1137 (-1384 to -915) | -1265 (-1598 to -1057) |
+  | Chess | -148 to +238 | -379 to -351 | -547 to -351 | -1068 (-1424 to -861) | -1113 (-1494 to -780) | -1853 (-2187 to -1633) |
+  | Tidecourt | -47 to +259 | -458 to -130 | -607 to -566 | -1044 (-1338 to -778) | -1567 (-1869 to -1129) | -1794 (-2188 to -1383) |
+  | Marches | -74 to 0 | -545 to -338 | -403 to -251 | -999 (-1333 to -773) | -1136 (-1414 to -950) | -1272 (-1615 to -1071) |
 
-  At each game the weakest engine is 438 to 524 points above the strongest model, and the lowest end of any
-  engine's interval is 75 to 132 points above the highest end of any model's. At Marches the fit put the 3%
-  rung 80 points below the 2% rung (the 2% rung won that match 10 to 6), so the line treats the two as one
-  level. At chess and Tidecourt most pairings two steps apart were 16 to 0, so the bottom of those ladders
-  rests on the neighbouring pairings and on the one drawn game added to each pairing.
+  At each game the weakest engine is 437 to 521 points above the strongest model, and the lowest end of any
+  engine's interval is 78 to 136 points above the highest end of any model's. At Marches the fit put the 3%
+  rung 16 points below the 2% rung (the 2% rung won that match 10 to 6), so the line treats the two as one
+  level. At chess and Tidecourt most pairings two steps apart from 70% down to 7% were 16 to 0, so that
+  stretch of those ladders rests on the neighbouring pairings and on the one drawn game added to each pairing.
+
+  The bottom three rungs, with the same intervals:
+
+  | | 1% | 0.1% | 0% (random mover) |
+  |---|---|---|---|
+  | Chess | -2546 (-2783 to -2409) | -2733 (-2985 to -2586) | -2740 (-2973 to -2608) |
+  | Tidecourt | -2684 (-2910 to -2566) | -2848 (-3097 to -2722) | -2854 (-3097 to -2734) |
+  | Marches | -1471 (-1723 to -1321) | -1522 (-1783 to -1365) | -1625 (-1905 to -1474) |
+
+  At chess and Tidecourt the 0.1% rung and the random mover are the same strength: 13 of their 16 games were
+  drawn at each game, since neither can force a mate. At Marches there are no draws and the bottom of the
+  ladder is nearly flat: the random mover is about 240 points below the 2% rung, and it still won 3 of 16
+  from the 1% rung and 7 of 16 from the 0.1% rung. Haiku playing Marches itself is about 350 points above the
+  random mover and Opus about 625. At chess the models are about 890 (Haiku) to 1,670 (Opus) above it. The
+  charts draw the 0% rung at the left edge, past a break in the logarithmic axis.
 - **Charts** (`analysis/charts/`): for each game the ladder with the models and engines on it, and cost
   against strength; the judges side by side; the three boards.
 - **Not done:** the post and the video. The playable Marches page is built in the site's repo. Open: three
