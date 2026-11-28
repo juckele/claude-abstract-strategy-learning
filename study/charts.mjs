@@ -240,16 +240,22 @@ function ladder(game) {
   return svg(W, H, `${TITLE[game]}: strength of the weakened engine at each share, of each model playing the game itself, and of each engine a model wrote`, o);
 }
 
+// Every measured run was a 5.5 model, and every one recorded the same effort (Claude Code's default).
+const VERSION = '5.5', EFFORTS = [...new Set(runs.filter(r => MODELS.includes(r.model) && !r.void).flatMap(r => r.effort || []))];
+if (EFFORTS.length !== 1) throw new Error(`the measured runs record more than one effort: ${EFFORTS.join(', ')}`);
+const EFFORT = EFFORTS[0][0].toUpperCase() + EFFORTS[0].slice(1);
+
 // 2. Cost against strength: an engine is paid for once; a model playing is paid for every game, and the chart
 // shows one game.
 function cost(game) {
-  const d = data[game], W = 680, H = 424, L = 56, R = 664, T = 68, B = 372;
+  const d = data[game], W = 680, H = 464, L = 56, R = 664, T = 108, B = 412;
   const X0 = Math.log(0.03), X1 = Math.log(12), { Y0, Y1, ticks } = COST_Y;
   const x = c => L + (Math.log(c) - X0) / (X1 - X0) * (R - L), y = v => B - (v - Y0) / (Y1 - Y0) * (B - T);
-  let o = text(0, 18, `${TITLE[game]}: what it costs and how well it plays`, 't');
+  let o = text(0, 18, `${TITLE[game]}: Cost vs Strength`, 't');
   let lx = 0;
-  for (const m of MODELS) { o += `<g class="${m}">${mark(m, lx + 6, 36, 5, 'eng', '')}</g>` + text(lx + 16, 40.5, NAME[m], 'l'); lx += 30 + NAME[m].length * 7.6; }
-  o += dot(lx + 14, 36, 5, 'key', '') + text(lx + 24, 40.5, 'filled: an engine it wrote, paid once', 'l') + dot(lx + 260, 36, 5, 'keyd', '') + text(lx + 270, 40.5, 'hollow: playing one game itself', 'l');
+  // The key: each model by shape, with its version and effort, then what filled and hollow mean.
+  for (const m of MODELS) { const label = `${NAME[m]} ${VERSION} ${EFFORT}`; o += `<g class="${m}">${mark(m, lx + 6, 36, 5, 'eng', '')}</g>` + text(lx + 16, 40.5, label, 'l'); lx += 36 + label.length * 6.9; }
+  o += dot(6, 56, 5, 'key', '') + text(16, 60.5, 'Filled: Engine writing by this model, cost per engine', 'l') + dot(6, 76, 5, 'keyd', '') + text(16, 80.5, 'Hollow: Direct play by this model, cost per game', 'l');
   for (const v of ticks) o += line(L, y(v), R, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
   for (const c of [0.03, 0.1, 0.3, 1, 3, 10]) o += line(x(c), B, x(c), B + 5, 'axis') + text(x(c), B + 20, c < 1 ? `$${c.toFixed(2)}` : `$${c}`, '', 'middle');
   o += text((L + R) / 2, B + 40, 'Dollars at list prices (log scale)', '', 'middle') + text(L - 44, T - 12, 'Strength, points');
