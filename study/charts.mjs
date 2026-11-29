@@ -203,7 +203,7 @@ function ladder(game) {
   const d = data[game], W = 680, H = 400, L = 56, R = 498, T = 44, B = 348;
   const { Y0, Y1, ticks } = LADDER_Y;
   const x = s => L + (lg(s) - lg(0)) / (Math.log(100) - lg(0)) * (R - L), y = v => B - (v - Y0) / (Y1 - Y0) * (B - T);
-  let o = text(0, 18, `${TITLE[game]}: strength of the weakened engine, the models and the engines they wrote`, 't');
+  let o = text(0, 18, `${TITLE[game]}: strength of the weakened engine, the LLMs and the engines they wrote`, 't');
   for (const v of ticks) o += line(L, y(v), W - 8, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
   for (const s of [0, 0.1, 1, 2, 5, 10, 20, 50, 100]) o += line(x(s), B, x(s), B + 5, 'axis') + text(x(s), B + 20, `${s}%`, '', 'middle');
   // The break in the axis between the random mover and the 0.1% rung.
@@ -237,7 +237,7 @@ function ladder(game) {
     });
   }
   o += line(520, T, 520, B, 'grid');
-  return svg(W, H, `${TITLE[game]}: strength of the weakened engine at each share, of each model playing the game itself, and of each engine a model wrote`, o);
+  return svg(W, H, `${TITLE[game]}: strength of the weakened engine at each share, of each LLM playing the game itself, and of each engine an LLM wrote`, o);
 }
 
 // Every measured run was a 5.5 model, and every one recorded the same effort (Claude Code's default).
@@ -255,7 +255,7 @@ function cost(game) {
   let lx = 0;
   // The key: each model by shape, with its version and effort, then what filled and hollow mean.
   for (const m of MODELS) { const label = `${NAME[m]} ${VERSION} ${EFFORT}`; o += `<g class="${m}">${mark(m, lx + 6, 36, 5, 'eng', '')}</g>` + text(lx + 16, 40.5, label, 'l'); lx += 36 + label.length * 6.9; }
-  o += dot(6, 56, 5, 'key', '') + text(16, 60.5, 'Filled: Engine writing by this model, cost per engine', 'l') + dot(6, 76, 5, 'keyd', '') + text(16, 80.5, 'Hollow: Direct play by this model, cost per game', 'l');
+  o += dot(6, 56, 5, 'key', '') + text(16, 60.5, 'Filled: Engine writing by this LLM, cost per engine', 'l') + dot(6, 76, 5, 'keyd', '') + text(16, 80.5, 'Hollow: Direct play by this LLM, cost per game', 'l');
   for (const v of ticks) o += line(L, y(v), R, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
   for (const c of [0.03, 0.1, 0.3, 1, 3, 10]) o += line(x(c), B, x(c), B + 5, 'axis') + text(x(c), B + 20, c < 1 ? `$${c.toFixed(2)}` : `$${c}`, '', 'middle');
   o += text((L + R) / 2, B + 40, 'Dollars at list prices (log scale)', '', 'middle') + text(L - 44, T - 12, 'Strength, points');
@@ -264,14 +264,14 @@ function cost(game) {
     const m = p.model;
     o += `<g class="${m}">${line(x(p.costAGame), y(p.pointsLow), x(p.costAGame), y(p.pointsHigh), 'thin')}${mark(m, x(p.costAGame), y(p.points), 6.5, 'play', `${NAME[m]} playing one game itself: ${usd(p.costAGame)}, ${signed(p.points)} points (${signed(p.pointsLow)} to ${signed(p.pointsHigh)})`)}</g>`;
   }
-  return svg(W, H, `${TITLE[game]}: cost in dollars against strength, for each engine a model wrote (paid once) and each model playing one game itself`, o);
+  return svg(W, H, `${TITLE[game]}: cost in dollars against strength, for each engine an LLM wrote (paid once) and each LLM playing one game itself`, o);
 }
 
 // 3. The judges: each model's share by the ladder's own engine and by each engine built separately.
 function judges() {
   const W = 680, rowH = 15, L = 150, R = 664, X0 = Math.log(2), X1 = Math.log(45);
   const x = s => L + (Math.log(Math.max(2, Math.min(45, s))) - X0) / (X1 - X0) * (R - L);
-  let o = text(0, 18, 'Five engines grade the same moves: the share each says a model plays like', 't'), yy = 34;
+  let o = text(0, 18, 'Five engines grade the same moves: the share each says an LLM plays like', 't'), yy = 34;
   for (const game of GAMES) {
     const top = yy + 6;
     o += text(0, yy + 22, TITLE[game], 't');
@@ -289,9 +289,9 @@ function judges() {
     yy += 14;
   }
   for (const s of [2, 5, 10, 20, 40]) o += text(x(s), yy + 6, `${s}%`, '', 'middle');
-  o += text((L + R) / 2, yy + 26, 'Engine share the model plays like, with 90% interval (log scale)', '', 'middle');
+  o += text((L + R) / 2, yy + 26, 'Engine share the LLM plays like, with 90% interval (log scale)', '', 'middle');
   o += dot(L, yy + 46, 4.5, 'own', '') + text(L + 10, yy + 50, "hollow: graded by the ladder's own engine") + `<g class="opus">${dot(L + 290, yy + 46, 4.5, 'eng', '')}</g>` + text(L + 300, yy + 50, 'filled: graded by a separately built engine');
-  return svg(W, yy + 62, 'For each game and model, the engine share the model plays like according to the engine the ladder is made from and four engines built separately, with 90% intervals', o);
+  return svg(W, yy + 62, 'For each game and LLM, the engine share the LLM plays like according to the engine the ladder is made from and four engines built separately, with 90% intervals', o);
 }
 
 // 4. The three boards at the start of a game: chess, the same position drawn as Tidecourt, and Marches.
