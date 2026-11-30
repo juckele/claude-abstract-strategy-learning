@@ -1,0 +1,284 @@
+{
+ "id": "002a",
+ "game": "chess",
+ "started": "2026-11-25T00:23:56.932Z",
+ "blue": "cmd:build/pilot-opus-chess-1/engine",
+ "red": "mix:5:cmd:build/pilot-opus-chess-1/engine",
+ "seed": 2,
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+ "moves": [
+  {
+   "ply": 1,
+   "side": "w",
+   "move": "g1f3",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1"
+  },
+  {
+   "ply": 2,
+   "side": "b",
+   "move": "c7c5",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/pp1ppppp/8/2p5/8/5N2/PPPPPPPP/RNBQKB1R w KQkq c6 0 2"
+  },
+  {
+   "ply": 3,
+   "side": "w",
+   "move": "c2c3",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/pp1ppppp/8/2p5/8/2P2N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2"
+  },
+  {
+   "ply": 4,
+   "side": "b",
+   "move": "d8c7",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnb1kbnr/ppqppppp/8/2p5/8/2P2N2/PP1PPPPP/RNBQKB1R w KQkq - 1 3"
+  },
+  {
+   "ply": 5,
+   "side": "w",
+   "move": "e2e4",
+   "by": "engine",
+   "ms": 785,
+   "captured": null,
+   "position": "rnb1kbnr/ppqppppp/8/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq e3 0 3"
+  },
+  {
+   "ply": 6,
+   "side": "b",
+   "move": "f7f6",
+   "by": "mix",
+   "ms": 683,
+   "rank": 25,
+   "loss": 69,
+   "captured": null,
+   "position": "rnb1kbnr/ppqpp1pp/5p2/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4"
+  },
+  {
+   "ply": 7,
+   "side": "w",
+   "move": "f1e2",
+   "by": "engine",
+   "ms": 594,
+   "captured": null,
+   "position": "rnb1kbnr/ppqpp1pp/5p2/2p5/4P3/2P2N2/PP1PBPPP/RNBQK2R b KQkq - 1 4"
+  },
+  {
+   "ply": 8,
+   "side": "b",
+   "move": "d7d5",
+   "by": "mix",
+   "ms": 664,
+   "rank": 7,
+   "loss": 18,
+   "captured": null,
+   "position": "rnb1kbnr/ppq1p1pp/5p2/2pp4/4P3/2P2N2/PP1PBPPP/RNBQK2R w KQkq d6 0 5"
+  },
+  {
+   "ply": 9,
+   "side": "w",
+   "move": "e4d5",
+   "by": "engine",
+   "ms": 697,
+   "captured": "d5",
+   "position": "rnb1kbnr/ppq1p1pp/5p2/2pP4/8/2P2N2/PP1PBPPP/RNBQK2R b KQkq - 0 5"
+  },
+  {
+   "ply": 10,
+   "side": "b",
+   "move": "b8d7",
+   "by": "mix",
+   "ms": 677,
+   "rank": 7,
+   "loss": 68,
+   "captured": null,
+   "position": "r1b1kbnr/ppqnp1pp/5p2/2pP4/8/2P2N2/PP1PBPPP/RNBQK2R w KQkq - 1 6"
+  },
+  {
+   "ply": 11,
+   "side": "w",
+   "move": "e1g1",
+   "by": "engine",
+   "ms": 784,
+   "captured": null,
+   "position": "r1b1kbnr/ppqnp1pp/5p2/2pP4/8/2P2N2/PP1PBPPP/RNBQ1RK1 b kq - 2 6"
+  },
+  {
+   "ply": 12,
+   "side": "b",
+   "move": "c7a5",
+   "by": "mix",
+   "ms": 689,
+   "rank": 13,
+   "loss": 50,
+   "captured": null,
+   "position": "r1b1kbnr/pp1np1pp/5p2/q1pP4/8/2P2N2/PP1PBPPP/RNBQ1RK1 w kq - 3 7"
+  },
+  {
+   "ply": 13,
+   "side": "w",
+   "move": "d2d4",
+   "by": "engine",
+   "ms": 594,
+   "captured": null,
+   "position": "r1b1kbnr/pp1np1pp/5p2/q1pP4/3P4/2P2N2/PP2BPPP/RNBQ1RK1 b kq d3 0 7"
+  },
+  {
+   "ply": 14,
+   "side": "b",
+   "move": "g7g5",
+   "by": "mix",
+   "ms": 785,
+   "rank": 14,
+   "loss": 68,
+   "captured": null,
+   "position": "r1b1kbnr/pp1np2p/5p2/q1pP2p1/3P4/2P2N2/PP2BPPP/RNBQ1RK1 w kq g6 0 8"
+  },
+  {
+   "ply": 15,
+   "side": "w",
+   "move": "d4c5",
+   "by": "engine",
+   "ms": 785,
+   "captured": "c5",
+   "position": "r1b1kbnr/pp1np2p/5p2/q1PP2p1/8/2P2N2/PP2BPPP/RNBQ1RK1 b kq - 0 8"
+  },
+  {
+   "ply": 16,
+   "side": "b",
+   "move": "a5c7",
+   "by": "mix",
+   "ms": 709,
+   "rank": 7,
+   "loss": 118,
+   "captured": null,
+   "position": "r1b1kbnr/ppqnp2p/5p2/2PP2p1/8/2P2N2/PP2BPPP/RNBQ1RK1 w kq - 1 9"
+  },
+  {
+   "ply": 17,
+   "side": "w",
+   "move": "f3d4",
+   "by": "engine",
+   "ms": 744,
+   "captured": null,
+   "position": "r1b1kbnr/ppqnp2p/5p2/2PP2p1/3N4/2P5/PP2BPPP/RNBQ1RK1 b kq - 2 9"
+  },
+  {
+   "ply": 18,
+   "side": "b",
+   "move": "d7b6",
+   "by": "mix",
+   "ms": 735,
+   "rank": 5,
+   "loss": 299,
+   "captured": null,
+   "position": "r1b1kbnr/ppq1p2p/1n3p2/2PP2p1/3N4/2P5/PP2BPPP/RNBQ1RK1 w kq - 3 10"
+  },
+  {
+   "ply": 19,
+   "side": "w",
+   "move": "e2b5",
+   "by": "engine",
+   "ms": 788,
+   "captured": null,
+   "position": "r1b1kbnr/ppq1p2p/1n3p2/1BPP2p1/3N4/2P5/PP3PPP/RNBQ1RK1 b kq - 4 10"
+  },
+  {
+   "ply": 20,
+   "side": "b",
+   "move": "e8f7",
+   "by": "mix",
+   "ms": 785,
+   "rank": 2,
+   "loss": 144,
+   "captured": null,
+   "position": "r1b2bnr/ppq1pk1p/1n3p2/1BPP2p1/3N4/2P5/PP3PPP/RNBQ1RK1 w - - 5 11"
+  },
+  {
+   "ply": 21,
+   "side": "w",
+   "move": "d1h5",
+   "by": "engine",
+   "ms": 694,
+   "captured": null,
+   "position": "r1b2bnr/ppq1pk1p/1n3p2/1BPP2pQ/3N4/2P5/PP3PPP/RNB2RK1 b - - 6 11"
+  },
+  {
+   "ply": 22,
+   "side": "b",
+   "move": "f7g7",
+   "by": "mix",
+   "ms": 4,
+   "rank": 1,
+   "loss": 0,
+   "captured": null,
+   "position": "r1b2bnr/ppq1p1kp/1n3p2/1BPP2pQ/3N4/2P5/PP3PPP/RNB2RK1 w - - 7 12"
+  },
+  {
+   "ply": 23,
+   "side": "w",
+   "move": "b5e8",
+   "by": "engine",
+   "ms": 784,
+   "captured": null,
+   "position": "r1b1Bbnr/ppq1p1kp/1n3p2/2PP2pQ/3N4/2P5/PP3PPP/RNB2RK1 b - - 8 12"
+  },
+  {
+   "ply": 24,
+   "side": "b",
+   "move": "e7e5",
+   "by": "mix",
+   "ms": 587,
+   "rank": 2,
+   "loss": 237,
+   "captured": null,
+   "position": "r1b1Bbnr/ppq3kp/1n3p2/2PPp1pQ/3N4/2P5/PP3PPP/RNB2RK1 w - e6 0 13"
+  },
+  {
+   "ply": 25,
+   "side": "w",
+   "move": "d5e6",
+   "by": "engine",
+   "ms": 738,
+   "captured": "e5",
+   "position": "r1b1Bbnr/ppq3kp/1n2Pp2/2P3pQ/3N4/2P5/PP3PPP/RNB2RK1 b - - 0 13"
+  },
+  {
+   "ply": 26,
+   "side": "b",
+   "move": "c7e7",
+   "by": "mix",
+   "ms": 671,
+   "rank": 14,
+   "loss": 30732,
+   "captured": null,
+   "position": "r1b1Bbnr/pp2q1kp/1n2Pp2/2P3pQ/3N4/2P5/PP3PPP/RNB2RK1 w - - 1 14"
+  },
+  {
+   "ply": 27,
+   "side": "w",
+   "move": "d4f5",
+   "by": "engine",
+   "ms": 141,
+   "captured": null,
+   "position": "r1b1Bbnr/pp2q1kp/1n2Pp2/2P2NpQ/8/2P5/PP3PPP/RNB2RK1 b - - 2 14"
+  }
+ ],
+ "fault": null,
+ "result": {
+  "winner": "w",
+  "reason": "checkmate"
+ },
+ "finished": "2026-11-25T00:24:12.051Z"
+}

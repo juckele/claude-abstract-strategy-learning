@@ -1,0 +1,110 @@
+{
+ "id": "006a",
+ "game": "chess",
+ "started": "2026-11-27T16:21:59.045Z",
+ "blue": "mix:3:cmd:build/pilot-opus-chess-1/engine",
+ "red": "mix:2:cmd:build/pilot-opus-chess-1/engine",
+ "seed": 106,
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "start": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+ "moves": [
+  {
+   "ply": 1,
+   "side": "w",
+   "move": "b2b3",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1"
+  },
+  {
+   "ply": 2,
+   "side": "b",
+   "move": "f7f6",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/ppppp1pp/5p2/8/8/1P6/P1PPPPPP/RNBQKBNR w KQkq - 0 2"
+  },
+  {
+   "ply": 3,
+   "side": "w",
+   "move": "b1a3",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/ppppp1pp/5p2/8/8/NP6/P1PPPPPP/R1BQKBNR b KQkq - 1 2"
+  },
+  {
+   "ply": 4,
+   "side": "b",
+   "move": "g7g6",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "position": "rnbqkbnr/ppppp2p/5pp1/8/8/NP6/P1PPPPPP/R1BQKBNR w KQkq - 0 3"
+  },
+  {
+   "ply": 5,
+   "side": "w",
+   "move": "g2g3",
+   "by": "mix",
+   "ms": 681,
+   "rank": 8,
+   "loss": 25,
+   "captured": null,
+   "position": "rnbqkbnr/ppppp2p/5pp1/8/8/NP4P1/P1PPPP1P/R1BQKBNR b KQkq - 0 3"
+  },
+  {
+   "ply": 6,
+   "side": "b",
+   "move": "g6g5",
+   "by": "mix",
+   "ms": 641,
+   "rank": 19,
+   "loss": 96,
+   "captured": null,
+   "position": "rnbqkbnr/ppppp2p/5p2/6p1/8/NP4P1/P1PPPP1P/R1BQKBNR w KQkq - 0 4"
+  },
+  {
+   "ply": 7,
+   "side": "w",
+   "move": "e2e3",
+   "by": "mix",
+   "ms": 784,
+   "rank": 1,
+   "loss": 0,
+   "captured": null,
+   "position": "rnbqkbnr/ppppp2p/5p2/6p1/8/NP2P1P1/P1PP1P1P/R1BQKBNR b KQkq - 0 4"
+  },
+  {
+   "ply": 8,
+   "side": "b",
+   "move": "c7c5",
+   "by": "mix",
+   "ms": 643,
+   "rank": 14,
+   "loss": 31896,
+   "captured": null,
+   "position": "rnbqkbnr/pp1pp2p/5p2/2p3p1/8/NP2P1P1/P1PP1P1P/R1BQKBNR w KQkq c6 0 5"
+  },
+  {
+   "ply": 9,
+   "side": "w",
+   "move": "d1h5",
+   "by": "mix",
+   "ms": 88,
+   "rank": 1,
+   "loss": 0,
+   "captured": null,
+   "position": "rnbqkbnr/pp1pp2p/5p2/2p3pQ/8/NP2P1P1/P1PP1P1P/R1B1KBNR b KQkq - 1 5"
+  }
+ ],
+ "fault": null,
+ "result": {
+  "winner": "w",
+  "reason": "checkmate"
+ },
+ "finished": "2026-11-27T16:22:01.882Z"
+}

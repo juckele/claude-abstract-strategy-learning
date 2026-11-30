@@ -1,0 +1,883 @@
+{
+ "id": "002b",
+ "game": "marches",
+ "started": "2026-11-27T02:08:58.038Z",
+ "blue": "cmd:build/build-opus-marches-6/engine",
+ "red": "cmd:build/build-opus-marches-5/engine",
+ "seed": 2,
+ "timeMs": 1000,
+ "openingPlies": 4,
+ "start": "ddddddddd/ddddddddd/........./........./........./........./........./DDDDDDDDD/DDDDDDDDD B",
+ "moves": [
+  {
+   "ply": 1,
+   "side": "B",
+   "move": "g2-c6",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/ddddddddd/........./..C....../........./........./........./DDDDDD.DD/DDDDDDDDD R"
+  },
+  {
+   "ply": 2,
+   "side": "R",
+   "move": "d8-d4",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/ddd.ddddd/........./..C....../........./...c...../........./DDDDDD.DD/DDDDDDDDD B"
+  },
+  {
+   "ply": 3,
+   "side": "B",
+   "move": "c6#",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "wall": "c6",
+   "position": "ddddddddd/ddd.ddddd/........./..W....../........./...c...../........./DDDDDD.DD/DDDDDDDDD R"
+  },
+  {
+   "ply": 4,
+   "side": "R",
+   "move": "e8-e4",
+   "by": "opening",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/ddd..dddd/........./..W....../........./...cc..../........./DDDDDD.DD/DDDDDDDDD B"
+  },
+  {
+   "ply": 5,
+   "side": "B",
+   "move": "f2-f6",
+   "by": "engine",
+   "ms": 790,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/ddd..dddd/........./..W..C.../........./...cc..../........./DDDDD..DD/DDDDDDDDD R"
+  },
+  {
+   "ply": 6,
+   "side": "R",
+   "move": "b8-f4",
+   "by": "engine",
+   "ms": 794,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/d.d..dddd/........./..W..C.../........./...ccc.../........./DDDDD..DD/DDDDDDDDD B"
+  },
+  {
+   "ply": 7,
+   "side": "B",
+   "move": "h2-h6",
+   "by": "engine",
+   "ms": 773,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/d.d..dddd/........./..W..C.C./........./...ccc.../........./DDDDD...D/DDDDDDDDD R"
+  },
+  {
+   "ply": 8,
+   "side": "R",
+   "move": "c8-g4",
+   "by": "engine",
+   "ms": 548,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/d....dddd/........./..W..C.C./........./...cccc../........./DDDDD...D/DDDDDDDDD B"
+  },
+  {
+   "ply": 9,
+   "side": "B",
+   "move": "a2-e6",
+   "by": "engine",
+   "ms": 789,
+   "captured": null,
+   "wall": null,
+   "position": "ddddddddd/d....dddd/........./..W.CC.C./........./...cccc../........./.DDDD...D/DDDDDDDDD R"
+  },
+  {
+   "ply": 10,
+   "side": "R",
+   "move": "b9-b5",
+   "by": "engine",
+   "ms": 548,
+   "captured": null,
+   "wall": null,
+   "position": "d.ddddddd/d....dddd/........./..W.CC.C./.c......./...cccc../........./.DDDD...D/DDDDDDDDD B"
+  },
+  {
+   "ply": 11,
+   "side": "B",
+   "move": "e1-i5",
+   "by": "engine",
+   "ms": 790,
+   "captured": null,
+   "wall": null,
+   "position": "d.ddddddd/d....dddd/........./..W.CC.C./.c......C/...cccc../........./.DDDD...D/DDDD.DDDD R"
+  },
+  {
+   "ply": 12,
+   "side": "R",
+   "move": "a8-a4",
+   "by": "engine",
+   "ms": 795,
+   "captured": null,
+   "wall": null,
+   "position": "d.ddddddd/.....dddd/........./..W.CC.C./.c......C/c..cccc../........./.DDDD...D/DDDD.DDDD B"
+  },
+  {
+   "ply": 13,
+   "side": "B",
+   "move": "i5-f2",
+   "by": "engine",
+   "ms": 690,
+   "captured": null,
+   "wall": null,
+   "position": "d.ddddddd/.....dddd/........./..W.CC.C./.c......./c..cccc../........./.DDDDB..D/DDDD.DDDD R"
+  },
+  {
+   "ply": 14,
+   "side": "R",
+   "move": "i8-i4",
+   "by": "engine",
+   "ms": 482,
+   "captured": null,
+   "wall": null,
+   "position": "d.ddddddd/.....ddd./........./..W.CC.C./.c......./c..cccc.c/........./.DDDDB..D/DDDD.DDDD B"
+  },
+  {
+   "ply": 15,
+   "side": "B",
+   "move": "f2-f4",
+   "by": "engine",
+   "ms": 789,
+   "captured": "f4",
+   "wall": null,
+   "position": "d.ddddddd/.....ddd./........./..W.CC.C./.c......./c..ccAc.c/........./.DDDD...D/DDDD.DDDD R"
+  },
+  {
+   "ply": 16,
+   "side": "R",
+   "move": "i9-i5",
+   "by": "engine",
+   "ms": 794,
+   "captured": null,
+   "wall": null,
+   "position": "d.dddddd./.....ddd./........./..W.CC.C./.c......c/c..ccAc.c/........./.DDDD...D/DDDD.DDDD B"
+  },
+  {
+   "ply": 17,
+   "side": "B",
+   "move": "e6-e9",
+   "by": "engine",
+   "ms": 791,
+   "captured": "e9",
+   "wall": null,
+   "position": "d.ddBddd./.....ddd./........./..W..C.C./.c......c/c..ccAc.c/........./.DDDD...D/DDDD.DDDD R"
+  },
+  {
+   "ply": 18,
+   "side": "R",
+   "move": "g8-c4",
+   "by": "engine",
+   "ms": 795,
+   "captured": null,
+   "wall": null,
+   "position": "d.ddBddd./.....d.d./........./..W..C.C./.c......c/c.cccAc.c/........./.DDDD...D/DDDD.DDDD B"
+  },
+  {
+   "ply": 19,
+   "side": "B",
+   "move": "f4-e4",
+   "by": "engine",
+   "ms": 753,
+   "captured": "e4",
+   "wall": "e4",
+   "position": "d.ddBddd./.....d.d./........./..W..C.C./.c......c/c.ccW.c.c/........./.DDDD...D/DDDD.DDDD R"
+  },
+  {
+   "ply": 20,
+   "side": "R",
+   "move": "i4-f1",
+   "by": "engine",
+   "ms": 641,
+   "captured": "f1",
+   "wall": null,
+   "position": "d.ddBddd./.....d.d./........./..W..C.C./.c......c/c.ccW.c../........./.DDDD...D/DDDD.bDDD B"
+  },
+  {
+   "ply": 21,
+   "side": "B",
+   "move": "f6-c9",
+   "by": "engine",
+   "ms": 708,
+   "captured": "c9",
+   "wall": null,
+   "position": "d.BdBddd./.....d.d./........./..W....C./.c......c/c.ccW.c../........./.DDDD...D/DDDD.bDDD R"
+  },
+  {
+   "ply": 22,
+   "side": "R",
+   "move": "f8-f4",
+   "by": "engine",
+   "ms": 663,
+   "captured": null,
+   "wall": null,
+   "position": "d.BdBddd./.......d./........./..W....C./.c......c/c.ccWcc../........./.DDDD...D/DDDD.bDDD B"
+  },
+  {
+   "ply": 23,
+   "side": "B",
+   "move": "h6-e6",
+   "by": "engine",
+   "ms": 742,
+   "captured": null,
+   "wall": null,
+   "position": "d.BdBddd./.......d./........./..W.B..../.c......c/c.ccWcc../........./.DDDD...D/DDDD.bDDD R"
+  },
+  {
+   "ply": 24,
+   "side": "R",
+   "move": "f1-f3",
+   "by": "engine",
+   "ms": 795,
+   "captured": null,
+   "wall": null,
+   "position": "d.BdBddd./.......d./........./..W.B..../.c......c/c.ccWcc../.....a.../.DDDD...D/DDDD..DDD B"
+  },
+  {
+   "ply": 25,
+   "side": "B",
+   "move": "e6-c4",
+   "by": "engine",
+   "ms": 790,
+   "captured": "c4",
+   "wall": null,
+   "position": "d.BdBddd./.......d./........./..W....../.c......c/c.AcWcc../.....a.../.DDDD...D/DDDD..DDD R"
+  },
+  {
+   "ply": 26,
+   "side": "R",
+   "move": "a9-a5",
+   "by": "engine",
+   "ms": 756,
+   "captured": null,
+   "wall": null,
+   "position": "..BdBddd./.......d./........./..W....../cc......c/c.AcWcc../.....a.../.DDDD...D/DDDD..DDD B"
+  },
+  {
+   "ply": 27,
+   "side": "B",
+   "move": "c4-d4",
+   "by": "engine",
+   "ms": 790,
+   "captured": "d4",
+   "wall": "d4",
+   "position": "..BdBddd./.......d./........./..W....../cc......c/c..WWcc../.....a.../.DDDD...D/DDDD..DDD R"
+  },
+  {
+   "ply": 28,
+   "side": "R",
+   "move": "h8-h4",
+   "by": "engine",
+   "ms": 766,
+   "captured": null,
+   "wall": null,
+   "position": "..BdBddd./........./........./..W....../cc......c/c..WWccc./.....a.../.DDDD...D/DDDD..DDD B"
+  },
+  {
+   "ply": 29,
+   "side": "B",
+   "move": "d2#",
+   "by": "engine",
+   "ms": 790,
+   "captured": null,
+   "wall": "d2",
+   "position": "..BdBddd./........./........./..W....../cc......c/c..WWccc./.....a.../.DDWD...D/DDDD..DDD R"
+  },
+  {
+   "ply": 30,
+   "side": "R",
+   "move": "g9-c5",
+   "by": "engine",
+   "ms": 697,
+   "captured": null,
+   "wall": null,
+   "position": "..BdBd.d./........./........./..W....../ccc.....c/c..WWccc./.....a.../.DDWD...D/DDDD..DDD B"
+  },
+  {
+   "ply": 31,
+   "side": "B",
+   "move": "a1#",
+   "by": "engine",
+   "ms": 790,
+   "captured": null,
+   "wall": "a1",
+   "position": "..BdBd.d./........./........./..W....../ccc.....c/c..WWccc./.....a.../.DDWD...D/WDDD..DDD R"
+  },
+  {
+   "ply": 32,
+   "side": "R",
+   "move": "f9-f5",
+   "by": "engine",
+   "ms": 744,
+   "captured": null,
+   "wall": null,
+   "position": "..BdB..d./........./........./..W....../ccc..c..c/c..WWccc./.....a.../.DDWD...D/WDDD..DDD B"
+  },
+  {
+   "ply": 33,
+   "side": "B",
+   "move": "c9-c7",
+   "by": "engine",
+   "ms": 790,
+   "captured": null,
+   "wall": null,
+   "position": "...dB..d./........./..A....../..W....../ccc..c..c/c..WWccc./.....a.../.DDWD...D/WDDD..DDD R"
+  },
+  {
+   "ply": 34,
+   "side": "R",
+   "move": "g4-g1",
+   "by": "engine",
+   "ms": 626,
+   "captured": "g1",
+   "wall": null,
+   "position": "...dB..d./........./..A....../..W....../ccc..c..c/c..WWc.c./.....a.../.DDWD...D/WDDD..bDD B"
+  },
+  {
+   "ply": 35,
+   "side": "B",
+   "move": "d1#",
+   "by": "engine",
+   "ms": 743,
+   "captured": null,
+   "wall": "d1",
+   "position": "...dB..d./........./..A....../..W....../ccc..c..c/c..WWc.c./.....a.../.DDWD...D/WDDW..bDD R"
+  },
+  {
+   "ply": 36,
+   "side": "R",
+   "move": "c5-c2",
+   "by": "engine",
+   "ms": 685,
+   "captured": "c2",
+   "wall": null,
+   "position": "...dB..d./........./..A....../..W....../cc...c..c/c..WWc.c./.....a.../.DbWD...D/WDDW..bDD B"
+  },
+  {
+   "ply": 37,
+   "side": "B",
+   "move": "c7-d8",
+   "by": "engine",
+   "ms": 790,
+   "captured": null,
+   "wall": "d8",
+   "position": "...dB..d./...W...../........./..W....../cc...c..c/c..WWc.c./.....a.../.DbWD...D/WDDW..bDD R"
+  },
+  {
+   "ply": 38,
+   "side": "R",
+   "move": "h9-d5",
+   "by": "engine",
+   "ms": 664,
+   "captured": null,
+   "wall": null,
+   "position": "...dB..../...W...../........./..W....../cc.c.c..c/c..WWc.c./.....a.../.DbWD...D/WDDW..bDD B"
+  },
+  {
+   "ply": 39,
+   "side": "B",
+   "move": "b2#",
+   "by": "engine",
+   "ms": 605,
+   "captured": null,
+   "wall": "b2",
+   "position": "...dB..../...W...../........./..W....../cc.c.c..c/c..WWc.c./.....a.../.WbWD...D/WDDW..bDD R"
+  },
+  {
+   "ply": 40,
+   "side": "R",
+   "move": "f4-i1",
+   "by": "engine",
+   "ms": 617,
+   "captured": "i1",
+   "wall": null,
+   "position": "...dB..../...W...../........./..W....../cc.c.c..c/c..WW..c./.....a.../.WbWD...D/WDDW..bDb B"
+  },
+  {
+   "ply": 41,
+   "side": "B",
+   "move": "h1#",
+   "by": "engine",
+   "ms": 733,
+   "captured": null,
+   "wall": "h1",
+   "position": "...dB..../...W...../........./..W....../cc.c.c..c/c..WW..c./.....a.../.WbWD...D/WDDW..bWb R"
+  },
+  {
+   "ply": 42,
+   "side": "R",
+   "move": "d9-h5",
+   "by": "engine",
+   "ms": 532,
+   "captured": null,
+   "wall": null,
+   "position": "....B..../...W...../........./..W....../cc.c.c.cc/c..WW..c./.....a.../.WbWD...D/WDDW..bWb B"
+  },
+  {
+   "ply": 43,
+   "side": "B",
+   "move": "e2#",
+   "by": "engine",
+   "ms": 795,
+   "captured": null,
+   "wall": "e2",
+   "position": "....B..../...W...../........./..W....../cc.c.c.cc/c..WW..c./.....a.../.WbWW...D/WDDW..bWb R"
+  },
+  {
+   "ply": 44,
+   "side": "R",
+   "move": "f5-i2",
+   "by": "engine",
+   "ms": 795,
+   "captured": "i2",
+   "wall": null,
+   "position": "....B..../...W...../........./..W....../cc.c...cc/c..WW..c./.....a.../.WbWW...b/WDDW..bWb B"
+  },
+  {
+   "ply": 45,
+   "side": "B",
+   "move": "e9-g9",
+   "by": "engine",
+   "ms": 666,
+   "captured": null,
+   "wall": null,
+   "position": "......A../...W...../........./..W....../cc.c...cc/c..WW..c./.....a.../.WbWW...b/WDDW..bWb R"
+  },
+  {
+   "ply": 46,
+   "side": "R",
+   "move": "h4-e1",
+   "by": "engine",
+   "ms": 499,
+   "captured": null,
+   "wall": null,
+   "position": "......A../...W...../........./..W....../cc.c...cc/c..WW..../.....a.../.WbWW...b/WDDWb.bWb B"
+  },
+  {
+   "ply": 47,
+   "side": "B",
+   "move": "c1#",
+   "by": "engine",
+   "ms": 713,
+   "captured": null,
+   "wall": "c1",
+   "position": "......A../...W...../........./..W....../cc.c...cc/c..WW..../.....a.../.WbWW...b/WDWWb.bWb R"
+  },
+  {
+   "ply": 48,
+   "side": "R",
+   "move": "i2-g2",
+   "by": "engine",
+   "ms": 527,
+   "captured": null,
+   "wall": null,
+   "position": "......A../...W...../........./..W....../cc.c...cc/c..WW..../.....a.../.WbWW.a../WDWWb.bWb B"
+  },
+  {
+   "ply": 49,
+   "side": "B",
+   "move": "b1#",
+   "by": "engine",
+   "ms": 789,
+   "captured": null,
+   "wall": "b1",
+   "position": "......A../...W...../........./..W....../cc.c...cc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb R"
+  },
+  {
+   "ply": 50,
+   "side": "R",
+   "move": "d5-g5",
+   "by": "engine",
+   "ms": 547,
+   "captured": null,
+   "wall": null,
+   "position": "......A../...W...../........./..W....../cc....bcc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb B"
+  },
+  {
+   "ply": 51,
+   "side": "B",
+   "move": "g9-f9",
+   "by": "engine",
+   "ms": 789,
+   "captured": null,
+   "wall": "f9",
+   "position": ".....W.../...W...../........./..W....../cc....bcc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb R"
+  },
+  {
+   "ply": 52,
+   "side": "R",
+   "move": "b5-e5",
+   "by": "engine",
+   "ms": 710,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../c...b.bcc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb B"
+  },
+  {
+   "ply": 53,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../c...b.bcc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb R"
+  },
+  {
+   "ply": 54,
+   "side": "R",
+   "move": "a5-d5",
+   "by": "engine",
+   "ms": 794,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../...bb.bcc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb B"
+  },
+  {
+   "ply": 55,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../...bb.bcc/c..WW..../.....a.../.WbWW.a../WWWWb.bWb R"
+  },
+  {
+   "ply": 56,
+   "side": "R",
+   "move": "d5-b3",
+   "by": "engine",
+   "ms": 795,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.a...a.../.WbWW.a../WWWWb.bWb B"
+  },
+  {
+   "ply": 57,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.a...a.../.WbWW.a../WWWWb.bWb R"
+  },
+  {
+   "ply": 58,
+   "side": "R",
+   "move": "g2-f1",
+   "by": "engine",
+   "ms": 794,
+   "captured": null,
+   "wall": "f1",
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.a...a.../.WbWW..../WWWWbwbWb B"
+  },
+  {
+   "ply": 59,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.a...a.../.WbWW..../WWWWbwbWb R"
+  },
+  {
+   "ply": 60,
+   "side": "R",
+   "move": "i1#",
+   "by": "engine",
+   "ms": 629,
+   "captured": null,
+   "wall": "i1",
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.a...a.../.WbWW..../WWWWbwbWw B"
+  },
+  {
+   "ply": 61,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.a...a.../.WbWW..../WWWWbwbWw R"
+  },
+  {
+   "ply": 62,
+   "side": "R",
+   "move": "b3-a2",
+   "by": "engine",
+   "ms": 794,
+   "captured": null,
+   "wall": "a2",
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.....a.../wWbWW..../WWWWbwbWw B"
+  },
+  {
+   "ply": 63,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../....b.bcc/c..WW..../.....a.../wWbWW..../WWWWbwbWw R"
+  },
+  {
+   "ply": 64,
+   "side": "R",
+   "move": "e5-g3",
+   "by": "engine",
+   "ms": 490,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......bcc/c..WW..../.....aa../wWbWW..../WWWWbwbWw B"
+  },
+  {
+   "ply": 65,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......bcc/c..WW..../.....aa../wWbWW..../WWWWbwbWw R"
+  },
+  {
+   "ply": 66,
+   "side": "R",
+   "move": "h5-h2",
+   "by": "engine",
+   "ms": 601,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.c/c..WW..../.....aa../wWbWW..b./WWWWbwbWw B"
+  },
+  {
+   "ply": 67,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.c/c..WW..../.....aa../wWbWW..b./WWWWbwbWw R"
+  },
+  {
+   "ply": 68,
+   "side": "R",
+   "move": "e1#",
+   "by": "engine",
+   "ms": 490,
+   "captured": null,
+   "wall": "e1",
+   "position": ".....W.../...W...../........./..W....../......b.c/c..WW..../.....aa../wWbWW..b./WWWWwwbWw B"
+  },
+  {
+   "ply": 69,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.c/c..WW..../.....aa../wWbWW..b./WWWWwwbWw R"
+  },
+  {
+   "ply": 70,
+   "side": "R",
+   "move": "g1#",
+   "by": "engine",
+   "ms": 794,
+   "captured": null,
+   "wall": "g1",
+   "position": ".....W.../...W...../........./..W....../......b.c/c..WW..../.....aa../wWbWW..b./WWWWwwwWw B"
+  },
+  {
+   "ply": 71,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.c/c..WW..../.....aa../wWbWW..b./WWWWwwwWw R"
+  },
+  {
+   "ply": 72,
+   "side": "R",
+   "move": "i5#",
+   "by": "engine",
+   "ms": 493,
+   "captured": null,
+   "wall": "i5",
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../.....aa../wWbWW..b./WWWWwwwWw B"
+  },
+  {
+   "ply": 73,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../.....aa../wWbWW..b./WWWWwwwWw R"
+  },
+  {
+   "ply": 74,
+   "side": "R",
+   "move": "g3-g2",
+   "by": "engine",
+   "ms": 119,
+   "captured": null,
+   "wall": "g2",
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../.....a.../wWbWW.wb./WWWWwwwWw B"
+  },
+  {
+   "ply": 75,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../.....a.../wWbWW.wb./WWWWwwwWw R"
+  },
+  {
+   "ply": 76,
+   "side": "R",
+   "move": "f3-f2",
+   "by": "engine",
+   "ms": 27,
+   "captured": null,
+   "wall": "f2",
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../........./wWbWWwwb./WWWWwwwWw B"
+  },
+  {
+   "ply": 77,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../........./wWbWWwwb./WWWWwwwWw R"
+  },
+  {
+   "ply": 78,
+   "side": "R",
+   "move": "c2#",
+   "by": "engine",
+   "ms": 12,
+   "captured": null,
+   "wall": "c2",
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../........./wWwWWwwb./WWWWwwwWw B"
+  },
+  {
+   "ply": 79,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../........./wWwWWwwb./WWWWwwwWw R"
+  },
+  {
+   "ply": 80,
+   "side": "R",
+   "move": "h2#",
+   "by": "engine",
+   "ms": 4,
+   "captured": null,
+   "wall": "h2",
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../........./wWwWWwww./WWWWwwwWw B"
+  },
+  {
+   "ply": 81,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.w/c..WW..../........./wWwWWwww./WWWWwwwWw R"
+  },
+  {
+   "ply": 82,
+   "side": "R",
+   "move": "a4#",
+   "by": "engine",
+   "ms": 3,
+   "captured": null,
+   "wall": "a4",
+   "position": ".....W.../...W...../........./..W....../......b.w/w..WW..../........./wWwWWwww./WWWWwwwWw B"
+  },
+  {
+   "ply": 83,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../......b.w/w..WW..../........./wWwWWwww./WWWWwwwWw R"
+  },
+  {
+   "ply": 84,
+   "side": "R",
+   "move": "g5-i3",
+   "by": "engine",
+   "ms": 2,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../........w/w..WW..../........a/wWwWWwww./WWWWwwwWw B"
+  },
+  {
+   "ply": 85,
+   "side": "B",
+   "move": "pass",
+   "by": "forced",
+   "ms": 0,
+   "captured": null,
+   "wall": null,
+   "position": ".....W.../...W...../........./..W....../........w/w..WW..../........a/wWwWWwww./WWWWwwwWw R"
+  },
+  {
+   "ply": 86,
+   "side": "R",
+   "move": "i3-i2",
+   "by": "engine",
+   "ms": 2,
+   "captured": null,
+   "wall": "i2",
+   "position": ".....W.../...W...../........./..W....../........w/w..WW..../........./wWwWWwwww/WWWWwwwWw B"
+  }
+ ],
+ "fault": null,
+ "result": {
+  "winner": "R",
+  "reason": "score",
+  "scores": {
+   "B": 42,
+   "R": 95
+  }
+ },
+ "finished": "2026-11-27T02:09:39.092Z"
+}
