@@ -264,3 +264,7 @@ Having an LLM write a tool pays off in two separate ways:
 - `play/`: browser prototypes for playing the candidates against the lab's bots.
 
 More folders will be added as the study takes shape.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
