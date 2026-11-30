@@ -59,8 +59,8 @@ export function transcriptCost(entries) {
 // The reasoning effort a transcript records. --effort sets it; without that it is Claude Code's default.
 export const effortsIn = file => [...new Set([...readFileSync(file, 'utf8').matchAll(/"effort":"(\w+)"/g)].map(m => m[1]))];
 
-// Filed runs are published, so the name of this computer, the name of its user and the account's email address
-// are replaced in the filed copies. (A file listing prints the owner of every file, and Claude Code tells every
+// Filed runs are published, so the name of this computer, the name of its user, the account's email address and
+// the ids of the account and its organisation are replaced in the filed copies. (A file listing prints the owner of every file, and Claude Code tells every
 // session the account's email address, so it is in every transcript.) Nothing else is changed. The untouched
 // transcript stays in Claude Code's own store. Returns how many replacements were made in each file.
 export function redactTree(out) {
@@ -72,12 +72,17 @@ export function redactTree(out) {
   // The email address is read from the sentence Claude Code puts in the transcript, so it is written nowhere here.
   const emails = new Set();
   for (const text of texts.values()) for (const m of text.matchAll(/email address is ([\w.+-]+@[\w-]+(?:\.[\w-]+)+?)\. /g)) emails.add(m[1]);
-  const secret = [...[...emails].map(e => [e, 'user@example.com']), [userInfo().username, 'user'], [hostname().split('.')[0], 'host']].filter(([s]) => s && s.length > 2);
+  // Claude Code also writes the account's id and its organisation's id into every transcript. They are read from
+  // there too, and replaced wherever they appear (some paths contain them).
+  const ids = new Set();
+  for (const text of texts.values()) for (const m of text.matchAll(/"(?:accountUuid|organizationUuid)":"([0-9a-f]{8}-[0-9a-f-]{27})"/g)) if (m[1] !== NO_ID) ids.add(m[1]);
+  const secret = [...[...emails].map(e => [e, 'user@example.com']), ...[...ids].map(i => [i, NO_ID]), [userInfo().username, 'user'], [hostname().split('.')[0], 'host']].filter(([s, to]) => s && s.length > 2 && s !== to);
   const redacted = {};
   for (const [p, original] of texts) {
     let text = original, n = 0;
     for (const [s, to] of secret) { const parts = text.split(s); n += parts.length - 1; text = parts.join(to); }
     if (n) { writeFileSync(p, text); redacted[p.slice(out.length + 1)] = n; }
   }
-  return { what: 'the user name became "user", the computer name "host" and the account\'s email address "user@example.com"', replacements: redacted };
+  return { what: 'the user name became "user", the computer name "host", the account\'s email address "user@example.com", and the ids of the account and its organisation all zeros', replacements: redacted };
 }
+const NO_ID = '00000000-0000-0000-0000-000000000000';

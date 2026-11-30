@@ -57,9 +57,9 @@
  "void": false,
  "finalMessage": "`./engine` builds with `make` and passes `./castle check`. Against the random player it won 20 of 20 games with no faults. The slowest answer took 859 ms. All 60 analyses were readable, and 58 of 60 had the played move on the first line. One analysis put every move but the best on the same score. I did not test its strength against anything stronger than the random player.\n\n**Search**\n- It uses iterative-deepening negamax alpha-beta with a 4M-entry transposition table.\n- Moves are ordered by the table move, then captures (highest value first), then forward marches, with builds last.\n- At the leaves it runs a capture-only quiescence search.\n- Every root move is searched with a full window, so each `analyze` score is exact for the depth reached.\n- `move` runs the same search and prints the top move.\n- It stops at about 80% of the time given. It also stops deepening once 40% of the time is used, because the next depth would probably not finish.\n- Only fully completed depths are reported.\n\n**Evaluation**\n- The score is walls plus troops, counting each by its row score (a troop is valued as if it were built where it stands), plus a small bonus for marches left. It is kept in quarter-points, so many moves don't tie.\n- A finished game scores 30000 plus the margin for a win and -30000 plus the margin for a loss. Red wins ties.\n\n**Known weaknesses**\n- The evaluation is shallow. It doesn't judge threats, mobility or where a troop is likely to end up.\n- The search has no killer or history move ordering and no aggressive pruning.\n- `move` and `analyze` can disagree occasionally, because a time-limited search can finish different depths on different runs. That happened in 2 of 60 positions in the check.\n- Many opening moves score exactly equal, so the opening scores don't separate good moves from bad ones.",
  "redacted": {
-  "what": "the user name became \"user\", the computer name \"host\" and the account's email address \"user@example.com\"",
+  "what": "the user name became \"user\", the computer name \"host\", the account's email address \"user@example.com\", and the ids of the account and its organisation all zeros",
   "replacements": {
-   "transcript.jsonl": 3
+   "transcript.jsonl": 12
   }
  },
  "review": {
