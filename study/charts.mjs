@@ -8,7 +8,7 @@
 //   <game>-scale/   the rungs of the ladder against each other (study/play.mjs --chain): chain and skip-*
 //                   for 100% down to 2%, tail-* for 1%, 0.1% and 0% (the random mover)
 //   <game>-rungs/   Sonnet's and Haiku's engines against four rungs
-//   <game>-opus/    the league of the Opus engines; the pilot's engine is the 100% rung
+//   <game>-opus/    the league of the Opus engines; the pilot's engine is the 100% mix
 // One drawn game is added to every pairing so that a clean sweep gives a finite gap. The pilot's engine is
 // the zero of the scale. Intervals are the 5th to 95th percentile over refits to games drawn again, with
 // replacement, within each pairing.
@@ -116,7 +116,7 @@ function builds(game, strength) {
     .map(r => ({ id: r.id, model: /-(opus|sonnet|haiku)-/.exec(r.id)[1], costUsd: r.costUsd, minutes: r.minutes, ...on(r) }))
     .sort((a, b) => MODELS.indexOf(a.model) - MODELS.indexOf(b.model) || a.costUsd - b.costUsd);
 }
-// The 0% rung is the random mover. It has no place on a logarithmic axis, so it is drawn (and the line is
+// The 0% mix is the random mover. It has no place on a logarithmic axis, so it is drawn (and the line is
 // carried down to it) at ZERO_AT percent, past a break in the axis. No model's share comes near that stretch.
 const ZERO_AT = 0.03, lg = share => Math.log(share || ZERO_AT);
 // The line through the rungs: [log share, points] from the weakest rung up, made never to fall by giving
@@ -206,7 +206,7 @@ function ladder(game) {
   let o = text(0, 18, `${TITLE[game]}: strength of the weakened engine, the LLMs and the engines they wrote`, 't');
   for (const v of ticks) o += line(L, y(v), W - 8, y(v), v === 0 ? 'zero' : 'grid') + text(L - 8, y(v) + 4, signed(v), '', 'end');
   for (const s of [0, 0.1, 1, 2, 5, 10, 20, 50, 100]) o += line(x(s), B, x(s), B + 5, 'axis') + text(x(s), B + 20, `${s}%`, '', 'middle');
-  // The break in the axis between the random mover and the 0.1% rung.
+  // The break in the axis between the random mover and the 0.1% mix.
   const bx = (x(0) + x(0.1)) / 2;
   o += `<rect class="mask" x="${(bx - 4).toFixed(1)}" y="${B - 6}" width="8" height="12"/>` + line(bx - 6, B + 5, bx - 1, B - 5, 'axis') + line(bx + 1, B + 5, bx + 6, B - 5, 'axis');
   o += text((L + R) / 2, B + 40, 'Engine share of the weakened engine (log scale; 0% is the random mover)', '', 'middle');
@@ -214,7 +214,7 @@ function ladder(game) {
   const onLog = d.rungs.filter(r => r.share > 0), zero = d.rungs.find(r => r.share === 0);
   o += `<polyline class="rung" points="${onLog.map(r => `${x(r.share).toFixed(1)},${y(r.line).toFixed(1)}`).join(' ')}"/>`;
   if (zero) o += line(x(onLog.at(-1).share), y(onLog.at(-1).line), x(0), y(zero.line), 'rung dash');
-  for (const r of d.rungs) o += line(x(r.share), y(Math.max(Y0, r.low)), x(r.share), y(Math.min(Y1, r.high)), 'ownbar') + dot(x(r.share), y(r.points), 4, 'rungdot', `${r.share}% rung${r.share ? '' : ' (the random mover)'}: ${signed(r.points)} points (${signed(r.low)} to ${signed(r.high)})`);
+  for (const r of d.rungs) o += line(x(r.share), y(Math.max(Y0, r.low)), x(r.share), y(Math.min(Y1, r.high)), 'ownbar') + dot(x(r.share), y(r.points), 4, 'rungdot', `${r.share}% mix${r.share ? '' : ' (the random mover)'}: ${signed(r.points)} points (${signed(r.low)} to ${signed(r.high)})`);
   // Each model: across, the shares the judges give it; up and down, the points those shares come to.
   o += `<rect class="mask" x="${L + 8}" y="${T + 4}" width="262" height="68"/>`;
   MODELS.filter(m => d.models[m]).forEach((m, i) => {
@@ -267,7 +267,7 @@ function cost(game) {
   return svg(W, H, `${TITLE[game]}: cost in dollars against strength, for each engine an LLM wrote (paid once) and each LLM playing one game itself`, o);
 }
 
-// 3. The judges: each model's share by the ladder's own engine and by each engine built separately.
+// 3. The judges: each model's share by the mixes' own engine and by each engine built separately.
 function judges() {
   const W = 680, rowH = 15, L = 150, R = 664, X0 = Math.log(2), X1 = Math.log(45);
   const x = s => L + (Math.log(Math.max(2, Math.min(45, s))) - X0) / (X1 - X0) * (R - L);
@@ -277,7 +277,7 @@ function judges() {
     o += text(0, yy + 22, TITLE[game], 't');
     for (const m of MODELS) {
       const p = data[game].models[m]; if (!p) continue;
-      const rows = [{ name: "the ladder's own engine", ...p.ladder, own: true }, ...p.judges.map((j, i) => ({ name: `judge ${i + 1}`, ...j }))];
+      const rows = [{ name: "the mixes' own engine", ...p.ladder, own: true }, ...p.judges.map((j, i) => ({ name: `judge ${i + 1}`, ...j }))];
       o += text(L - 12, yy + 22 + rows.length * rowH / 2, NAME[m], 'l', 'end');
       rows.forEach((r, i) => {
         const cy = yy + 18 + i * rowH;
@@ -290,8 +290,8 @@ function judges() {
   }
   for (const s of [2, 5, 10, 20, 40]) o += text(x(s), yy + 6, `${s}%`, '', 'middle');
   o += text((L + R) / 2, yy + 26, 'Engine share the LLM plays like, with 90% interval (log scale)', '', 'middle');
-  o += dot(L, yy + 46, 4.5, 'own', '') + text(L + 10, yy + 50, "hollow: graded by the ladder's own engine") + `<g class="opus">${dot(L + 290, yy + 46, 4.5, 'eng', '')}</g>` + text(L + 300, yy + 50, 'filled: graded by a separately built engine');
-  return svg(W, yy + 62, 'For each game and LLM, the engine share the LLM plays like according to the engine the ladder is made from and four engines built separately, with 90% intervals', o);
+  o += dot(L, yy + 46, 4.5, 'own', '') + text(L + 10, yy + 50, "hollow: graded by the mixes' own engine") + `<g class="opus">${dot(L + 290, yy + 46, 4.5, 'eng', '')}</g>` + text(L + 300, yy + 50, 'filled: graded by a separately built engine');
+  return svg(W, yy + 62, 'For each game and LLM, the engine share the LLM plays like according to the engine the mixes are made from and four engines built separately, with 90% intervals', o);
 }
 
 // 4. The three boards at the start of a game: chess, the same position drawn as Tidecourt, and Marches.
